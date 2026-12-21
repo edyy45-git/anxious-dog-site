@@ -290,3 +290,9 @@ h2.has-scr .scr{position:absolute;font-size:clamp(26px,3vw,40px);left:58%;top:-.
 .ugrid{grid-template-columns:repeat(4,minmax(0,230px));justify-content:space-between}
 @media(max-width:640px){.ugrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .blogos img.ha{height:clamp(38px,4vw,52px)}
+/* Instagram reels in phone bezels */
+.reels{display:flex;gap:clamp(14px,2vw,24px);overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 18px;scrollbar-width:thin}
+.reel{flex:0 0 min(330px,82vw);scroll-snap-align:start;border:7px solid #111;border-radius:30px;overflow:hidden;background:#fff;box-shadow:0 10px 24px rgba(13,27,61,.16);align-self:start}
+.reel .instagram-media,.reel iframe{margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;width:100%!important;min-width:0!important;max-width:none!important}
+.reel blockquote.instagram-media{min-height:480px;display:grid;place-items:center;background:var(--grid)!important;padding:0}
+.reel blockquote a{font:600 15px Inter,sans-serif;color:var(--blue)}

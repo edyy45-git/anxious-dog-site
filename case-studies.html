@@ -79,7 +79,7 @@ const cases=[
    brief:"Two accounts, Mam's Bookstore and the Seattle Chinatown Book Club, with one goal: grow traffic and get sales. I planned, made and grew the content for both.",
    did:["Planned one content strategy across both accounts, posting on each.","Grew the book club and drove traffic to the bookstore at the same time, so each account fed the other.","Made the content: planning, creating and growing it week to week."],
    res:["Increased overall bookstore volume and in-store sales.","Bookstore traffic grew week over week.","Our posts on the Seattle Chinatown Book Club account helped bring in some of our biggest book club meetings, so big we had to expand to larger venues."],
-   videos:[["Mam's Bookstore",3],["Seattle Chinatown Book Club",3]],
+   reels:["DPGDsRSjmvE","DO4ZzkXkpf9JkiqiSBKqbKSsXidw7_18sd25OA0","DI4Fdt7N6Ww","DIJiPYtJfSz","DFWh1zrvTnC"],
    fig:null},
   {id:"atmos-launch",tag:"Card launch · Media planning",co:"Alaska Airlines & Hawaiian Airlines",logo:["logos/alaska-airlines.svg","Alaska Airlines"],logo2:["logos/hawaiian-airlines.svg","Hawaiian Airlines"],
    t:"Launching the Atmos <i>credit cards</i>",
@@ -105,11 +105,12 @@ $("cases").innerHTML=cases.map((c,i)=>`<article class="band cs ${i%2?"paper":""}
  <div><h3>What I <i>did</i></h3><ul>${c.did.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
  <div><h3>The <i>results</i></h3><ul>${c.res.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
 </div>
-${c.videos?`<div class="vids"><div class="vh"><h3>Selected <i>videos</i></h3><span class="mono mute">placeholders · videos coming soon</span></div><div class="vrows">${c.videos.map(([acct,n])=>`<div class="vrow"><p class="mono">${esc(acct)}</p><div class="vgrid">${Array.from({length:n},(_,k)=>`<div class="vph"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M10 8l6 4-6 4z"/></svg><span>Video ${k+1}</span></div>`).join("")}</div></div>`).join("")}</div></div>`:""}
+${c.reels?`<div class="vids"><div class="vh"><h3>Selected <i>videos</i></h3><span class="mono mute">${c.reels.length} reels · swipe for more →</span></div><div class="reels">${c.reels.map(r=>`<div class="reel"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/${encodeURIComponent(r)}/" data-instgrm-version="14"><a href="https://www.instagram.com/reel/${encodeURIComponent(r)}/" target="_blank" rel="noopener">Watch on Instagram ↗</a></blockquote></div>`).join("")}</div></div>`:""}
 <a class="top" href="#top">Back to all case studies ↑</a>
 </div></article>`).join("");
 }
 </script>
 <script>{const n=document.querySelector('nav'),b=n.querySelector('.burger'),set=o=>{n.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu')};b.addEventListener('click',()=>set(!n.classList.contains('open')));n.querySelectorAll('.links a').forEach(a=>a.addEventListener('click',()=>set(false)));addEventListener('keydown',e=>{if(e.key==='Escape')set(false)})}</script>
+<script async src="https://www.instagram.com/embed.js"></script>
 </body>
 </html>
