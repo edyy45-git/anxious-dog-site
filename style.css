@@ -427,3 +427,13 @@ body.neon nav .links a:hover,body.neon nav .links a[aria-current]{color:var(--y)
 .mon.duo .spr img{width:140px;height:140px}
 .mon.duo .spr{gap:0}
 @media(max-width:640px){.spr{height:128px}.spr img{width:136px;height:136px}.mon.duo .spr img{width:120px;height:120px}}
+/* latest newsletter posts */
+.posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:clamp(14px,2vw,24px)}
+.post{display:grid;gap:10px;align-content:start;text-decoration:none;color:inherit;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.post img,.post .noimg{width:100%;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--line);display:block}
+.post .noimg{background:linear-gradient(135deg,rgba(0,229,255,.2),rgba(255,45,170,.2)),#0b0b12}
+.post .mono{font-size:13px;color:var(--y,#f3e600)}
+.post b{font:700 21px/1.2 "Chakra Petch",sans-serif;color:#f1f1f4}
+.post .ex{color:#a9a9b8;font-size:15px}
+.post:hover b{color:var(--blue)}
+.post:hover img{border-color:var(--blue);box-shadow:0 0 22px rgba(0,229,255,.2)}

@@ -117,6 +117,18 @@
   </div>
 </div></section>
 
+<section class="band neon" id="newsletter" style="border-top:1px solid #26262f"><div class="wrap">
+  <div class="head">
+    <h2 class="glitch">Latest <i>posts</i></h2>
+    <p class="lede">Fresh from the Anxious Dawg newsletter on Substack.</p>
+  </div>
+  <div class="posts" id="posts" aria-live="polite"><p class="mono mute">loading posts<span class="cursor"></span></p></div>
+  <div class="cta" style="margin-top:28px;display:flex;flex-wrap:wrap;gap:10px">
+    <a class="btn p" href="https://anxiousdawg.substack.com/subscribe" target="_blank" rel="noopener">Subscribe free ↗</a>
+    <a class="btn" href="https://anxiousdawg.substack.com/archive" target="_blank" rel="noopener">All posts ↗</a>
+  </div>
+</div></section>
+
 <section class="band neon" id="ugc" style="border-top:1px solid #26262f"><div class="wrap">
   <div class="head">
     <h2 class="glitch">UGC <i>work</i></h2>
@@ -173,5 +185,15 @@ b.addEventListener("click",async()=>{
 }
 </script>
 <script>{const n=document.querySelector('nav'),b=n.querySelector('.burger'),set=o=>{n.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu')};b.addEventListener('click',()=>set(!n.classList.contains('open')));n.querySelectorAll('.links a').forEach(a=>a.addEventListener('click',()=>set(false)));addEventListener('keydown',e=>{if(e.key==='Escape')set(false)})}</script>
+<script>{
+const box=document.getElementById("posts");
+const esc=t=>{const d=document.createElement("div");d.textContent=t??"";return d.innerHTML};
+const safe=u=>/^https:\/\//.test(u||"")?u:"";
+const fmt=d=>{const x=new Date(d);return isNaN(x)?"":x.toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"})};
+fetch("/api/substack").then(r=>r.ok?r.json():{posts:[]}).catch(()=>({posts:[]})).then(({posts})=>{
+ if(!posts||!posts.length){box.innerHTML='<p class="mono mute">New posts are on the way. Subscribe to get them first.</p>';return}
+ box.innerHTML=posts.map(p=>{const l=safe(p.link),im=safe(p.image);return `<a class="post" href="${l}" target="_blank" rel="noopener">${im?`<img src="${im}" alt="" loading="lazy">`:`<span class="noimg" aria-hidden="true"></span>`}<span class="mono">${esc(fmt(p.date))}</span><b>${esc(p.title)}</b><span class="ex">${esc(p.excerpt)}</span></a>`}).join("");
+});
+}</script>
 </body>
 </html>
