@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UGC · Edwin Singh</title>
+<meta name="claude:search" content="UGC page of a personal website for a Seattle marketer and content creator. User-generated content portfolio marked coming soon, with 9:16 video placeholders and a button to email him about UGC opportunities. White broadsheet look with cobalt labels, graph paper and monospace details.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav><div class="in">
+  <a class="logo" href="index.html"><img src="logo.png" alt="Anxious Dog" width="1406" height="309"></a>
+  <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+  <div class="links" id="menu">
+    <a href="index.html">Home</a>
+    <a class="k" href="https://open.substack.com/pub/anxiousdawg" target="_blank" rel="noopener">Blog ↗</a>
+    <a class="k" href="work.html">Work</a>
+    <a class="k" href="case-studies.html">Case studies</a>
+    <a class="k" href="ugc.html" aria-current="page">UGC</a>
+    <a href="#contact">Contact</a>
+  </div>
+</div></nav>
+
+<header class="band phead mast" id="top" style="padding-bottom:clamp(28px,3.5vw,48px)"><div class="wrap">
+  <div class="dateline top"><span>Edwin Singh · Marketing &amp; content</span><span class="mono">section: ugc</span><span>Coming soon</span></div>
+  <h1 style="margin:clamp(14px,2vw,26px) 0">UGC <i>work</i></h1>
+  <div class="dateline"><span>User-generated content for brands: short-form videos made the way real people talk about products.</span><span>Portfolio in progress ↓</span></div>
+</div></header>
+
+<section class="band paper"><div class="wrap">
+  <div class="ugc">
+    <div class="soon">
+      <span class="tag">Coming soon</span>
+      <h3>Portfolio <i>in progress</i></h3>
+      <p>UGC samples will be here soon. Want to work together before then? Get in touch about UGC opportunities.</p>
+      <div class="cta">
+        <a class="btn p" href="mailto:edwins.singh@gmail.com?subject=UGC%20opportunity">Contact me about UGC →</a>
+        <a class="btn" href="#contact">Other ways to reach me</a>
+      </div>
+    </div>
+  </div>
+  <div class="vids">
+    <div class="vh"><h3>Sample <i>videos</i></h3><span class="mono mute">placeholders · videos coming soon</span></div>
+    <div class="ugrid"><div class="vph"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M10 8l6 4-6 4z"/></svg><span>Video 1</span></div><div class="vph"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M10 8l6 4-6 4z"/></svg><span>Video 2</span></div><div class="vph"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M10 8l6 4-6 4z"/></svg><span>Video 3</span></div><div class="vph"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M10 8l6 4-6 4z"/></svg><span>Video 4</span></div></div>
+  </div>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap">
+  <h2>Let's <i>talk.</i></h2>
+  <div class="cgrid">
+    <div>
+      <p class="lede">Open to UGC projects, brand collaborations and marketing roles. Say hi.</p>
+      <div class="mail">
+        <code id="email">edwins.singh@gmail.com</code>
+        <button class="btn p" id="copy" type="button">Copy email</button>
+      </div>
+    </div>
+    <div class="links2">
+      <a href="https://www.linkedin.com/in/edwin-singh" target="_blank" rel="noopener">LinkedIn<span>in/edwin-singh ↗</span></a>
+      <a href="https://www.instagram.com/anxious.dawg" target="_blank" rel="noopener">Instagram<span>@anxious.dawg ↗</span></a>
+      <a href="https://www.youtube.com/@anxiousdawg-ed" target="_blank" rel="noopener">YouTube<span>@anxiousdawg-ed ↗</span></a>
+      <a href="https://www.youtube.com/@edwinsingh_" target="_blank" rel="noopener">YouTube<span>@edwinsingh_ ↗</span></a>
+      <a href="https://open.substack.com/pub/anxiousdawg" target="_blank" rel="noopener">Newsletter<span>Substack · anxiousdawg ↗</span></a>
+      <a href="#top">Based in<span>Seattle, WA</span></a>
+    </div>
+  </div>
+</div></section>
+
+<footer>
+  <span>Edwin Singh · Seattle, WA</span>
+  <span>© 2026 Anxious Dog</span>
+</footer>
+
+<script>
+{
+const b=document.getElementById("copy");
+b.addEventListener("click",async()=>{
+  try{await navigator.clipboard.writeText(document.getElementById("email").textContent);b.textContent="Copied"}
+  catch{b.textContent="Select and copy above"}
+  setTimeout(()=>b.textContent="Copy email",2000);
+});
+}
+</script>
+<script>{const n=document.querySelector('nav'),b=n.querySelector('.burger'),set=o=>{n.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu')};b.addEventListener('click',()=>set(!n.classList.contains('open')));n.querySelectorAll('.links a').forEach(a=>a.addEventListener('click',()=>set(false)));addEventListener('keydown',e=>{if(e.key==='Escape')set(false)})}</script>
+</body>
+</html>

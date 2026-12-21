@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case studies · Edwin Singh</title>
+<meta name="claude:search" content="Case studies page of a personal website for a Seattle marketer and content creator. Two project write-ups, each with a headline result, the brief, what he did and the results: content across two accounts for a bookstore and a Chinatown book club, with video placeholders, and the launch of airline co-brand credit cards. White broadsheet look with cobalt labels, graph paper and monospace details.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav><div class="in">
+  <a class="logo" href="index.html"><img src="logo.png" alt="Anxious Dog" width="1406" height="309"></a>
+  <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+  <div class="links" id="menu">
+    <a href="index.html">Home</a>
+    <a class="k" href="https://open.substack.com/pub/anxiousdawg" target="_blank" rel="noopener">Blog ↗</a>
+    <a class="k" href="work.html">Work</a>
+    <a class="k" href="case-studies.html" aria-current="page">Case studies</a>
+    <a class="k" href="ugc.html">UGC</a>
+    <a href="#contact">Contact</a>
+  </div>
+</div></nav>
+
+<header class="band phead mast" id="top" style="padding-bottom:clamp(28px,3.5vw,48px)"><div class="wrap">
+  <div class="dateline top"><span>Edwin Singh · Marketing &amp; content</span><span class="mono">section: case studies</span><span>2024 – present</span></div>
+  <h1 style="margin:clamp(14px,2vw,26px) 0">Case <i>studies</i></h1>
+  <div class="dateline"><span>How the work got done: the brief, the approach and what changed.</span><span>Two stories: content and a card launch ↓</span></div>
+  <div class="csidx" id="idx"></div>
+</div></header>
+
+<div id="cases"></div>
+
+<section class="band contact" id="contact"><div class="wrap">
+  <h2>Let's <i>talk.</i></h2>
+  <div class="cgrid">
+    <div>
+      <p class="lede">Open to conversations about paid media, growth and performance marketing roles and projects.</p>
+      <div class="mail">
+        <code id="email">edwins.singh@gmail.com</code>
+        <button class="btn p" id="copy" type="button">Copy email</button>
+      </div>
+    </div>
+    <div class="links2">
+      <a href="https://www.linkedin.com/in/edwin-singh" target="_blank" rel="noopener">LinkedIn<span>in/edwin-singh ↗</span></a>
+      <a href="https://www.instagram.com/anxious.dawg" target="_blank" rel="noopener">Instagram<span>@anxious.dawg ↗</span></a>
+      <a href="https://www.youtube.com/@anxiousdawg-ed" target="_blank" rel="noopener">YouTube<span>@anxiousdawg-ed ↗</span></a>
+      <a href="https://www.youtube.com/@edwinsingh_" target="_blank" rel="noopener">YouTube<span>@edwinsingh_ ↗</span></a>
+      <a href="https://open.substack.com/pub/anxiousdawg" target="_blank" rel="noopener">Newsletter<span>Substack · anxiousdawg ↗</span></a>
+      <a href="#top">Based in<span>Seattle, WA</span></a>
+    </div>
+  </div>
+</div></section>
+
+<footer>
+  <span>Edwin Singh · Seattle, WA</span>
+  <span>© 2026 Anxious Dog</span>
+</footer>
+
+<script>
+{
+const b=document.getElementById("copy");
+b.addEventListener("click",async()=>{
+  try{await navigator.clipboard.writeText(document.getElementById("email").textContent);b.textContent="Copied"}
+  catch{b.textContent="Select and copy above"}
+  setTimeout(()=>b.textContent="Copy email",2000);
+});
+}
+</script>
+<script>
+{
+const cases=[
+  {id:"mams-bookstore",tag:"Content · Two accounts",co:"Mam's Bookstore & Seattle Chinatown Book Club",logo:null,
+   t:"Two accounts, one goal: grow traffic, <i>get sales</i>",
+   meta:[["Role","Content Strategist &amp; Creator"],["When","2024 – 2026"],["Type","Freelance"],["Where","Seattle Chinatown"]],
+   big:["Sales up","in store, with bookstore traffic growing week over week"],
+   brief:"Two accounts, Mam's Bookstore and the Seattle Chinatown Book Club, with one goal: grow traffic and get sales. I planned, made and grew the content for both.",
+   did:["Planned one content strategy across both accounts, posting on each.","Grew the book club and drove traffic to the bookstore at the same time, so each account fed the other.","Made the content: planning, creating and growing it week to week."],
+   res:["Increased overall bookstore volume and in-store sales.","Bookstore traffic grew week over week.","Our posts on the Seattle Chinatown Book Club account helped bring in some of our biggest book club meetings, so big we had to expand to larger venues."],
+   videos:[["Mam's Bookstore",3],["Seattle Chinatown Book Club",3]],
+   fig:null},
+  {id:"atmos-launch",tag:"Card launch · Media planning",co:"Alaska Airlines & Hawaiian Airlines",logo:["logos/alaska-airlines.svg","Alaska Airlines"],logo2:["logos/hawaiian-airlines.svg","Hawaiian Airlines"],
+   t:"Launching the Atmos <i>credit cards</i>",
+   meta:[["Role","Paid Media Specialist"],["Products","Atmos credit card &amp; new Summit card"],["Scope","Strategy, media plan, execution"],["Brands","Alaska Airlines · Hawaiian Airlines"]],
+   big:["YoY growth","in new cards after launch, continuing into 2026"],
+   brief:"Launch the Atmos credit card and the new Summit credit card for Alaska Airlines and Hawaiian Airlines, then keep card growth going after launch.",
+   did:["Helped plan and strategize the launch of the Atmos credit card and the new Summit credit card.","Built the media plan for the launch.","Executed the launch campaigns."],
+   res:["Increased new cards year over year after launch.","Kept that growth going into 2026.","Grew overall card volume."],
+   fig:null}
+];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+$("idx").innerHTML=cases.map(c=>`<a href="#${c.id}"><span class="mono">${esc(c.tag)}</span><b>${esc(c.co)}</b><em>${esc(c.big[0])}</em></a>`).join("");
+const logo=c=>c.logo?`<img src="${c.logo[0]}" alt="${esc(c.logo[1])}">${c.logo2?`<img class="l2" src="${c.logo2[0]}" alt="${esc(c.logo2[1])}">`:""}`:`<span class="wm serif">Mam's Bookstore <i>&amp;</i> Chinatown Book Club</span>`;
+const fig=f=>f?`<div class="fig"><h4>${esc(f.h)}</h4><p class="cap">${esc(f.cap)}</p>${f.rows.map(([l,v])=>`<div class="row"><span>${esc(l)}</span><i style="width:${v/f.max*100}%"></i><span>${esc(f.fmt(v))}</span></div>`).join("")}</div>`:"";
+$("cases").innerHTML=cases.map((c,i)=>`<article class="band cs ${i%2?"paper":""}" id="${c.id}"><div class="wrap">
+<div class="cs-top"><div class="cs-logo">${logo(c)}</div><span class="tag">${esc(c.tag)}</span></div>
+<h2>${c.t}</h2>
+<dl class="cs-meta">${c.meta.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>
+<div class="cs-body">
+ <div class="cs-big"><b class="${c.big[0].length>7?"long":""}">${esc(c.big[0])}</b><span>${esc(c.big[1])}</span>${fig(c.fig)}</div>
+ <div><h3>The <i>brief</i></h3><p>${esc(c.brief)}</p></div>
+ <div><h3>What I <i>did</i></h3><ul>${c.did.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+ <div><h3>The <i>results</i></h3><ul>${c.res.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+</div>
+${c.videos?`<div class="vids"><div class="vh"><h3>Selected <i>videos</i></h3><span class="mono mute">placeholders · videos coming soon</span></div><div class="vrows">${c.videos.map(([acct,n])=>`<div class="vrow"><p class="mono">${esc(acct)}</p><div class="vgrid">${Array.from({length:n},(_,k)=>`<div class="vph"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M10 8l6 4-6 4z"/></svg><span>Video ${k+1}</span></div>`).join("")}</div></div>`).join("")}</div></div>`:""}
+<a class="top" href="#top">Back to all case studies ↑</a>
+</div></article>`).join("");
+}
+</script>
+<script>{const n=document.querySelector('nav'),b=n.querySelector('.burger'),set=o=>{n.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu')};b.addEventListener('click',()=>set(!n.classList.contains('open')));n.querySelectorAll('.links a').forEach(a=>a.addEventListener('click',()=>set(false)));addEventListener('keydown',e=>{if(e.key==='Escape')set(false)})}</script>
+</body>
+</html>
