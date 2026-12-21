@@ -373,16 +373,6 @@ body.neon nav .links a:hover,body.neon nav .links a[aria-current]{color:var(--y)
 .has-circuit{position:relative;overflow:hidden}
 .has-circuit>.wrap{position:relative;z-index:1}
 /* fun facts page */
-.desserts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:clamp(14px,2vw,22px)}
-.dz{position:relative;min-height:150px;padding:20px 22px;border-radius:16px;display:flex;flex-direction:column;justify-content:space-between;gap:28px;color:#050505;box-shadow:0 0 26px var(--glow)}
-.dz b{font:700 clamp(22px,2.2vw,28px)/1.1 "Space Grotesk",Inter,sans-serif;letter-spacing:-.01em}
-.dz span{align-self:flex-end;font:500 15px "IBM Plex Mono",monospace}
-.dz.c1{background:#f3e600;--glow:rgba(243,230,0,.35)}
-.dz.c2{background:#00e5ff;--glow:rgba(0,229,255,.35)}
-.dz.c3{background:#ff2daa;--glow:rgba(255,45,170,.35);color:#fff}
-.dz.c4{background:#0313a6;--glow:rgba(3,19,166,.6);color:#fff}
-.dz.c5{background:#c5003c;--glow:rgba(197,0,60,.45);color:#fff}
-.dz.c6{background:#050505;--glow:rgba(255,255,255,.08);color:#fff;border:1.5px solid #3a3a46}
 .facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:clamp(14px,2vw,22px)}
 .fact{position:relative;padding:24px 24px 26px;border:1.5px solid var(--line);background:rgba(11,11,18,.8);clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,0 100%);display:grid;gap:12px;align-content:start;transition:border-color .2s,box-shadow .2s}
 .fact:hover{border-color:var(--blue);box-shadow:0 0 24px rgba(0,229,255,.18)}
@@ -392,3 +382,48 @@ body.neon nav .links a:hover,body.neon nav .links a[aria-current]{color:var(--y)
 .fact.load p{color:var(--mute);font:500 15px "IBM Plex Mono",monospace}
 .cursor{display:inline-block;width:.6em;height:1.05em;background:var(--y);vertical-align:-.15em;margin-left:4px}
 @media (prefers-reduced-motion:no-preference){.cursor{animation:blink 1s infinite steps(1)}@keyframes blink{50%{opacity:0}}}
+/* neon typography: techy display + mono */
+.neon{font-family:"Chakra Petch",Inter,system-ui,sans-serif}
+.neon h1,.neon h2,.neon h3{font-family:Orbitron,"Chakra Petch",sans-serif;font-weight:900;letter-spacing:.01em;text-transform:uppercase}
+.neon h1{font-size:clamp(46px,8.4vw,118px);line-height:1}
+.neon h2{font-size:clamp(30px,4.6vw,58px)}
+.neon h3{font-size:clamp(18px,1.8vw,22px);font-weight:700;letter-spacing:.03em}
+.neon h1 i,.neon h2 i,.neon h3 i{font-family:"Chakra Petch",sans-serif;font-weight:700;font-style:italic;letter-spacing:0}
+.neon .lede{font-size:clamp(17px,1.6vw,20px)}
+.neon .mono,.neon .tag,.neon footer,.neon .mail code,.neon .links2 a span,.neon .ph figcaption,.neon .dateline .mono,.neon .snd{font-family:"Share Tech Mono",ui-monospace,monospace;font-weight:400}
+.neon .dateline{font-family:"Share Tech Mono",ui-monospace,monospace;text-transform:uppercase;letter-spacing:.04em}
+.neon .btn{font:600 15px "Chakra Petch",sans-serif;text-transform:uppercase;letter-spacing:.06em}
+.neon .ugc .soon h3,.neon .rate h3{font-family:Orbitron,sans-serif;text-transform:uppercase;font-size:clamp(22px,2.6vw,32px)}
+.neon .contact h2{font-size:clamp(44px,7.6vw,104px)}
+.neon .links2 a{font-family:"Chakra Petch",sans-serif}
+.neon .pillars h3{font-size:clamp(17px,1.5vw,20px)}
+/* top desserts: simple ranked list */
+.dlist{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.dlist li{display:flex;align-items:baseline;gap:clamp(18px,3vw,40px);padding:clamp(14px,2vw,22px) 0;border-bottom:1px dashed var(--line);transition:transform .2s}
+.dlist li:hover{transform:translateX(8px)}
+.dlist .n{font:900 clamp(28px,3.4vw,44px)/1 Orbitron,sans-serif;min-width:2.2ch}
+.dlist li:nth-child(1) .n{color:#f3e600;text-shadow:0 0 18px rgba(243,230,0,.5)}
+.dlist li:nth-child(2) .n{color:#00e5ff;text-shadow:0 0 18px rgba(0,229,255,.5)}
+.dlist li:nth-child(3) .n{color:#ff2daa;text-shadow:0 0 18px rgba(255,45,170,.5)}
+.dlist li:nth-child(4) .n{color:#5b6cff;text-shadow:0 0 18px rgba(3,19,166,.9)}
+.dlist li:nth-child(5) .n{color:#ff3b6b;text-shadow:0 0 18px rgba(197,0,60,.7)}
+.dlist b{font:600 clamp(22px,2.6vw,34px)/1.15 "Chakra Petch",sans-serif;color:#f1f1f4}
+/* fave pokemon */
+.pokes{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:clamp(18px,2.4vw,30px) clamp(12px,2vw,24px)}
+.mon{margin:0;display:grid;justify-items:center;gap:8px;text-align:center}
+.mon.duo{grid-column:span 2}
+.spr{position:relative;display:flex;justify-content:center;align-items:flex-end;height:120px}
+.spr::after{content:"";position:absolute;bottom:10px;left:50%;width:84px;height:16px;border-radius:50%;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(0,229,255,.55),transparent);z-index:0}
+.mon.duo .spr::after{width:170px}
+.spr img{position:relative;z-index:1;width:120px;height:120px;image-rendering:pixelated;transition:transform .2s}
+.mon:hover .spr img{transform:translateY(-6px)}
+.mon figcaption{display:grid;gap:2px}
+.mon figcaption span{font:400 13px "Share Tech Mono",monospace;color:var(--mute)}
+.mon figcaption b{font:600 17px "Chakra Petch",sans-serif;color:#f1f1f4}
+@media(max-width:640px){.pokes{grid-template-columns:repeat(2,minmax(0,1fr))}.mon.duo{grid-column:span 2}.spr img{width:104px;height:104px}}
+.neon .scr{text-transform:none;font-family:"Mr Dafoe",cursive;font-weight:400;font-style:normal;letter-spacing:0}
+.spr{height:150px}
+.spr img{width:160px;height:160px;margin-bottom:-22px}
+.mon.duo .spr img{width:140px;height:140px}
+.mon.duo .spr{gap:0}
+@media(max-width:640px){.spr{height:128px}.spr img{width:136px;height:136px}.mon.duo .spr img{width:120px;height:120px}}
