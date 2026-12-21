@@ -245,3 +245,51 @@ footer{padding:22px max(5vw,16px);border-top:3px double var(--ink);display:flex;
 .ugrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1.2vw,14px)}
 @media(max-width:640px){.ugrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .ugc+.vids{margin-top:clamp(40px,5vw,64px)}
+
+/* ---- design refresh: signature script, brand bar, phone frames ---- */
+.sig,.scr{font-family:"Mr Dafoe",cursive;font-weight:400;font-style:normal;letter-spacing:0;line-height:1;white-space:nowrap}
+nav .logo{display:flex;align-items:flex-end;gap:6px}
+nav .logo .sig{color:#fff;font-size:21px;transform:rotate(-6deg) translateY(4px);margin-left:-2px}
+@media(max-width:380px){nav .logo .sig{display:none}}
+.lockup{position:relative;max-width:1100px;margin-inline:auto}
+.lockup .mark{margin-bottom:clamp(22px,3.4vw,46px)}
+.lockup .sig{position:absolute;right:2%;bottom:0;color:var(--blue);font-size:clamp(30px,5.2vw,74px);transform:rotate(-7deg);pointer-events:none}
+.has-scr{position:relative}
+.scr{color:var(--blue);display:inline-block;transform:rotate(-7deg)}
+h1.has-scr .scr{position:absolute;font-size:clamp(34px,5.4vw,78px);margin-left:clamp(10px,2vw,28px);bottom:-.15em}
+h2.has-scr .scr{position:absolute;font-size:clamp(26px,3vw,40px);left:58%;top:-.95em}
+@media(max-width:640px){h1.has-scr .scr,h2.has-scr .scr{position:static;display:block;margin:8px 0 0 4px;transform:rotate(-4deg)}}
+.brandbar{padding-block:clamp(22px,3vw,34px);border-bottom:1.5px solid var(--ink)}
+.brandbar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:14px clamp(20px,3vw,40px)}
+.scr.sm{font-size:clamp(30px,3vw,40px);transform:rotate(-5deg)}
+.blogos{flex:1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px clamp(20px,3vw,44px)}
+.blogos img{height:clamp(22px,2.4vw,30px);width:auto;max-width:150px;object-fit:contain}
+.blogos img.ex{height:clamp(28px,3vw,38px)}
+.blogos img.ws{height:clamp(30px,3.2vw,42px)}
+@media(max-width:640px){.blogos{justify-content:flex-start}}
+/* phone frames for video placeholders */
+.vph{border:7px solid #111;border-radius:26px;position:relative;box-shadow:0 10px 24px rgba(13,27,61,.16)}
+.vph::before{content:"";position:absolute;top:8px;left:50%;width:34%;height:12px;border-radius:999px;background:#111;transform:translateX(-50%)}
+.ph{margin:0;display:grid;gap:10px}
+.ph figcaption{display:grid;gap:2px;font:500 12.5px "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.04em}
+.ph figcaption span{color:var(--mute);text-transform:none;letter-spacing:0}
+/* case study numerals */
+.cs-top{position:relative}
+.cs-num{font:900 clamp(56px,7vw,96px)/.8 "Playfair Display",Georgia,serif;color:transparent;-webkit-text-stroke:1.5px var(--blue);letter-spacing:-.04em;margin-right:auto;order:-1;flex-basis:100%}
+/* pill tags */
+.tags span{border-radius:999px;padding:5px 14px;box-shadow:2px 2px 0 var(--ink)}
+/* UGC: coming soon + rate card */
+.ugc.two{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(16px,2.4vw,28px);align-items:stretch}
+.ugc.two .soon{max-width:none}
+.rate{background:var(--navy);color:#fff;padding:clamp(24px,4vw,44px);display:grid;gap:14px;align-content:start;justify-items:start}
+.rate .mono{font-size:13px;color:#9fb3ff}
+.rate h3{margin:0;font:900 clamp(28px,3.4vw,40px)/1.05 "Playfair Display",Georgia,serif}
+.rate h3 i{font-weight:700;color:#9fb3ff}
+.rate p{margin:0;color:#d6dcf0}
+.rate .btn{border-color:#fff;color:#fff;margin-top:6px}
+.rate .btn:hover{background:#fff;color:var(--navy)}
+@media(max-width:860px){.ugc.two{grid-template-columns:1fr}}
+@media(max-width:640px){.lockup .mark{margin-bottom:44px}.lockup .sig{font-size:36px;bottom:-12px;right:0}}
+.ugrid{grid-template-columns:repeat(4,minmax(0,230px));justify-content:space-between}
+@media(max-width:640px){.ugrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.blogos img.ha{height:clamp(38px,4vw,52px)}

@@ -6,13 +6,13 @@
 <title>Case studies · Edwin Singh</title>
 <meta name="claude:search" content="Case studies page of a personal website for a Seattle marketer and content creator. Two project write-ups, each with a headline result, the brief, what he did and the results: content across two accounts for a bookstore and a Chinatown book club, with video placeholders, and the launch of airline co-brand credit cards. White broadsheet look with cobalt labels, graph paper and monospace details.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@500&family=Mr+Dafoe&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <nav><div class="in">
-  <a class="logo" href="index.html"><img src="logo.png" alt="Anxious Dog" width="1406" height="309"></a>
+  <a class="logo" href="index.html"><img src="logo.png" alt="Anxious Dawg" width="1615" height="309"><span class="sig" aria-hidden="true">by Edwin Singh</span></a>
   <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
   <div class="links" id="menu">
     <a href="index.html">Home</a>
@@ -26,7 +26,7 @@
 
 <header class="band phead mast" id="top" style="padding-bottom:clamp(28px,3.5vw,48px)"><div class="wrap">
   <div class="dateline top"><span>Edwin Singh · Marketing &amp; content</span><span class="mono">section: case studies</span><span>2024 – present</span></div>
-  <h1 style="margin:clamp(14px,2vw,26px) 0">Case <i>studies</i></h1>
+  <h1 class="has-scr" style="margin:clamp(14px,2vw,26px) 0">Case <i>studies</i><span class="scr">two stories</span></h1>
   <div class="dateline"><span>How the work got done: the brief, the approach and what changed.</span><span>Two stories: content and a card launch ↓</span></div>
   <div class="csidx" id="idx"></div>
 </div></header>
@@ -56,7 +56,7 @@
 
 <footer>
   <span>Edwin Singh · Seattle, WA</span>
-  <span>© 2026 Anxious Dog</span>
+  <span>© 2026 Anxious Dawg</span>
 </footer>
 
 <script>
@@ -92,11 +92,11 @@ const cases=[
 ];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-$("idx").innerHTML=cases.map(c=>`<a href="#${c.id}"><span class="mono">${esc(c.tag)}</span><b>${esc(c.co)}</b><em>${esc(c.big[0])}</em></a>`).join("");
+$("idx").innerHTML=cases.map((c,i)=>`<a href="#${c.id}"><span class="mono">0${i+1} · ${esc(c.tag)}</span><b>${esc(c.co)}</b><em>${esc(c.big[0])}</em></a>`).join("");
 const logo=c=>c.logo?`<img src="${c.logo[0]}" alt="${esc(c.logo[1])}">${c.logo2?`<img class="l2" src="${c.logo2[0]}" alt="${esc(c.logo2[1])}">`:""}`:`<span class="wm serif">Mam's Bookstore <i>&amp;</i> Chinatown Book Club</span>`;
 const fig=f=>f?`<div class="fig"><h4>${esc(f.h)}</h4><p class="cap">${esc(f.cap)}</p>${f.rows.map(([l,v])=>`<div class="row"><span>${esc(l)}</span><i style="width:${v/f.max*100}%"></i><span>${esc(f.fmt(v))}</span></div>`).join("")}</div>`:"";
 $("cases").innerHTML=cases.map((c,i)=>`<article class="band cs ${i%2?"paper":""}" id="${c.id}"><div class="wrap">
-<div class="cs-top"><div class="cs-logo">${logo(c)}</div><span class="tag">${esc(c.tag)}</span></div>
+<div class="cs-top"><span class="cs-num" aria-hidden="true">0${i+1}</span><div class="cs-logo">${logo(c)}</div><span class="tag">${esc(c.tag)}</span></div>
 <h2>${c.t}</h2>
 <dl class="cs-meta">${c.meta.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>
 <div class="cs-body">
