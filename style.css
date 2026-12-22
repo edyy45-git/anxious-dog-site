@@ -609,3 +609,7 @@ footer{align-items:center}
 .semi .tag{background:var(--sc);color:#0c0f1a;font-family:"Share Tech Mono",monospace;clip-path:polygon(0 0,calc(100% - 7px) 0,100% 7px,100% 100%,0 100%)}
 .semi .tags span{background:transparent;color:var(--sc);border-color:rgba(0,229,255,.55);box-shadow:none;font-family:"Share Tech Mono",monospace}
 @media(max-width:760px){.semi{margin-block:80px}.semi .bleed{height:110px}}
+/* circuit traces reaching up out of the side-projects section into the white above */
+.semi .traces{position:absolute;left:0;right:0;width:100%;top:calc(-1 * clamp(260px,24vw,360px));height:clamp(620px,62vw,900px);z-index:-1;pointer-events:none;opacity:.55;
+ -webkit-mask:linear-gradient(to bottom,transparent 0,#000 30%,#000 55%,transparent 100%);mask:linear-gradient(to bottom,transparent 0,#000 30%,#000 55%,transparent 100%)}
+@media(max-width:760px){.semi .traces{opacity:.35;top:-160px;height:520px}}
