@@ -95,7 +95,8 @@ footer div{display:flex;flex-wrap:wrap;gap:0 18px}
 #found small,#mine small{display:block;color:var(--mute);font-size:14px}
 #found .text{display:block;width:auto;border:0}
 #amount{padding:14px 16px 16px;border-radius:16px;background:var(--card);border:2px solid var(--matcha);display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px}
-#amount>*{grid-column:1/-1}#amount>label{grid-column:auto}
+#amount>*{grid-column:1/-1}#amount>label{grid-column:auto}#amount.weigh>label{grid-column:1/-1}
+#amount .meals{display:grid;gap:6px;grid-template-columns:1fr 1fr}#amount .meals input:disabled+span{opacity:.45}#amount .note{margin:0}
 #amount output{font-weight:600}#amount output b{display:block;font:800 34px/1.1 "Barlow Condensed",sans-serif}
 #amount div{display:flex;gap:18px;flex-wrap:wrap}
 select{display:block;width:100%;min-height:52px;margin-top:4px;padding:0 10px;border:2px solid var(--edge);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;font-size:17px}
@@ -378,7 +379,11 @@ $('#name').addEventListener('input',()=>{unpick();drawAgain();look()});
 /* ---------- food database ---------- */
 // A picked food has values for one unit, and portions that say how many units each one is.
 let picked=null,hunt=0,shown=5,hits=[];
-const typed=()=>{const m=$('#name').value.match(/^\s*(\d+(?:\.\d+)?)\s+\p{L}/u);return m&&+m[1]>0&&+m[1]<=50?+m[1]:1};
+// "2 eggs" means two of them; "150g rice" or "rice 150 g" means weight
+const WEIGHT=/(?:^|\s)(\d+(?:\.\d+)?)\s*(?:g|gr|gram|grams)(?=\s|$)/i;
+const typed=()=>{const v=$('#name').value,w=v.match(WEIGHT),m=v.match(/^\s*(\d+(?:\.\d+)?)\s+\p{L}/u);
+  if(w&&+w[1]>0&&+w[1]<=5000)return{grams:+w[1],qty:1};return{qty:m&&+m[1]>0&&+m[1]<=50?+m[1]:1}};
+let weigh=false;try{weigh=localStorage.getItem('foodlog-grams')==='1'}catch(e){}
 function drawFound(list,msg=''){
   hits=list;$('#found').hidden=!list.length&&!msg;
   $('#found').innerHTML=msg?`<p class="note">${msg}</p>`:list.slice(0,shown).map((f,i)=>{const p=portions(f)[0];return `<button type="button" data-i="${i}">${px(f.name)}<span>${esc(f.name)}<small>${esc(p.label)}</small></span><span>${cal(f.kcal*p.x)}</span></button>`}).join('')+
@@ -387,7 +392,7 @@ function drawFound(list,msg=''){
 async function look(more){
   const q=$('#name').value,me=++hunt;if(!more)shown=5;
   if(q.trim().length<2){drawFound([]);return}
-  try{const {searchFoods}=await import('/food/search.js');const r=await searchFoods(q,15);if(me===hunt&&!picked)drawFound(r)}
+  try{const {searchFoods}=await import('/food/search.js');const r=await searchFoods(q.replace(WEIGHT,' '),15);if(me===hunt&&!picked)drawFound(r)}
   catch(e){if(me===hunt&&!picked)drawFound([],'The food database didn’t load. Check your connection, or log it without numbers.')}
 }
 $('#name').addEventListener('focus',()=>import('/food/search.js').then(m=>m.loadFoods()).catch(()=>{}),{once:true});
@@ -397,21 +402,35 @@ function portions(f){
   else if(i<0&&f.typical)out.unshift({label:`1 typical serving (${f.typical} g)`,x:f.typical/100});
   out.push({label:'grams',x:.01,bulk:true});return out;
 }
-function choose(name,per,por,qty,mine){
-  hunt++;picked={per,por,at:0,mine};for(const k of ['kcal','protein','carbs','fat'])$('#add').elements[k].value='';$('#name').value=name;drawFound([]);
-  $('#amount').innerHTML=`<label>How many<input id="qty" type="number" inputmode="decimal" min="0" max="5000" step="any" value="${qty}"></label><label>Portion<select id="por">${por.map((p,i)=>`<option value="${i}">${esc(p.label)}</option>`).join('')}</select></label><output for="qty por"></output><div><button type="button" class="text" data-act="drop">Don’t use these numbers</button>${mine?'<button type="button" class="text" data-act="edit">Edit this food</button>':''}</div>`;
+const tidyQty=n=>+n.toFixed(n<10?1:0);
+function choose(name,per,por,{qty=1,grams},mine){
+  const bulk=por.find(p=>p.bulk),ml=bulk&&bulk.label==='mL',list=por.filter(p=>!p.bulk);
+  hunt++;picked={per,list,bulk,at:0,mine,weigh:!!bulk&&(weigh||grams>0)};
+  for(const k of ['kcal','protein','carbs','fat'])$('#add').elements[k].value='';$('#name').value=name;drawFound([]);
+  $('#amount').innerHTML=`<div class="meals" role="group" aria-label="Measure by"><label><input type="radio" name="by" value="0" ${picked.weigh?'':'checked'}><span>Servings</span></label><label><input type="radio" name="by" value="1" ${picked.weigh?'checked':''} ${bulk?'':'disabled'}><span>${ml?'Milliliters':'Grams'}</span></label></div>
+    ${bulk?'':'<p class="note">To log this by grams, edit it and put the weight in its serving size, like “1 bar (40g)”.</p>'}
+    <label><span id="qtyl"></span><input id="qty" type="number" inputmode="decimal" min="0" max="5000" step="any" value="${picked.weigh?tidyQty(grams||qty*list[0].x/bulk.x):qty}"></label><label id="porl">Portion<select id="por">${list.map((p,i)=>`<option value="${i}">${esc(p.label)}</option>`).join('')}</select></label><output for="qty por"></output><div><button type="button" class="text" data-act="drop">Don’t use these numbers</button>${mine?'<button type="button" class="text" data-act="edit">Edit this food</button>':''}</div>`;
   $('#amount').hidden=false;drawAmount();drawNums();drawAgain();
 }
 function unpick(){if(!picked)return;picked=null;$('#amount').hidden=true;$('#amount').innerHTML='';drawNums()}
 function worked(){
-  const q=+$('#qty').value,p=picked.por[picked.at];if(!(q>0))return null;
+  const q=+$('#qty').value,p=picked.weigh?picked.bulk:picked.list[picked.at];if(!(q>0))return null;
   const o={};for(const k of ['kcal','protein','carbs','fat'])o[k]=picked.per[k]==null?null:picked.per[k]*q*p.x;
   o.amount=p.bulk?q+' '+p.label:(q===1?p.label:q+' × '+p.label);return o;
 }
-function drawAmount(){const w=worked();$('#amount output').innerHTML=w?`<b>${w.kcal!=null?cal(w.kcal):'No calories saved'}</b>${macros(w)}`:'Enter how many you had'}
+function drawAmount(){
+  const w=worked(),g=picked.weigh;$('#amount').classList.toggle('weigh',g);$('#porl').hidden=g;
+  $('#qtyl').textContent=!g?'How many':picked.bulk.label==='mL'?'How many mL':'How many grams';
+  $('#amount output').innerHTML=w?`<b>${w.kcal!=null?cal(w.kcal):'No calories saved'}</b>${macros(w)}`:'Enter how much you had';
+}
 $('#amount').addEventListener('input',e=>{
-  if(e.target.id==='por'){const was=picked.por[picked.at],now=picked.por[picked.at=+e.target.value];
-    if(!!was.bulk!==!!now.bulk){const q=+$('#qty').value||1;$('#qty').value=now.bulk?Math.round(q*was.x/now.x):1}}
+  if(e.target.id==='por')picked.at=+e.target.value;
+  if(e.target.name==='by'){
+    // carry the amount across: 2 eggs becomes 100 grams, and back
+    const g=e.target.value==='1',q=+$('#qty').value||0,x=picked.list[picked.at].x/picked.bulk.x;
+    picked.weigh=weigh=g;try{localStorage.setItem('foodlog-grams',g?'1':'0')}catch(x){}
+    $('#qty').value=q?(g?tidyQty(q*x):+(q/x).toFixed(2)):'';
+  }
   drawAmount();
 });
 $('#amount').addEventListener('click',e=>{const a=e.target.dataset.act;if(a==='drop'){unpick();$('#name').focus()}if(a==='edit')openFood(picked.mine)});
@@ -423,7 +442,7 @@ $('#found').addEventListener('click',e=>{
 function chooseMine(f){
   const por=[{label:f.serving?`1 serving (${f.serving.replace(/[()]/g,' ').replace(/\s+/g,' ').trim()})`:'1 serving',x:1}];
   if(f.grams)por.push({label:f.unit==='ml'?'mL':'grams',x:1/f.grams,bulk:true});
-  choose(f.name,f,por,1,f.id);
+  choose(f.name,f,por,{},f.id);
 }
 $('#mine').addEventListener('click',e=>{const b=e.target.closest('button');const f=b&&foods.find(x=>x.id===b.dataset.id);if(f){chooseMine(f);$('#add').scrollIntoView({block:'start'})}});
 
