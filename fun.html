@@ -101,18 +101,18 @@ b.addEventListener("click",async()=>{
 <script>{const n=document.querySelector('nav'),b=n.querySelector('.burger'),set=o=>{n.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu')};b.addEventListener('click',()=>set(!n.classList.contains('open')));n.querySelectorAll('.links a').forEach(a=>a.addEventListener('click',()=>set(false)));addEventListener('keydown',e=>{if(e.key==='Escape')set(false)})}</script>
 <script>{
 const lists=[
- {id:"desserts",name:"Desserts",items:[["Matcha ice cream"],["Dole Whip"],["Hawaiian fruit cakes"],["Mango sticky rice"],["Banana cream pudding"]]},
- {id:"pokemon",name:"Pokémon",items:[["Pikachu",["pikachu"],"#025"],["Oshawott",["oshawott"],"#501"],["Riolu / Lucario",["riolu","lucario"],"#447 / #448"],["Bidoof",["bidoof"],"#399"],["Charizard",["charizard"],"#006"],["Mewtwo",["mewtwo"],"#150"],["Heracross",["heracross"],"#214"],["Rowlet",["rowlet"],"#722"],["Rockruff / Lycanroc",["rockruff","lycanroc"],"#744 / #745"],["Greninja",["greninja"],"#658"],["Cubone",["cubone"],"#104"]]},
- {id:"games",name:"Games",items:[["Cyberpunk 2077"],["Halo 3"],["Call of Duty 4: Modern Warfare"],["Fallout: New Vegas"]]}
+ {id:"desserts",name:"Desserts",items:[["Matcha ice cream",["sprites/matcha.png"]],["Dole Whip",["sprites/dolewhip.png"]],["Hawaiian fruit cakes",["sprites/fruitcake.png"]],["Mango sticky rice",["sprites/mangorice.png"]],["Banana cream pudding",["sprites/pudding.png"]]]},
+ {id:"pokemon",name:"Pokémon",items:[["Pikachu",["pikachu"],"#025"],["Oshawott",["oshawott"],"#501"],["Riolu / Lucario",["riolu","lucario"],"#447 / #448"],["Bidoof",["bidoof"],"#399"],["Charizard",["charizard"],"#006"],["Mewtwo",["mewtwo"],"#150"],["Heracross",["heracross"],"#214"],["Rowlet",["rowlet"],"#722"],["Rockruff / Lycanroc",["rockruff","lycanroc"],"#744 / #745"],["Greninja",["greninja"],"#658"],["Cubone",["cubone"],"#104"]].map(([n,f,d])=>[n,f.map(x=>`pokemon/${x}.png`),d])},
+ {id:"games",name:"Games",items:[["Cyberpunk 2077",0,0,"cyberpunk-2077"],["Halo 3",0,0,"halo-3"],["Call of Duty 4: Modern Warfare",0,0,"cod4"],["Fallout: New Vegas",["sprites/bottlecap.png"],"+ the whole Fallout series"],["Zelda: Majora's Mask",0,"+ the whole Legend of Zelda series","majoras-mask"],["Dying Light",0,0,"dying-light"],["RollerCoaster Tycoon 2",["sprites/coaster.png"]],["Cities: Skylines / SimCity",0,0,"cities-skylines"],["Army Men: RTS",0,0,"army-men-rts"],["Grand Theft Auto VI",0,"Recent!","gta-6"]]}
 ];
 const $=id=>document.getElementById(id),tabs=$("ctabs"),list=$("clist"),det=$("cdetail"),cnt=$("ccount");
 const esc=t=>{const d=document.createElement("div");d.textContent=t;return d.innerHTML};
 const pad=n=>String(n).padStart(2,"0");
 let cur=0,sel=0;
 tabs.innerHTML=lists.map((l,i)=>`<button class="ctab" type="button" role="tab" id="tab-${l.id}" aria-controls="clist">${esc(l.name)}</button>`).join("");
-const sprites=it=>it[1]?`<span class="csp">${it[1].map(f=>`<img src="pokemon/${f}.png" alt="" width="96" height="96">`).join("")}</span>`:"";
+const sprites=it=>it[3]?`<span class="csp"><img class="cv" src="covers/${it[3]}.jpg" alt="" loading="lazy"></span>`:it[1]?`<span class="csp">${it[1].map(f=>`<img src="${f}" alt="" width="96" height="96">`).join("")}</span>`:"";
 function detail(){const l=lists[cur],it=l.items[sel];
- det.innerHTML=`<span class="mono">${esc(l.name)} · rank ${pad(sel+1)}/${pad(l.items.length)}</span>${it[1]?`<div class="cbig">${it[1].map(f=>`<img src="pokemon/${f}.png" alt="" width="96" height="96">`).join("")}</div>`:`<div class="cnum">${pad(sel+1)}</div>`}<b>${esc(it[0])}</b>${it[2]?`<span class="mono">${esc(it[2])}</span>`:""}`;
+ det.innerHTML=`<span class="mono">${esc(l.name)} · rank ${pad(sel+1)}/${pad(l.items.length)}</span>${it[3]?`<div class="cbig"><img class="cover" src="covers/${it[3]}.jpg" alt="${esc(it[0])} cover art"></div>`:it[1]?`<div class="cbig">${it[1].map(f=>`<img src="${f}" alt="" width="96" height="96">`).join("")}</div>`:`<div class="cnum">${pad(sel+1)}</div>`}<b>${esc(it[0])}</b>${it[2]?`<span class="mono">${esc(it[2])}</span>`:""}`;
  [...list.children].forEach((li,i)=>li.classList.toggle("on",i===sel));}
 function show(i){cur=(i+lists.length)%lists.length;sel=0;const l=lists[cur];
  [...tabs.children].forEach((t,k)=>{t.setAttribute("aria-selected",k===cur);t.tabIndex=k===cur?0:-1});

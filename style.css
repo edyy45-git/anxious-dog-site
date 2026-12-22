@@ -532,3 +532,7 @@ footer{align-items:center}
 .ccount{color:var(--sal)}
 @media(max-width:760px){.clist li.on .bars{display:none}.clist li.on .chip{width:28px;height:24px}}
 @media(max-width:760px){.cmenu .hud{display:none}}
+.csp img.cv{width:auto;height:46px;image-rendering:auto;margin:0;border:1px solid rgba(94,246,255,.35)}
+.cbig img.cover{width:auto;height:220px;max-width:100%;object-fit:contain;image-rendering:auto;margin:0;border:1px solid rgba(94,246,255,.5);box-shadow:0 0 24px rgba(94,246,255,.18)}
+.clist li{min-height:50px}
+@media(max-width:760px){.csp img.cv{height:40px}}
