@@ -94,16 +94,11 @@ textarea:focus-visible{outline:3px solid var(--ink);outline-offset:1px}
 #gate .tag i{width:44px;height:12px;border-radius:6px;background:var(--work)}#gate .tag i+i{background:var(--rest)}
 #gate h2{font:800 clamp(44px,8vw,72px)/1 "Barlow Condensed",sans-serif;margin:0}
 #gate p{margin:0;font-size:18px;color:#d6d6d6}
-#gate form{display:flex;flex-direction:column;gap:12px;margin-top:6px}
-#gate input{font:18px Barlow,system-ui,sans-serif;min-height:60px;padding:0 18px;border-radius:14px;border:2px solid #555;background:#1f1f1f;color:#fff;-webkit-user-select:text;user-select:text}
-#gate input:focus-visible{outline:3px solid var(--work);outline-offset:2px;border-color:var(--work)}
+#gate .embed{background:#fff;border-radius:16px;overflow:hidden;margin-top:4px}
+#gate iframe{display:block;width:100%;height:320px;border:0;background:#fff}
 #gate .go{min-height:64px;border:0;border-radius:14px;background:var(--work);color:#fff;font:800 28px/1 "Barlow Condensed",sans-serif}
-#gate .go:disabled{opacity:.6}
-#gate .alt{min-height:56px;border-radius:14px;border:2px solid #fff;background:transparent;color:#fff;font:800 22px/1 "Barlow Condensed",sans-serif;display:grid;place-items:center;text-decoration:none}
-#gate small{color:#a8a8a8;font-size:14px}
-#gate .err{color:#ffb4a3;font-size:16px;min-height:1.4em}
-#gate .fallback{display:flex;flex-direction:column;gap:12px}
-#gate .fallback[hidden]{display:none}
+#gate small{color:#a8a8a8;font-size:15px}
+#gate small a{color:#fff}
 </style>
 </head>
 <body>
@@ -111,19 +106,10 @@ textarea:focus-visible{outline:3px solid var(--ink);outline-offset:1px}
   <div class="box">
     <div class="tag" aria-hidden="true"><i></i><i></i></div>
     <h2 id="gate-h">Unlock the interval timer</h2>
-    <p>It&rsquo;s free for Anxious Dawg readers. Enter your email to subscribe on Substack and start your workout.</p>
-    <form id="gate-f" novalidate>
-      <label for="gate-e" class="note" style="color:#d6d6d6;font-size:16px;margin:0">Email</label>
-      <input id="gate-e" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" required placeholder="you@example.com">
-      <div class="err" id="gate-err" role="alert"></div>
-      <button class="go" id="gate-go" type="submit">Subscribe and unlock</button>
-      <small>Substack will send you a confirmation email. You can unsubscribe at any time.</small>
-    </form>
-    <div class="fallback" id="gate-fb" hidden>
-      <p>Couldn&rsquo;t reach Substack from here. Subscribe on Substack instead, then come back and unlock.</p>
-      <a class="alt" href="https://anxiousdawg.substack.com/subscribe" target="_blank" rel="noopener">Subscribe on Substack</a>
-      <button class="go" id="gate-ok" type="button">I&rsquo;ve subscribed, unlock</button>
-    </div>
+    <p>It&rsquo;s free for Anxious Dawg readers. Subscribe below, then unlock the timer and start your workout.</p>
+    <div class="embed"><iframe src="https://anxiousdawg.substack.com/embed" title="Subscribe to Anxious Dawg on Substack" scrolling="no" loading="eager"></iframe></div>
+    <button class="go" id="gate-ok" type="button">I&rsquo;m subscribed, unlock the timer</button>
+    <small>Already a subscriber? Tap the button. If the form doesn&rsquo;t load, <a href="https://anxiousdawg.substack.com/subscribe" target="_blank" rel="noopener">subscribe on Substack</a> and come back.</small>
   </div>
 </section>
 <div class="app">
@@ -185,23 +171,7 @@ const $=s=>document.querySelector(s);
   const gate=$('#gate'),app=document.querySelector('.app'),KEY='ivt-unlocked';
   let open=true;try{open=localStorage.getItem(KEY)!=='1'}catch(e){}
   const unlock=()=>{try{localStorage.setItem(KEY,'1')}catch(e){}gate.hidden=true;app.inert=false};
-  if(open){gate.hidden=false;app.inert=true;setTimeout(()=>$('#gate-e').focus(),50)}
-  const err=$('#gate-err'),go=$('#gate-go');
-  const fallback=()=>{$('#gate-fb').hidden=false;$('#gate-f').hidden=true};
-  $('#gate-f').addEventListener('submit',async e=>{
-    e.preventDefault();err.textContent='';
-    const email=$('#gate-e').value.trim();
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){err.textContent='Enter a valid email address.';$('#gate-e').focus();return}
-    go.disabled=true;go.textContent='Subscribing\u2026';
-    try{
-      const res=await fetch('/api/subscribe',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email})});
-      const data=await res.json().catch(()=>({}));
-      if(data.ok){unlock();return}
-      if(data.error==='email'){err.textContent='That email doesn\u2019t look right. Check it and try again.'}
-      else fallback();
-    }catch(x){fallback()}
-    go.disabled=false;go.textContent='Subscribe and unlock';
-  });
+  if(open){gate.hidden=false;app.inert=true}
   $('#gate-ok').addEventListener('click',unlock);
 }
 const fmt=s=>{s=Math.max(0,Math.ceil(s));const m=Math.floor(s/60),r=s%60;return m+':'+String(r).padStart(2,'0')};
