@@ -27,7 +27,7 @@ The "New on the newsletter" card at the top fills itself from Substack.
 ## Food log
 
 anxiousdawg.com/foodlog/ is a food log (the old /food/ address redirects here). The app is `foodlog/index.html`. Entries are saved in the visitor's
-own browser (localStorage, key `foodlog-v1`), never on the site. It isn't linked from other pages.
+own browser (localStorage, key `foodlog-v1`), and online only if they sign in to sync. It isn't linked from other pages.
 The pixel foods are cells in `foodlog/foods.png`, 96px each and 7 to a row, in the same order as the `ART`
 list in the page. To make a word show a certain food, add it to that food's line in `ART`.
 
@@ -35,3 +35,7 @@ list in the page. To make a word show a certain food, add it to that food's line
   searched by `foodlog/search.js`. To update it, see `tools/build-foods.py`.
 - `foodlog/label.js` reads a photo of a US Nutrition Facts panel on the visitor's device. The recognition
   engine, Tesseract (Apache-2.0), is in `foodlog/ocr/` and only loads when someone scans.
+- Sync is optional and uses Supabase. `foodlog/sync.js` handles sign-in and syncing, and
+  `foodlog/sync-config.js` holds the project URL and publishable key; while those are empty, sync is hidden.
+  The database is set up by pasting `tools/foodlog-supabase.sql` into Supabase's SQL Editor.
+  Never put a secret or service_role key in this repository.

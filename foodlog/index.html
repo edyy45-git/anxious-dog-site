@@ -170,8 +170,12 @@ dialog .pill{min-height:52px;padding:0 12px;border-radius:16px}
     <section id="minebox"><h2>My foods</h2><div id="mine"></div></section>
     <section id="list" aria-label="Entries for this day"></section>
     <section id="weekbox"><h2 id="weekh"></h2><table id="week2"></table><p class="note">Averages count only days with numbers.</p></section>
+    <section id="syncbox" hidden><h2>Sync</h2><p id="syncmsg" role="status" style="margin:4px 0 0"></p>
+      <div class="row"><button class="text" id="signin" type="button">Sign in</button><button class="text" id="syncnow" type="button">Sync now</button><button class="text" id="signout" type="button">Sign out</button><button class="text" id="forget" type="button">Delete synced data</button></div>
+    </section>
     <footer>
-      <p class="note">Your log is saved only in this browser. On iPhone, add this page to your Home Screen before you start, since Safari can clear sites you haven&rsquo;t opened in a week.</p>
+      <p class="note" id="where"></p>
+      <p class="note">On iPhone, add this page to your Home Screen before you start, since Safari can clear sites you haven&rsquo;t opened in a week.</p>
       <p class="note">Food numbers come from the USDA&rsquo;s FoodData Central survey foods. They&rsquo;re typical values, so your plate may differ. Label photos are read on your device and never uploaded.</p>
       <div>
         <button class="text" id="backup" type="button">Save a backup</button>
@@ -199,6 +203,16 @@ dialog .pill{min-height:52px;padding:0 12px;border-radius:16px}
       <label class="wide">Note<input name="note" maxlength="300"></label>
     </div>
     <div class="acts"><button class="go">Save changes</button><button class="pill" id="del" type="button">Delete</button><button class="pill" id="cancel" type="button">Cancel</button></div>
+  </form>
+</dialog>
+<dialog id="signd" aria-labelledby="signh">
+  <form id="signf">
+    <h2 id="signh" style="margin:0">Sync your log</h2>
+    <p id="signmsg" role="status" style="margin:0"></p>
+    <label id="mailrow">Email<input name="email" type="email" maxlength="200" autocomplete="email" required></label>
+    <label id="coderow">Code from the email<input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9 ]{6,12}" maxlength="12" title="The number from the email" required></label>
+    <div class="acts"><button class="go" id="signgo"></button><button class="pill" id="signcancel" type="button">Cancel</button></div>
+    <button class="text" id="resend" type="button">Use a different email or get a new code</button>
   </form>
 </dialog>
 <dialog id="goals" aria-labelledby="goalsh">
@@ -317,25 +331,40 @@ const newId=()=>Date.now().toString(36)+'-'+(seq++)+Math.random().toString(36).s
 function warn(t){$('#alert').textContent=t;$('#alert').hidden=!t}
 const NUMS=['kcal','protein','carbs','fat'];
 const cleanGoals=g=>Object.fromEntries(NUMS.map(k=>[k,num(g&&g[k])||null]));
-let entries=[],foods=[],goals=cleanGoals(),broken=false;
+// sync: {user, since, off, m:{'entry:id':{t:changed at, d:1 not sent yet, x:1 deleted}}}, or null if never signed in
+let entries=[],foods=[],goals=cleanGoals(),sync=null,broken=false;
 function load(){
   try{
     const raw=localStorage.getItem(KEY);
     const d=raw?JSON.parse(raw):{entries:[]};
     if(!Array.isArray(d.entries))throw 0;
-    entries=d.entries.map(clean).filter(Boolean);foods=(Array.isArray(d.foods)?d.foods:[]).map(cleanFood).filter(Boolean);goals=cleanGoals(d.goals);broken=false;
-  }catch(e){broken=true;entries=[];foods=[];goals=cleanGoals();warn('Your saved log can’t be read in this browser. Nothing new will be saved, so the old data stays untouched. Check that site storage is allowed, then reload.')}
+    entries=d.entries.map(clean).filter(Boolean);foods=(Array.isArray(d.foods)?d.foods:[]).map(cleanFood).filter(Boolean);goals=cleanGoals(d.goals);sync=d.sync&&d.sync.user&&d.sync.m?d.sync:null;broken=false;
+  }catch(e){broken=true;entries=[];foods=[];goals=cleanGoals();sync=null;warn('Your saved log can’t be read in this browser. Nothing new will be saved, so the old data stays untouched. Check that site storage is allowed, then reload.')}
 }
 // Re-reads first so another open tab's entries are never overwritten. Returns false if the change didn't stick.
 function commit(change,changeFoods,newGoals){
   load();if(broken)return false;
-  const next=change?change(entries):entries,nextFoods=changeFoods?changeFoods(foods):foods;
-  try{localStorage.setItem(KEY,JSON.stringify({v:1,entries:next,foods:nextFoods,goals:newGoals||goals}))}
+  const next=change?change(entries):entries,nextFoods=changeFoods?changeFoods(foods):foods,nextGoals=newGoals||goals,nextSync=stamp(next,nextFoods,nextGoals);
+  try{localStorage.setItem(KEY,JSON.stringify({v:1,entries:next,foods:nextFoods,goals:nextGoals,sync:nextSync}))}
   catch(e){warn('That didn’t save because this browser’s storage is full or blocked. Save a backup, then free up space.');render();return false}
-  entries=next;foods=nextFoods;goals=newGoals||goals;warn('');
+  entries=next;foods=nextFoods;goals=nextGoals;sync=nextSync;warn('');soon();
   try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch(e){}
   return true;
 }
+// Marks what changed, so sync knows what to send. Deletions leave a marker behind.
+function stamp(e2,f2,g2){
+  if(!sync)return null;
+  const m={...sync.m},now=Date.now(),mark=(k,x)=>{m[k]={t:Math.max(now,(m[k]?m[k].t:0)+1),d:1,...(x&&{x:1})}};
+  for(const [kind,a,b] of [['entry',entries,e2],['food',foods,f2]]){
+    if(a===b)continue;
+    const was=new Map(a.map(o=>[o.id,JSON.stringify(o)])),is=new Set(b.map(o=>o.id));
+    for(const o of b)if(was.get(o.id)!==JSON.stringify(o))mark(kind+':'+o.id);
+    for(const o of a)if(!is.has(o.id))mark(kind+':'+o.id,1);
+  }
+  if(JSON.stringify(goals)!==JSON.stringify(g2))mark('goals:goals');
+  return{...sync,m};
+}
+const saveAll=()=>localStorage.setItem(KEY,JSON.stringify({v:1,entries,foods,goals,sync}));
 addEventListener('storage',e=>{if(e.key===KEY||e.key===null){load();render()}});
 
 /* ---------- drawing ---------- */
@@ -583,7 +612,7 @@ $('#eweigh').addEventListener('input',()=>{
 ef.addEventListener('submit',e=>{
   e.preventDefault();const n=clean({...entries.find(x=>x.id===editing),...fields(ef),...(+$('#eweigh').value>0&&{amount:+$('#eweigh').value+($('#weighl span').textContent==='mL'?' mL':' grams')}),id:editing});
   if(!n){ef.elements.name.focus();return}
-  const ok=commit(es=>es.map(x=>x.id===editing?n:x));dlg.close();if(ok){render();toast('Changes saved')}
+  const ok=commit(es=>es.some(x=>x.id===editing)?es.map(x=>x.id===editing?n:x):[...es,n]);dlg.close();if(ok){render();toast('Changes saved')}
 });
 $('#cancel').addEventListener('click',()=>dlg.close());
 $('#del').addEventListener('click',()=>{
@@ -614,6 +643,102 @@ $('#file').addEventListener('change',async e=>{
   if(ok){render();toast(n?`Restored ${n} ${n===1?'item':'items'}`:'Everything in that backup is already here')}
 });
 
+/* ---------- sync ---------- */
+const calm=()=>{if(!dlg.open&&!fd.open&&!gd.open)render()};
+for(const d of [dlg,fd,gd])d.addEventListener('close',()=>render());
+let net=null,busy=false,again=false,timer=0,trouble='',lastSync='';
+function soon(){if(net&&sync&&!sync.off){clearTimeout(timer);timer=setTimeout(syncNow,1500)}}
+const store={
+  read(){
+    load();if(!sync||sync.off)throw Error('stopped');
+    const E=new Map(entries.map(e=>[e.id,e])),F=new Map(foods.map(f=>[f.id,f])),dirty=[];
+    for(const [k,m] of Object.entries(sync.m)){
+      if(!m.d)continue;const i=k.indexOf(':'),kind=k.slice(0,i),id=k.slice(i+1),data=kind==='entry'?E.get(id):kind==='food'?F.get(id):goals;
+      dirty.push({kind,id,t:m.t,deleted:!!m.x||!data,data:m.x||!data?null:data});
+    }
+    return{since:sync.since,dirty};
+  },
+  apply(sent,items,next){
+    load();if(!sync||sync.off)throw Error('stopped'); // re-read: you may have logged something meanwhile
+    for(const c of sent){const m=sync.m[c.kind+':'+c.id];if(m&&m.t===c.t)delete m.d}
+    const E=new Map(entries.map(e=>[e.id,e])),F=new Map(foods.map(f=>[f.id,f]));let g=goals;
+    for(const r of items){
+      const k=r.kind+':'+r.id,m=sync.m[k];if(m&&m.d&&m.t>=r.t)continue; // a newer change here still has to be sent
+      sync.m[k]={t:r.t,...(r.deleted&&{x:1})};
+      if(r.kind==='goals'){if(r.data)g=cleanGoals(r.data);continue}
+      const [map,fix]=r.kind==='entry'?[E,clean]:[F,cleanFood],o=r.deleted?null:fix({...r.data,id:r.id});
+      if(o)map.set(r.id,o);else if(r.deleted)map.delete(r.id);
+    }
+    entries=[...E.values()];foods=[...F.values()];goals=g;sync.since=next;saveAll();
+  }
+};
+async function syncNow(){
+  if(!net||!sync||sync.off)return;
+  if(busy){again=true;return}
+  busy=true;drawSync();
+  try{await net.exchange(store);trouble='';lastSync=new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});calm()}
+  catch(e){
+    if(e.message!=='stopped')trouble=e.code==='offline'?'You’re offline or sync can’t be reached. Changes are saved here and will sync later.':
+      e.code==='signed_out'?'You’ve been signed out. Sign in again to keep syncing. Your changes are saved here.':
+      e.code==='PGRST202'?'The sync database isn’t set up yet.':'Sync didn’t finish. Your changes are saved here and will be tried again.';
+  }
+  busy=false;drawSync();if(again){again=false;soon()}
+}
+function drawSync(){
+  const me=net&&net.session(),on=!!(me&&sync&&!sync.off);
+  $('#where').textContent=on?'Your log is saved in this browser and synced to your account.':'Your log is saved only in this browser.';
+  if(!net)return;
+  $('#syncbox').hidden=false;$('#signin').hidden=on;for(const id of ['#syncnow','#signout','#forget'])$(id).hidden=!on;
+  $('#syncmsg').textContent=on?(busy?'Syncing…':trouble||`Synced as ${me.email}`+(lastSync?`, last at ${lastSync}.`:'.')):trouble||'Sign in with your email to use the same log on your phone and computer. Your log is then also stored online, under your email address.';
+}
+const sd=$('#signd'),sf=$('#signf');let mail='';
+function signStep(code,msg){
+  $('#mailrow').hidden=code;$('#coderow').hidden=!code;sf.elements.email.disabled=code;sf.elements.code.disabled=!code;$('#resend').hidden=!code;
+  $('#signgo').textContent=code?'Sign in':'Email me a code';$('#signmsg').textContent=msg;
+  if(sd.open)sf.elements[code?'code':'email'].focus();
+}
+$('#signin').addEventListener('click',()=>{sf.reset();signStep(false,'We’ll email you a code. There’s no password.');sd.showModal()});
+$('#signcancel').addEventListener('click',()=>sd.close());
+$('#resend').addEventListener('click',()=>{sf.elements.code.value='';signStep(false,'Codes can take a minute to arrive. Check your spam folder too.')});
+sf.addEventListener('submit',async e=>{
+  e.preventDefault();const b=$('#signgo'),coding=!$('#coderow').hidden;if(b.disabled)return;b.disabled=true;
+  try{
+    if(!coding){mail=sf.elements.email.value.trim();await net.sendCode(mail);signStep(true,`Enter the code sent to ${mail}.`)}
+    else{const me=await net.checkCode(mail,sf.elements.code.value.replace(/\s/g,''));sd.close();await begin(me)}
+  }catch(x){
+    $('#signmsg').textContent=x.code==='offline'?'Sync can’t be reached. Check your connection and try again.':
+      x.code==='otp_expired'?'That code is wrong or has expired. Check it, or get a new one.':
+      /rate_limit/.test(x.code)?'Too many codes were requested. Wait an hour, then try again.':
+      /not_authorized|signup_disabled|otp_disabled/.test(x.code)?'That email address can’t sign in here yet.':
+      x.code==='email_address_invalid'||x.code==='validation_failed'?'That email address doesn’t look right.':'Sign-in didn’t work. Try again in a few minutes.';
+  }
+  b.disabled=false;
+});
+async function begin(me){
+  load();if(broken){await net.signOut();return}
+  if(sync&&sync.user===me.uid)delete sync.off;
+  else{
+    if(sync&&(entries.length||foods.length)&&!confirm(`This browser already has a log from another account. Add it to ${me.email}?`)){await net.signOut();drawSync();return}
+    // what's already here gets the oldest date, so anything in the account wins if the two differ
+    const m={};for(const x of entries)m['entry:'+x.id]={t:1,d:1};for(const x of foods)m['food:'+x.id]={t:1,d:1};if(NUMS.some(k=>goals[k]))m['goals:goals']={t:1,d:1};
+    sync={user:me.uid,since:0,m};
+  }
+  try{saveAll()}catch(e){load();await net.signOut();warn('Sync couldn’t start because this browser’s storage is full or blocked.');drawSync();return}
+  trouble='';await syncNow();
+}
+$('#syncnow').addEventListener('click',syncNow);
+$('#signout').addEventListener('click',async()=>{
+  await syncNow();load();if(sync){sync.off=1;try{saveAll()}catch(e){}}
+  await net.signOut();trouble='';lastSync='';drawSync();toast('Signed out. Your log is still in this browser.');
+});
+$('#forget').addEventListener('click',async()=>{
+  if(!confirm('Delete your account and everything synced to it? The log in this browser stays, and so do copies on your other devices, but they’ll stop syncing.'))return;
+  try{await net.deleteAccount();load();sync=null;saveAll();trouble='';lastSync='';drawSync();toast('Synced data deleted')}
+  catch(e){toast('That didn’t work, so nothing was deleted. Check your connection and try again.')}
+});
+addEventListener('online',syncNow);
+import('/foodlog/sync.js').then(m=>{if(m.enabled){net=m;drawSync();syncNow()}}).catch(()=>{});
+
 /* left open overnight: roll over to the new day */
 let autoMeal=nowMeal();
 document.addEventListener('visibilitychange',()=>{
@@ -621,9 +746,9 @@ document.addEventListener('visibilitychange',()=>{
   const t=iso(new Date()),m=nowMeal();
   if(m!==autoMeal&&!$('#name').value){autoMeal=m;setMeal($('#add'),m)}
   if(t!==today){if(day===today)day=t;today=t}
-  if(!dlg.open&&!fd.open&&!gd.open)render();
+  calm();syncNow();
 });
-setMeal($('#add'),autoMeal);drawNums();load();render();
+setMeal($('#add'),autoMeal);drawNums();load();render();drawSync();
 }
 </script>
 </body>
