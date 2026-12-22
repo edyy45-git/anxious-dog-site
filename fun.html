@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fun facts · Edwin Singh</title>
-<meta name="claude:search" content="Fun facts page of a personal website for a Seattle marketer and content creator: ranked top lists (desserts, Pokémon with pixel sprites, video games) in a video-game style tabbed menu with Q/E switching and a detail panel, plus quick facts about him. Dark cyberpunk look with neon yellow, cyan and pink, glitch headlines, scanlines and circuit-line decorations.">
+<meta name="claude:search" content="Fun facts page of a personal website for a Seattle marketer and content creator: ranked top lists (desserts, Pokémon with pixel sprites, video games, DJs, K-pop) in a video-game style tabbed menu with Q/E switching and a detail panel, plus quick facts about him. Dark cyberpunk look with neon yellow, cyan and pink, glitch headlines, scanlines and circuit-line decorations.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@500&family=Mr+Dafoe&family=Orbitron:wght@700;900&family=Chakra+Petch:ital,wght@0,400;0,500;0,600;0,700;1,600;1,700&family=Share+Tech+Mono&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
@@ -103,7 +103,9 @@ b.addEventListener("click",async()=>{
 const lists=[
  {id:"desserts",name:"Desserts",items:[["Matcha ice cream",["sprites/matcha.png"]],["Dole Whip",["sprites/dolewhip.png"]],["Hawaiian fruit cakes",["sprites/fruitcake.png"]],["Mango sticky rice",["sprites/mangorice.png"]],["Banana cream pudding",["sprites/pudding.png"]]]},
  {id:"pokemon",name:"Pokémon",items:[["Pikachu",["pikachu"],"#025"],["Oshawott",["oshawott"],"#501"],["Riolu / Lucario",["riolu","lucario"],"#447 / #448"],["Bidoof",["bidoof"],"#399"],["Charizard",["charizard"],"#006"],["Mewtwo",["mewtwo"],"#150"],["Heracross",["heracross"],"#214"],["Rowlet",["rowlet"],"#722"],["Rockruff / Lycanroc",["rockruff","lycanroc"],"#744 / #745"],["Greninja",["greninja"],"#658"],["Cubone",["cubone"],"#104"]].map(([n,f,d])=>[n,f.map(x=>`pokemon/${x}.png`),d])},
- {id:"games",name:"Games",items:[["Cyberpunk 2077",0,0,"cyberpunk-2077"],["Halo 3",0,0,"halo-3"],["Call of Duty 4: Modern Warfare",0,0,"cod4"],["Fallout: New Vegas",["sprites/bottlecap.png"],"+ the whole Fallout series"],["Zelda: Majora's Mask",0,"+ the whole Legend of Zelda series","majoras-mask"],["Dying Light",0,0,"dying-light"],["RollerCoaster Tycoon 2",["sprites/coaster.png"]],["Cities: Skylines / SimCity",0,0,"cities-skylines"],["Army Men: RTS",0,0,"army-men-rts"],["Grand Theft Auto VI",0,"Recent!","gta-6"]]}
+ {id:"games",name:"Games",items:[["Cyberpunk 2077",0,0,"cyberpunk-2077"],["Halo 3",0,0,"halo-3"],["Call of Duty 4: Modern Warfare",0,0,"cod4"],["Fallout: New Vegas",["sprites/bottlecap.png"],"+ the whole Fallout series"],["Zelda: Majora's Mask",0,"+ the whole Legend of Zelda series","majoras-mask"],["Dying Light",0,0,"dying-light"],["RollerCoaster Tycoon 2",["sprites/coaster.png"]],["Cities: Skylines / SimCity",0,0,"cities-skylines"],["Army Men: RTS",0,0,"army-men-rts"],["Grand Theft Auto VI",0,"Recent!","gta-6"]]},
+ {id:"djs",name:"DJs",items:[["Chyl"],["Juelz"],["ISOKNOCK"],["Jai Wolf"],["SICKICK"],["Seven Lions"],["Slander"],["Illenium"],["Skrillex"],["Swedish House Mafia"]]},
+ {id:"kpop",name:"K-pop",items:[["LE SSERAFIM"],["NewJeans"],["MEOVV"],["TWICE"],["JEON SOMI",0,"Solo artist"]]}
 ];
 const $=id=>document.getElementById(id),tabs=$("ctabs"),list=$("clist"),det=$("cdetail"),cnt=$("ccount");
 const esc=t=>{const d=document.createElement("div");d.textContent=t;return d.innerHTML};
@@ -118,7 +120,7 @@ function show(i){cur=(i+lists.length)%lists.length;sel=0;const l=lists[cur];
  [...tabs.children].forEach((t,k)=>{t.setAttribute("aria-selected",k===cur);t.tabIndex=k===cur?0:-1});
  list.setAttribute("aria-labelledby","tab-"+l.id);
  list.innerHTML=l.items.map((it,k)=>`<li tabindex="0" data-i="${k}"><span class="n">${pad(k+1)}</span>${sprites(it)}<b>${esc(it[0])}</b><span class="chip" aria-hidden="true"></span><span class="bars" aria-hidden="true"></span></li>`).join("");
- cnt.textContent=`${pad(l.items.length)} entries`;document.getElementById("chead").textContent=`${l.name} · ranked`;
+ tabs.children[cur].scrollIntoView({block:"nearest",inline:"nearest"});cnt.textContent=`${pad(l.items.length)} entries`;document.getElementById("chead").textContent=`${l.name} · ranked`;
  list.classList.remove("swap");void list.offsetWidth;list.classList.add("swap");detail();}
 tabs.addEventListener("click",e=>{const b=e.target.closest(".ctab");if(b)show([...tabs.children].indexOf(b))});
 document.querySelectorAll(".ckey").forEach(b=>b.addEventListener("click",()=>show(cur+ +b.dataset.step)));

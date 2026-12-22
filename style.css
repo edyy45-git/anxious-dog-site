@@ -536,3 +536,5 @@ footer{align-items:center}
 .cbig img.cover{width:auto;height:220px;max-width:100%;object-fit:contain;image-rendering:auto;margin:0;border:1px solid rgba(94,246,255,.5);box-shadow:0 0 24px rgba(94,246,255,.18)}
 .clist li{min-height:50px}
 @media(max-width:760px){.csp img.cv{height:40px}}
+.ctab{flex:0 0 auto}
+@media(max-width:760px){.ctabs{scroll-snap-type:x proximity;mask-image:linear-gradient(90deg,#000 85%,transparent)}.ctab{scroll-snap-align:start}}
