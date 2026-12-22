@@ -29,6 +29,12 @@ h1,h2,h3{margin:0;font:800 22px/1.05 "Barlow Condensed",sans-serif}
 /* the day: week strip and shelves */
 #face{background:var(--matcha);color:var(--dark);display:flex;flex-direction:column;gap:18px;padding:max(20px,env(safe-area-inset-top)) clamp(16px,4vw,48px) 28px max(clamp(16px,4vw,48px),env(safe-area-inset-left))}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px}
+.brand{display:flex;align-items:center;gap:14px;min-width:0}
+.brand .home{display:block;line-height:0;opacity:.9;transition:opacity .15s}
+.brand .home:hover,.brand .home:focus-visible{opacity:1}
+.brand .home img{height:26px;width:auto;filter:invert(1)}
+.brand h1{margin:0;padding-left:14px;border-left:1px solid currentColor}
+@media(max-width:420px){.brand .home img{height:20px}.brand{gap:10px}.brand h1{padding-left:10px}}
 .pill{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid currentColor;background:transparent;font-weight:600}
 .week{display:grid;grid-template-columns:44px repeat(7,minmax(0,1fr)) 44px;gap:2px;align-items:center;margin-inline:-8px}
 .week button{min-height:60px;padding:4px 0;border:0;border-radius:14px;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:14px;line-height:1.2}
@@ -118,7 +124,7 @@ dialog .pill{min-height:52px;padding:0 12px;border-radius:16px}
 <body>
 <div class="app">
   <section id="face" aria-label="Your day">
-    <div class="top"><h1>Food log</h1><button class="pill" id="today" type="button">Back to today</button></div>
+    <div class="top"><div class="brand"><a class="home" href="../index.html" aria-label="Anxious Dawg home"><img src="../logo.png" alt="Anxious Dawg" width="1615" height="309"></a><h1>Food log</h1></div><button class="pill" id="today" type="button">Back to today</button></div>
     <div class="week" id="week" role="group" aria-label="Pick a day"></div>
     <div><h2 id="day"></h2><p id="total"></p></div>
     <div id="shelves"></div>
