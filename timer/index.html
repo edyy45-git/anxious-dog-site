@@ -96,7 +96,8 @@ textarea:focus-visible{outline:3px solid var(--ink);outline-offset:1px}
 #gate p{margin:0;font-size:18px;color:#d6d6d6}
 #gate .embed{background:#fff;border-radius:16px;overflow:hidden;margin-top:4px}
 #gate iframe{display:block;width:100%;height:320px;border:0;background:#fff}
-#gate .go{min-height:64px;border:0;border-radius:14px;background:var(--work);color:#fff;font:800 28px/1 "Barlow Condensed",sans-serif}
+#gate .quiet{align-self:flex-start;min-height:44px;padding:0;border:0;background:none;color:#a8a8a8;font:400 16px/1.3 Barlow,system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px}
+#gate .quiet:hover{color:#d6d6d6}
 #gate small{color:#a8a8a8;font-size:15px}
 #gate small a{color:#fff}
 </style>
@@ -108,8 +109,8 @@ textarea:focus-visible{outline:3px solid var(--ink);outline-offset:1px}
     <h2 id="gate-h">Unlock the interval timer</h2>
     <p>It&rsquo;s free for Anxious Dawg readers. Subscribe below, then unlock the timer and start your workout.</p>
     <div class="embed"><iframe src="https://anxiousdawg.substack.com/embed" title="Subscribe to Anxious Dawg on Substack" scrolling="no" loading="eager"></iframe></div>
-    <button class="go" id="gate-ok" type="button">I&rsquo;m subscribed, unlock the timer</button>
-    <small>Already a subscriber? Tap the button. If the form doesn&rsquo;t load, <a href="https://anxiousdawg.substack.com/subscribe" target="_blank" rel="noopener">subscribe on Substack</a> and come back.</small>
+    <small>If the form doesn&rsquo;t load, <a href="https://anxiousdawg.substack.com/subscribe" target="_blank" rel="noopener">subscribe on Substack</a> and come back.</small>
+    <button class="quiet" id="gate-ok" type="button">Already subscribed? Unlock the timer</button>
   </div>
 </section>
 <div class="app">
