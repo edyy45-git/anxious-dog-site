@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Timer">
+<meta name="theme-color" content="#141414">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="/timer/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/timer/icon-180.png">
+<link rel="icon" type="image/png" href="/timer/icon-192.png">
+<title>Workout interval timer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f4f1,#121212);--card:light-dark(#fff,#1d1d1d);--ink:light-dark(#141414,#f2f2f2);--mute:light-dark(#5d5d5d,#a8a8a8);--line:light-dark(#dcdcd6,#333);
+--work:#ff4b1f;--rest:#1f5cff;--prep:#ffc629;--done:#18c27a;--idle:light-dark(#141414,#262626)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.app{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr);min-height:100dvh}
+@media(max-width:860px){.app{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:861px){#face{position:sticky;top:0;height:100dvh;align-self:start}}
+
+/* timer face */
+#face{position:relative;overflow:hidden;background:var(--idle);color:#fff;display:flex;flex-direction:column;padding:max(20px,env(safe-area-inset-top)) clamp(16px,4vw,48px) 24px max(clamp(16px,4vw,48px),env(safe-area-inset-left));min-height:70dvh;transition:background .35s}
+#fill{position:absolute;inset:auto 0 0 0;height:0;background:rgba(0,0,0,.14);pointer-events:none}
+#face>*:not(#fill){position:relative}
+#face[data-p=work]{background:var(--work)}
+#face[data-p=rest]{background:var(--rest)}
+#face[data-p=prep]{background:var(--prep);color:#141414}
+#face[data-p=done]{background:var(--done);color:#08281a}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{margin:0;font:800 22px/1.05 "Barlow Condensed",sans-serif;opacity:.85}
+.top .tools{display:flex;gap:8px}
+.ghost{min-height:44px;padding:0 14px;border-radius:999px;border:2px solid currentColor;background:transparent;font-weight:600;opacity:.85}
+.mid{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:12px 0}
+#phase{font:800 clamp(40px,8vw,88px)/1 "Barlow Condensed",sans-serif;letter-spacing:.01em}
+#clock{font:800 clamp(110px,min(22vw,30dvh),300px)/.92 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+#next{font-size:clamp(17px,2.2vw,24px);font-weight:600;opacity:.85;min-height:1.5em}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;border-top:2px solid currentColor;padding-top:14px;opacity:.95}
+.stats b{display:block;font:800 clamp(28px,4.2vw,46px)/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}
+.stats span{font-size:15px;opacity:.85}
+#bar{height:10px;border-radius:5px;background:rgba(255,255,255,.25);margin-top:14px;overflow:hidden}
+#face[data-p=prep] #bar,#face[data-p=done] #bar{background:rgba(0,0,0,.15)}
+#bar i{display:block;height:100%;width:0;background:currentColor}
+.ctl{display:flex;gap:12px;margin-top:18px;flex-wrap:wrap}
+.big{flex:1 1 160px;min-height:76px;border-radius:18px;border:0;font:800 32px/1 "Barlow Condensed",sans-serif;background:#fff;color:#141414}
+#face[data-p=work] #go{color:var(--work)}#face[data-p=rest] #go{color:var(--rest)}
+.sec{flex:0 1 130px;min-height:76px;border-radius:18px;border:2px solid currentColor;background:transparent;font:800 24px/1 "Barlow Condensed",sans-serif}
+.sec:disabled{opacity:.35;cursor:default}
+
+/* settings */
+#setup{padding:max(20px,env(safe-area-inset-top)) max(clamp(16px,3vw,32px),env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) clamp(16px,3vw,32px);display:flex;flex-direction:column;gap:18px}
+h2{margin:0;font:800 30px/1.05 "Barlow Condensed",sans-serif}
+.note{color:var(--mute);font-size:15px;margin:4px 0 0}
+.presets{display:flex;flex-wrap:wrap;gap:8px}
+.presets button{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:var(--card);font-weight:600}
+.presets button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.field{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 12px}
+.field label{font-weight:600;font-size:17px;display:flex;align-items:center;gap:10px}
+.dot{width:14px;height:14px;border-radius:50%;flex:none}
+.field small{grid-column:1;color:var(--mute);font-size:14px}
+.step{grid-row:1/span 2;grid-column:2;display:flex;align-items:center;gap:6px}
+.step button{width:52px;height:52px;border-radius:14px;border:2px solid var(--line);background:transparent;font:800 28px/1 "Barlow Condensed",sans-serif}
+.step button:active{background:var(--line)}
+.step output{min-width:3.4em;text-align:center;font:800 34px/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.toggle{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:var(--card);font-weight:600}
+.toggle[aria-pressed=true]{border-color:var(--ink)}
+#summary{font-size:17px;margin:0}
+#summary b{font-weight:600}
+.locked .step button,.locked .presets button{opacity:.4;pointer-events:none}
+#lockmsg{display:none;color:var(--mute);font-size:15px;margin:0}
+.locked #lockmsg{display:block}
+.moves{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.moves label{font-weight:600;font-size:17px;display:flex;align-items:center;gap:10px}
+textarea{width:100%;min-height:150px;resize:vertical;font:16px/1.6 Barlow,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:10px 12px;-webkit-user-select:text;user-select:text}
+textarea:focus-visible{outline:3px solid var(--ink);outline-offset:1px}
+.locked textarea{opacity:.5;pointer-events:none}
+#phase{overflow-wrap:anywhere;max-width:100%}
+@media(prefers-reduced-motion:reduce){#face{transition:none}}
+</style>
+</head>
+<body>
+<div class="app">
+  <section id="face" data-p="idle" aria-live="polite">
+    <div id="fill"></div>
+    <div class="top">
+      <h1>Interval timer</h1>
+      <div class="tools">
+        <button class="ghost" id="snd" aria-pressed="true">Sound on</button>
+        <button class="ghost" id="fs">Full screen</button>
+      </div>
+    </div>
+    <div class="mid">
+      <div id="phase">Ready</div>
+      <div id="clock">0:00</div>
+      <div id="next">Press start when you are</div>
+    </div>
+    <div class="stats">
+      <div><b id="sRound">0/0</b><span>Round</span></div>
+      <div><b id="sLeft">0:00</b><span>Workout left</span></div>
+      <div><b id="sDone">0:00</b><span>Elapsed</span></div>
+    </div>
+    <div id="bar"><i></i></div>
+    <div class="ctl">
+      <button class="sec" id="reset" disabled>Reset</button>
+      <button class="big" id="go">Start</button>
+      <button class="sec" id="skip" disabled>Skip</button>
+    </div>
+  </section>
+
+  <section id="setup">
+    <div>
+      <h2>Set up your workout</h2>
+      <p class="note">Beeps count down the last 3 seconds of every interval, then a long tone marks the change.</p>
+    </div>
+    <div class="presets" id="presets"></div>
+    <div id="fields"></div>
+    <div class="moves">
+      <label for="mv"><span class="dot" style="background:var(--work)"></span>Exercises</label>
+      <textarea id="mv" spellcheck="false" aria-describedby="mvh"></textarea>
+      <p class="note" id="mvh" style="margin:0">One per line, in order. The voice calls each one out as its round starts and repeats the list if there are more rounds than exercises. Leave it empty for no names.</p>
+    </div>
+    <div class="row">
+      <button class="toggle" id="voice" aria-pressed="true">Voice on</button>
+      <button class="toggle" id="check">Sound check</button>
+    </div>
+    <p id="diag" class="note" aria-live="polite" style="margin:0"></p>
+    <p id="summary"></p>
+    <p id="lockmsg">Reset the timer to change these settings.</p>
+  </section>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const fmt=s=>{s=Math.max(0,Math.ceil(s));const m=Math.floor(s/60),r=s%60;return m+':'+String(r).padStart(2,'0')};
+
+const PRESETS=[
+  {n:'Tabata',total:240,work:20,rest:10,prep:10},
+  {n:'HIIT 40/20',total:1200,work:40,rest:20,prep:10},
+  {n:'Circuit 45/15',total:1800,work:45,rest:15,prep:10},
+  {n:'Rounds 3/1',total:1440,work:180,rest:60,prep:10},
+];
+const FIELDS=[
+  {k:'total',label:'Total workout',hint:'Work and rest together',step:60,min:60,max:7200,color:'var(--ink)'},
+  {k:'work',label:'Exercise',hint:'Each work interval',step:5,min:5,max:1800,color:'var(--work)'},
+  {k:'rest',label:'Break',hint:'Each rest interval, 0 for none',step:5,min:0,max:1800,color:'var(--rest)'},
+  {k:'prep',label:'Get ready',hint:'Countdown before the first round',step:5,min:0,max:60,color:'var(--prep)'},
+];
+
+let cfg={total:1200,work:40,rest:20,prep:10};
+try{const s=JSON.parse(localStorage.getItem('ivt-cfg'));if(s&&s.work)cfg={...cfg,...s}}catch(e){}
+let sound=true;
+try{sound=localStorage.getItem('ivt-snd')!=='off'}catch(e){}
+let moves=['Jumping jacks','Push-ups','Squats','Mountain climbers','Lunges','Plank'],voice=true;
+try{const m=JSON.parse(localStorage.getItem('ivt-moves'));if(Array.isArray(m))moves=m;voice=localStorage.getItem('ivt-voice')!=='off'}catch(e){}
+const moveFor=r=>moves.length?moves[(r-1)%moves.length]:'';
+
+/* ---------- voice ---------- */
+const syn=window.speechSynthesis;let vox=null,tts=null,voiceWay='';
+function pickVoice(){
+  if(!syn)return;const vs=syn.getVoices();const lang=(navigator.language||'en').slice(0,2);
+  vox=vs.find(v=>v.lang.startsWith(lang)&&v.localService&&/enhanced|premium|samantha|daniel|karen/i.test(v.name))||vs.find(v=>v.lang.startsWith(lang)&&v.localService)||vs.find(v=>v.lang.startsWith(lang))||null;
+}
+if(syn){pickVoice();try{syn.addEventListener('voiceschanged',pickVoice)}catch(e){}}
+// Claude's voice, where the viewer offers it; the device's own speech is the fallback
+try{window.claude&&window.claude.use&&window.claude.use('tts').then(t=>{tts=t}).catch(()=>{})}catch(e){}
+function speakLocal(text,onOk,onFail){
+  if(!syn){onFail&&onFail();return}
+  try{
+    syn.cancel();const u=new SpeechSynthesisUtterance(text);if(vox)u.voice=vox;u.rate=1;u.volume=1;
+    let ok=false;u.onstart=()=>{ok=true;voiceWay='device';onOk&&onOk()};u.onerror=()=>{if(!ok)onFail&&onFail()};
+    syn.speak(u);if(syn.paused)syn.resume();
+    setTimeout(()=>{if(!ok&&onFail)onFail()},3000);
+  }catch(e){onFail&&onFail()}
+}
+function speak(text,onOk,onFail){
+  if(tts){
+    let started=false;
+    tts.speak(text,{language:'en'}).then(()=>{if(!started){started=true;voiceWay='claude';onOk&&onOk()}}).catch(err=>{
+      if(err&&err.code==='not_granted')tts=null;
+      if(!started)speakLocal(text,onOk,onFail);
+    });
+    setTimeout(()=>{if(!started){started=true;voiceWay='claude';onOk&&onOk()}},400);
+  }else speakLocal(text,onOk,onFail);
+}
+function say(text,delay=0){
+  if(!voice||!text)return;
+  delay?setTimeout(()=>speak(text),delay):speak(text);
+}
+function hush(){try{syn&&syn.cancel()}catch(e){}try{tts&&tts.stop()}catch(e){}}
+function unlockVoice(){if(!syn)return;try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;syn.speak(u)}catch(e){}}
+function announce(seg,nextWork){
+  if(seg.t==='prep')say('Get ready.'+(nextWork&&nextWork.m?' First up, '+nextWork.m+'.':''));
+  else if(seg.t==='work')say(seg.m||'Go!',sound?650:0);
+  else if(seg.t==='rest')say('Rest.'+(nextWork&&nextWork.m?' Next up, '+nextWork.m+'.':''),sound?750:0);
+}
+
+/* ---------- audio ---------- */
+// iPads mute web beeps when the device is set to silent. Asking for "playback" audio,
+// and keeping a silent track playing during the workout, lets the beeps through.
+try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+let ac=null,keep=null;
+function silentWav(){
+  const n=8000,b=new ArrayBuffer(44+n),v=new DataView(b),w=(o,t)=>[...t].forEach((c,i)=>v.setUint8(o+i,c.charCodeAt(0)));
+  w(0,'RIFF');v.setUint32(4,36+n,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
+  v.setUint32(24,8000,true);v.setUint32(28,8000,true);v.setUint16(32,1,true);v.setUint16(34,8,true);w(36,'data');v.setUint32(40,n,true);
+  for(let i=0;i<n;i++)v.setUint8(44+i,128);
+  return URL.createObjectURL(new Blob([b],{type:'audio/wav'}));
+}
+function keepAlive(on){
+  try{
+    if(on){if(!keep){keep=new Audio(silentWav());keep.loop=true;keep.setAttribute('playsinline','')}const p=keep.play();p&&p.catch(()=>{})}
+    else if(keep)keep.pause();
+  }catch(e){}
+}
+function audio(){
+  if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;ac=new A()}
+  if(ac.state!=='running')ac.resume().catch(()=>{});
+  return ac;
+}
+function tone(freq,dur,at=0,vol=.6){
+  if(!sound)return;const c=audio();if(!c)return;
+  const t=c.currentTime+at,o=c.createOscillator(),g=c.createGain();
+  o.type='square';o.frequency.value=freq;
+  g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol*.35,t+.01);
+  g.gain.setValueAtTime(vol*.35,t+dur-.03);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  o.connect(g).connect(c.destination);o.start(t);o.stop(t+dur+.02);
+}
+const beep={
+  tick:()=>tone(880,.12),
+  work:()=>{tone(1320,.18);tone(1320,.45,.24)},
+  rest:()=>tone(660,.7),
+  done:()=>{tone(1320,.25);tone(1100,.25,.32);tone(1480,.8,.64)},
+};
+// iOS keeps audio locked until a tap plays something; a silent blip unlocks it
+function unlock(){keepAlive(true);const c=audio();if(!c)return;const b=c.createBuffer(1,1,22050),s=c.createBufferSource();s.buffer=b;s.connect(c.destination);s.start(0)}
+
+/* ---------- plan ---------- */
+function plan(){
+  const segs=[];
+  if(cfg.prep>0)segs.push({t:'prep',d:cfg.prep,r:0});
+  let left=cfg.total,r=0;
+  while(left>0){
+    r++;const w=Math.min(cfg.work,left);segs.push({t:'work',d:w,r,m:moveFor(r)});left-=w;
+    if(left>0&&cfg.rest>0){const z=Math.min(cfg.rest,left);segs.push({t:'rest',d:z,r});left-=z}
+  }
+  return segs;
+}
+const rounds=()=>plan().filter(s=>s.t==='work').length;
+
+/* ---------- run state ---------- */
+let segs=[],st='idle',t0=0,pauseAt=0,idx=-1,lastSec=null,timer=null,wake=null;
+const elapsed=()=>((st==='paused'?pauseAt:performance.now())-t0)/1000;
+
+function locate(e){
+  let acc=0;
+  for(let i=0;i<segs.length;i++){if(e<acc+segs[i].d)return{i,left:acc+segs[i].d-e,into:e-acc};acc+=segs[i].d}
+  return null;
+}
+function prepLen(){return segs[0]&&segs[0].t==='prep'?segs[0].d:0}
+
+function start(){
+  unlock();unlockVoice();
+  if(st==='idle'||st==='done'){segs=plan();t0=performance.now();idx=-1;lastSec=null}
+  else if(st==='paused'){t0+=performance.now()-pauseAt}
+  st='running';keepAwake(true);
+  clearInterval(timer);timer=setInterval(tick,100);tick();render();
+}
+function pause(){hush();keepAlive(false);st='paused';pauseAt=performance.now();clearInterval(timer);keepAwake(false);render()}
+function reset(){hush();keepAlive(false);st='idle';clearInterval(timer);idx=-1;keepAwake(false);render()}
+function skip(){
+  if(st!=='running'&&st!=='paused')return;
+  const l=locate(elapsed());if(!l)return;
+  t0-=l.left*1000;tick();render();
+}
+function tick(){
+  if(st!=='running')return;
+  const l=locate(elapsed());
+  if(!l){st='done';idx=-1;clearInterval(timer);keepAwake(false);beep.done();say('Workout complete. Great job!',sound?1500:0);setTimeout(()=>{if(st==='done')keepAlive(false)},6000);render();return}
+  if(l.i!==idx){
+    const prev=idx;idx=l.i;lastSec=null;
+    if(prev!==-1||segs[l.i].t!=='prep')beep[segs[l.i].t==='rest'?'rest':'work']();
+    announce(segs[l.i],segs.slice(l.i+1).find(x=>x.t==='work'));
+  }
+  const sec=Math.ceil(l.left);
+  if(sec!==lastSec){lastSec=sec;if(sec<=3&&sec>=1&&segs[l.i].d>3)beep.tick()}
+  draw(l);
+}
+
+/* ---------- drawing ---------- */
+const face=$('#face'),go=$('#go');
+const NAMES={prep:'Get ready',work:'Work',rest:'Rest'};
+function draw(l){
+  const s=segs[l.i],e=elapsed(),work=Math.max(0,e-prepLen()),R=segs.filter(x=>x.t==='work').length;
+  face.dataset.p=s.t;
+  $('#phase').textContent=(s.t==='work'&&s.m?s.m:NAMES[s.t])+(st==='paused'?' (paused)':'');
+  $('#clock').textContent=fmt(l.left);
+  const n=segs[l.i+1];
+  const nw=segs.slice(l.i+1).find(x=>x.t==='work');
+  $('#next').textContent=!n?'Last interval':n.t==='work'?'Next: '+(n.m||'Work')+' '+fmt(n.d):'Next: Rest '+fmt(n.d)+(nw&&nw.m?', then '+nw.m:'');
+  $('#sRound').textContent=(s.r||0)+'/'+R;
+  $('#sLeft').textContent=fmt(cfg.total-work);
+  $('#sDone').textContent=fmt(work);
+  $('#fill').style.height=(l.into/s.d*100)+'%';
+  $('#bar i').style.width=Math.min(100,work/cfg.total*100)+'%';
+}
+function render(){
+  document.body.classList.toggle('locked',st!=='idle'&&st!=='done');
+  $('#reset').disabled=st==='idle';
+  $('#skip').disabled=!(st==='running'||st==='paused');
+  go.textContent=st==='running'?'Pause':st==='paused'?'Resume':st==='done'?'Again':'Start';
+  if(st==='idle'||st==='done'){
+    face.dataset.p=st;
+    const R=rounds();
+    $('#phase').textContent=st==='done'?'Done':'Ready';
+    $('#clock').textContent=fmt(st==='done'?0:cfg.total);
+    $('#next').textContent=st==='done'?'Nice work. '+R+' rounds finished.':R+' rounds of '+fmt(cfg.work)+' work'+(cfg.rest?', '+fmt(cfg.rest)+' rest':'');
+    $('#sRound').textContent=(st==='done'?R:0)+'/'+R;
+    $('#sLeft').textContent=fmt(st==='done'?0:cfg.total);
+    $('#sDone').textContent=fmt(st==='done'?cfg.total:0);
+    $('#fill').style.height='0';
+    $('#bar i').style.width=(st==='done'?100:0)+'%';
+  }else{const l=locate(elapsed());if(l)draw(l)}
+  $('#snd').textContent=sound?'Sound on':'Sound off';
+  $('#snd').setAttribute('aria-pressed',sound);
+  $('#voice').textContent=voice?'Voice on':'Voice off';$('#voice').setAttribute('aria-pressed',voice);
+}
+
+/* ---------- settings ---------- */
+function save(){try{localStorage.setItem('ivt-cfg',JSON.stringify(cfg))}catch(e){}}
+function drawSetup(){
+  $('#presets').innerHTML=PRESETS.map((p,i)=>{
+    const on=p.total===cfg.total&&p.work===cfg.work&&p.rest===cfg.rest&&p.prep===cfg.prep;
+    return `<button data-p="${i}" aria-pressed="${on}">${p.n}</button>`}).join('');
+  $('#fields').innerHTML=FIELDS.map(f=>`
+    <div class="field" style="margin-bottom:10px">
+      <label id="l-${f.k}"><span class="dot" style="background:${f.color}"></span>${f.label}</label>
+      <small>${f.hint}</small>
+      <div class="step" role="group" aria-labelledby="l-${f.k}">
+        <button data-k="${f.k}" data-d="-1" aria-label="Less ${f.label}">&minus;</button>
+        <output>${fmt(cfg[f.k])}</output>
+        <button data-k="${f.k}" data-d="1" aria-label="More ${f.label}">+</button>
+      </div>
+    </div>`).join('');
+  const R=rounds(),cycle=cfg.work+cfg.rest;
+  $('#summary').innerHTML=`<b>${R} rounds</b> in ${fmt(cfg.total)}`+(cfg.prep?`, plus ${cfg.prep}s to get ready.`:'.')+
+    (cfg.total%cycle&&cfg.total%cycle!==cfg.work?` The last interval is cut short to finish on time.`:'');
+  const mv=$('#mv');if(document.activeElement!==mv)mv.value=moves.join('\n');
+  if(st==='idle')render();
+}
+function bump(k,d){
+  const f=FIELDS.find(x=>x.k===k);
+  let step=f.step;
+  if(k!=='total'&&k!=='prep'){const v=cfg[k];step=(d>0?v>=120:v>120)?30:(d>0?v>=60:v>60)?15:5}
+  cfg[k]=Math.min(f.max,Math.max(f.min,cfg[k]+d*step));
+  save();drawSetup();
+}
+let holdT=null;
+$('#fields').addEventListener('pointerdown',e=>{
+  const b=e.target.closest('button[data-k]');if(!b)return;
+  e.preventDefault();
+  const k=b.dataset.k,d=+b.dataset.d;bump(k,d);
+  let n=0;clearTimeout(holdT);
+  const rep=()=>{bump(k,d);n++;holdT=setTimeout(rep,n>6?70:140)};
+  holdT=setTimeout(rep,450);
+});
+['pointerup','pointercancel','pointerleave'].forEach(t=>document.addEventListener(t,()=>clearTimeout(holdT)));
+$('#fields').addEventListener('keydown',e=>{
+  const b=e.target.closest('button[data-k]');
+  if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();bump(b.dataset.k,+b.dataset.d)}
+});
+$('#presets').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-p]');if(!b)return;
+  const p=PRESETS[+b.dataset.p];cfg={total:p.total,work:p.work,rest:p.rest,prep:p.prep};save();drawSetup();
+});
+
+/* ---------- controls ---------- */
+go.addEventListener('click',()=>st==='running'?pause():start());
+$('#reset').addEventListener('click',reset);
+$('#skip').addEventListener('click',skip);
+$('#snd').addEventListener('click',()=>{sound=!sound;try{localStorage.setItem('ivt-snd',sound?'on':'off')}catch(e){}if(sound){unlock();beep.tick()}render()});
+$('#fs').addEventListener('click',async()=>{
+  const d=document,el=d.documentElement;
+  try{
+    if(d.fullscreenElement||d.webkitFullscreenElement){(d.exitFullscreen||d.webkitExitFullscreen).call(d)}
+    else{const f=el.requestFullscreen||el.webkitRequestFullscreen;await f.call(el)}
+  }catch(e){$('#fs').textContent='Not available'}
+});
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&e.target===document.body){e.preventDefault();go.click()}});
+
+/* keep the screen awake where the browser allows it */
+async function keepAwake(on){
+  try{
+    if(on&&!wake&&navigator.wakeLock){wake=await navigator.wakeLock.request('screen');wake.addEventListener('release',()=>wake=null)}
+    else if(!on&&wake){await wake.release();wake=null}
+  }catch(e){}
+}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){if(st==='running'){keepAwake(true);tick()}if(ac&&ac.state!=='running')ac.resume()}});
+
+$('#mv').addEventListener('input',e=>{moves=e.target.value.split('\n').map(x=>x.trim()).filter(Boolean);try{localStorage.setItem('ivt-moves',JSON.stringify(moves))}catch(e){}});
+$('#mv').addEventListener('blur',drawSetup);
+$('#voice').addEventListener('click',()=>{voice=!voice;try{localStorage.setItem('ivt-voice',voice?'on':'off')}catch(e){}if(!voice&&syn)syn.cancel();render()});
+$('#check').addEventListener('click',()=>{
+  unlock();unlockVoice();
+  if(!sound){sound=true;try{localStorage.setItem('ivt-snd','on')}catch(e){}render()}
+  beep.tick();setTimeout(beep.work,450);
+  const d=$('#diag'),c=audio();
+  const beeps=!c?'Beeps: this browser has no web audio.':'Beeps: sent ('+c.state+'). If you heard nothing, turn the volume up and check the iPad isn’t muted in Control Center.';
+  d.textContent=beeps+' Voice: starting…';
+  setTimeout(()=>speak('Sound check. First up, '+(moves[0]||'push-ups')+'.',
+    ()=>{d.textContent=beeps+' Voice: working ('+(voiceWay==='claude'?'Claude voice':'iPad voice')+').'},
+    ()=>{d.textContent=beeps+' Voice: didn’t start. Check that a voice is downloaded in Settings → Accessibility → Spoken Content.'}),1300);
+});
+drawSetup();render();
+}
+</script>
+</body>
+</html>
