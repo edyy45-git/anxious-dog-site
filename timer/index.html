@@ -38,6 +38,12 @@ button:focus-visible{outline:3px solid currentColor;outline-offset:3px}
 #face[data-p=done]{background:var(--done);color:#08281a}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 h1{margin:0;font:800 22px/1.05 "Barlow Condensed",sans-serif;opacity:.85}
+.brand{display:flex;align-items:center;gap:14px;min-width:0}
+.brand .home{display:block;line-height:0;opacity:.9;transition:opacity .15s}
+.brand .home:hover,.brand .home:focus-visible{opacity:1}
+.brand .home img{height:26px;width:auto}
+.brand h1{padding-left:14px;border-left:1px solid currentColor}
+@media(max-width:420px){.brand .home img{height:20px}.brand{gap:10px}.brand h1{padding-left:10px;font-size:19px}}
 .top .tools{display:flex;gap:8px}
 .ghost{min-height:44px;padding:0 14px;border-radius:999px;border:2px solid currentColor;background:transparent;font-weight:600;opacity:.85}
 .mid{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:12px 0}
@@ -117,7 +123,7 @@ textarea:focus-visible{outline:3px solid var(--ink);outline-offset:1px}
   <section id="face" data-p="idle" aria-live="polite">
     <div id="fill"></div>
     <div class="top">
-      <h1>Interval timer</h1>
+      <div class="brand"><a class="home" href="../index.html" aria-label="Anxious Dawg home"><img src="../logo.png" alt="Anxious Dawg" width="1615" height="309"></a><h1>Interval timer</h1></div>
       <div class="tools">
         <button class="ghost" id="snd" aria-pressed="true">Sound on</button>
         <button class="ghost" id="fs">Full screen</button>
