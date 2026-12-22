@@ -437,3 +437,13 @@ body.neon nav .links a:hover,body.neon nav .links a[aria-current]{color:var(--y)
 .post .ex{color:#a9a9b8;font-size:15px}
 .post:hover b{color:var(--blue)}
 .post:hover img{border-color:var(--blue);box-shadow:0 0 22px rgba(0,229,255,.2)}
+/* contact: email only; socials live in the footer */
+.cgrid.one{grid-template-columns:1fr;max-width:760px}
+.cgrid.one .mail{margin-top:22px}
+footer{align-items:center}
+.fsoc{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center}
+.fsoc a{color:var(--ink);text-decoration:none;font:500 13px "IBM Plex Mono",monospace;padding:4px 0}
+.fsoc a:hover{color:var(--blue)}
+.neon .fsoc a{color:#d9d9e3;font-family:"Share Tech Mono",monospace}
+.neon .fsoc a:hover{color:var(--y)}
+@media(max-width:860px){footer{flex-direction:column;align-items:flex-start}.fsoc{justify-content:flex-start}}
