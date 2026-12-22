@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fun facts · Edwin Singh</title>
-<meta name="claude:search" content="Fun facts page of a personal website for a Seattle marketer and content creator: a ranked top 5 dessert list with neon numbers, a grid of favourite Pokémon with pixel sprites, and quick facts about him. Dark cyberpunk look with neon yellow, cyan and pink, glitch headlines, scanlines and circuit-line decorations.">
+<meta name="claude:search" content="Fun facts page of a personal website for a Seattle marketer and content creator: ranked top lists (desserts, Pokémon with pixel sprites, video games) in a video-game style tabbed menu with Q/E switching and a detail panel, plus quick facts about him. Dark cyberpunk look with neon yellow, cyan and pink, glitch headlines, scanlines and circuit-line decorations.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@500&family=Mr+Dafoe&family=Orbitron:wght@700;900&family=Chakra+Petch:ital,wght@0,400;0,500;0,600;0,700;1,600;1,700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
@@ -32,22 +32,23 @@
 </div></header>
 <div class="gbar" aria-hidden="true"></div>
 
-<section class="band"><div class="wrap">
+<section class="band" id="tops"><div class="wrap">
   <div class="head">
-    <h2 class="glitch">Top 5 <i>desserts</i></h2>
+    <h2 class="glitch">Top <i>lists</i></h2>
     <p class="lede">Ranked, highly scientific and not up for debate.</p>
   </div>
-  <ol class="dlist"><li><span class="n">01</span><b>Matcha ice cream</b></li><li><span class="n">02</span><b>Dole Whip</b></li><li><span class="n">03</span><b>Hawaiian fruit cakes</b></li><li><span class="n">04</span><b>Mango sticky rice</b></li><li><span class="n">05</span><b>Banana cream pudding</b></li></ol>
-</div></section>
-
-<div class="gbar" aria-hidden="true"></div>
-
-<section class="band"><div class="wrap">
-  <div class="head">
-    <h2 class="glitch">Fave <i>Pokémon</i></h2>
-    <p class="lede">The squad. Evolutions count as one pick.</p>
+  <div class="cmenu">
+    <div class="cbar">
+      <button class="ckey" type="button" data-step="-1" aria-label="Previous list">Q</button>
+      <div class="ctabs" role="tablist" aria-label="Top lists" id="ctabs"></div>
+      <button class="ckey" type="button" data-step="1" aria-label="Next list">E</button>
+    </div>
+    <div class="cbody">
+      <ol class="clist" id="clist" role="tabpanel" aria-live="polite"></ol>
+      <aside class="cdetail" id="cdetail" aria-hidden="true"></aside>
+    </div>
+    <div class="chints mono"><span><b>Q</b>/<b>E</b> switch list</span><span><b>↑</b>/<b>↓</b> select</span><span class="ccount" id="ccount"></span></div>
   </div>
-  <div class="pokes"><figure class="mon"><div class="spr"><img src="pokemon/pikachu.png" alt="Pikachu" width="96" height="96" loading="lazy"></div><figcaption><span>#025</span><b>Pikachu</b></figcaption></figure><figure class="mon"><div class="spr"><img src="pokemon/oshawott.png" alt="Oshawott" width="96" height="96" loading="lazy"></div><figcaption><span>#501</span><b>Oshawott</b></figcaption></figure><figure class="mon duo"><div class="spr"><img src="pokemon/riolu.png" alt="Riolu" width="96" height="96" loading="lazy"><img src="pokemon/lucario.png" alt="Lucario" width="96" height="96" loading="lazy"></div><figcaption><span>#447 / #448</span><b>Riolu / Lucario</b></figcaption></figure><figure class="mon"><div class="spr"><img src="pokemon/bidoof.png" alt="Bidoof" width="96" height="96" loading="lazy"></div><figcaption><span>#399</span><b>Bidoof</b></figcaption></figure><figure class="mon"><div class="spr"><img src="pokemon/charizard.png" alt="Charizard" width="96" height="96" loading="lazy"></div><figcaption><span>#006</span><b>Charizard</b></figcaption></figure><figure class="mon"><div class="spr"><img src="pokemon/mewtwo.png" alt="Mewtwo" width="96" height="96" loading="lazy"></div><figcaption><span>#150</span><b>Mewtwo</b></figcaption></figure><figure class="mon"><div class="spr"><img src="pokemon/heracross.png" alt="Heracross" width="96" height="96" loading="lazy"></div><figcaption><span>#214</span><b>Heracross</b></figcaption></figure><figure class="mon"><div class="spr"><img src="pokemon/rowlet.png" alt="Rowlet" width="96" height="96" loading="lazy"></div><figcaption><span>#722</span><b>Rowlet</b></figcaption></figure><figure class="mon duo"><div class="spr"><img src="pokemon/rockruff.png" alt="Rockruff" width="96" height="96" loading="lazy"><img src="pokemon/lycanroc.png" alt="Lycanroc" width="96" height="96" loading="lazy"></div><figcaption><span>#744 / #745</span><b>Rockruff / Lycanroc</b></figcaption></figure><figure class="mon"><div class="spr"><img src="pokemon/greninja.png" alt="Greninja" width="96" height="96" loading="lazy"></div><figcaption><span>#658</span><b>Greninja</b></figcaption></figure><figure class="mon"><div class="spr"><img src="pokemon/cubone.png" alt="Cubone" width="96" height="96" loading="lazy"></div><figcaption><span>#104</span><b>Cubone</b></figcaption></figure></div>
 </div></section>
 
 <div class="gbar" aria-hidden="true"></div>
@@ -97,5 +98,39 @@ b.addEventListener("click",async()=>{
 }
 </script>
 <script>{const n=document.querySelector('nav'),b=n.querySelector('.burger'),set=o=>{n.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu')};b.addEventListener('click',()=>set(!n.classList.contains('open')));n.querySelectorAll('.links a').forEach(a=>a.addEventListener('click',()=>set(false)));addEventListener('keydown',e=>{if(e.key==='Escape')set(false)})}</script>
+<script>{
+const lists=[
+ {id:"desserts",name:"Desserts",items:[["Matcha ice cream"],["Dole Whip"],["Hawaiian fruit cakes"],["Mango sticky rice"],["Banana cream pudding"]]},
+ {id:"pokemon",name:"Pokémon",items:[["Pikachu",["pikachu"],"#025"],["Oshawott",["oshawott"],"#501"],["Riolu / Lucario",["riolu","lucario"],"#447 / #448"],["Bidoof",["bidoof"],"#399"],["Charizard",["charizard"],"#006"],["Mewtwo",["mewtwo"],"#150"],["Heracross",["heracross"],"#214"],["Rowlet",["rowlet"],"#722"],["Rockruff / Lycanroc",["rockruff","lycanroc"],"#744 / #745"],["Greninja",["greninja"],"#658"],["Cubone",["cubone"],"#104"]]},
+ {id:"games",name:"Games",items:[["Cyberpunk 2077"],["Halo 3"],["Call of Duty 4: Modern Warfare"],["Fallout: New Vegas"]]}
+];
+const $=id=>document.getElementById(id),tabs=$("ctabs"),list=$("clist"),det=$("cdetail"),cnt=$("ccount");
+const esc=t=>{const d=document.createElement("div");d.textContent=t;return d.innerHTML};
+const pad=n=>String(n).padStart(2,"0");
+let cur=0,sel=0;
+tabs.innerHTML=lists.map((l,i)=>`<button class="ctab" type="button" role="tab" id="tab-${l.id}" aria-controls="clist">${esc(l.name)}</button>`).join("");
+const sprites=it=>it[1]?`<span class="csp">${it[1].map(f=>`<img src="pokemon/${f}.png" alt="" width="96" height="96">`).join("")}</span>`:"";
+function detail(){const l=lists[cur],it=l.items[sel];
+ det.innerHTML=`<span class="mono">${esc(l.name)} · rank ${pad(sel+1)}/${pad(l.items.length)}</span>${it[1]?`<div class="cbig">${it[1].map(f=>`<img src="pokemon/${f}.png" alt="" width="96" height="96">`).join("")}</div>`:`<div class="cnum">${pad(sel+1)}</div>`}<b>${esc(it[0])}</b>${it[2]?`<span class="mono">${esc(it[2])}</span>`:""}`;
+ [...list.children].forEach((li,i)=>li.classList.toggle("on",i===sel));}
+function show(i){cur=(i+lists.length)%lists.length;sel=0;const l=lists[cur];
+ [...tabs.children].forEach((t,k)=>{t.setAttribute("aria-selected",k===cur);t.tabIndex=k===cur?0:-1});
+ list.setAttribute("aria-labelledby","tab-"+l.id);
+ list.innerHTML=l.items.map((it,k)=>`<li tabindex="0" data-i="${k}"><span class="n">${pad(k+1)}</span>${sprites(it)}<b>${esc(it[0])}</b></li>`).join("");
+ cnt.textContent=`${pad(l.items.length)} entries`;
+ list.classList.remove("swap");void list.offsetWidth;list.classList.add("swap");detail();}
+tabs.addEventListener("click",e=>{const b=e.target.closest(".ctab");if(b)show([...tabs.children].indexOf(b))});
+document.querySelectorAll(".ckey").forEach(b=>b.addEventListener("click",()=>show(cur+ +b.dataset.step)));
+list.addEventListener("mouseover",e=>{const li=e.target.closest("li");if(li){sel=+li.dataset.i;detail()}});
+list.addEventListener("focusin",e=>{const li=e.target.closest("li");if(li){sel=+li.dataset.i;detail()}});
+const menu=document.querySelector(".cmenu");
+document.addEventListener("keydown",e=>{if(e.target.closest("input,textarea")||e.metaKey||e.ctrlKey||e.altKey)return;
+ const r=menu.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+ const k=e.key.toLowerCase();
+ if(k==="q"){show(cur-1);e.preventDefault()}else if(k==="e"){show(cur+1);e.preventDefault()}
+ else if((k==="arrowdown"||k==="arrowup")&&menu.contains(document.activeElement)){const n=lists[cur].items.length;sel=(sel+(k==="arrowdown"?1:-1)+n)%n;list.children[sel].focus();e.preventDefault()}
+ else if((k==="arrowright"||k==="arrowleft")&&tabs.contains(document.activeElement)){show(cur+(k==="arrowright"?1:-1));tabs.children[cur].focus();e.preventDefault()}});
+show(0);
+}</script>
 </body>
 </html>
