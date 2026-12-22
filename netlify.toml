@@ -8,3 +8,9 @@
   from = "/links"
   to = "/links.html"
   status = 200
+
+# anxiousdawg.com/foodlog shows the food log (files live in /food/)
+[[redirects]]
+  from = "/foodlog"
+  to = "/food/index.html"
+  status = 200
