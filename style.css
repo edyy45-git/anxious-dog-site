@@ -565,3 +565,7 @@ footer{align-items:center}
  .cvid{width:min(100%,200px)}
  .cphotos .main{aspect-ratio:16/10}
 }
+.soon{margin:0;font:600 clamp(20px,2.4vw,28px)/1 Rajdhani,"Share Tech Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}
+.soon .blink{margin-left:4px}
+@media (prefers-reduced-motion:no-preference){.soon .blink{animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}}
+.neon p.soon.mono{color:#00e5ff;text-shadow:0 0 12px rgba(0,229,255,.45)}
