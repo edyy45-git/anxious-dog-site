@@ -178,6 +178,7 @@ const $=s=>document.querySelector(s);
 const fmt=s=>{s=Math.max(0,Math.ceil(s));const m=Math.floor(s/60),r=s%60;return m+':'+String(r).padStart(2,'0')};
 
 const PRESETS=[
+  {n:'Jump rope 30/30',total:900,work:30,rest:30,prep:10,moves:['Jump rope']},
   {n:'Tabata',total:240,work:20,rest:10,prep:10},
   {n:'HIIT 40/20',total:1200,work:40,rest:20,prep:10},
   {n:'Circuit 45/15',total:1800,work:45,rest:15,prep:10},
@@ -190,11 +191,11 @@ const FIELDS=[
   {k:'prep',label:'Get ready',hint:'Countdown before the first round',step:5,min:0,max:60,color:'var(--prep)'},
 ];
 
-let cfg={total:1200,work:40,rest:20,prep:10};
+let cfg={total:900,work:30,rest:30,prep:10};
 try{const s=JSON.parse(localStorage.getItem('ivt-cfg'));if(s&&s.work)cfg={...cfg,...s}}catch(e){}
 let sound=true;
 try{sound=localStorage.getItem('ivt-snd')!=='off'}catch(e){}
-let moves=['Jumping jacks','Push-ups','Squats','Mountain climbers','Lunges','Plank'],voice=true;
+let moves=['Jump rope'],voice=true;
 try{const m=JSON.parse(localStorage.getItem('ivt-moves'));if(Array.isArray(m))moves=m;voice=localStorage.getItem('ivt-voice')!=='off'}catch(e){}
 const moveFor=r=>moves.length?moves[(r-1)%moves.length]:'';
 
@@ -372,9 +373,8 @@ function render(){
 /* ---------- settings ---------- */
 function save(){try{localStorage.setItem('ivt-cfg',JSON.stringify(cfg))}catch(e){}}
 function drawSetup(){
-  $('#presets').innerHTML=PRESETS.map((p,i)=>{
-    const on=p.total===cfg.total&&p.work===cfg.work&&p.rest===cfg.rest&&p.prep===cfg.prep;
-    return `<button data-p="${i}" aria-pressed="${on}">${p.n}</button>`}).join('');
+  if(!$('#presets').children.length)$('#presets').innerHTML=PRESETS.map((p,i)=>`<button data-p="${i}">${p.n}</button>`).join('');
+  PRESETS.forEach((p,i)=>$('#presets').children[i].setAttribute('aria-pressed',p.total===cfg.total&&p.work===cfg.work&&p.rest===cfg.rest&&p.prep===cfg.prep));
   $('#fields').innerHTML=FIELDS.map(f=>`
     <div class="field" style="margin-bottom:10px">
       <label id="l-${f.k}"><span class="dot" style="background:${f.color}"></span>${f.label}</label>
@@ -414,7 +414,9 @@ $('#fields').addEventListener('keydown',e=>{
 });
 $('#presets').addEventListener('click',e=>{
   const b=e.target.closest('button[data-p]');if(!b)return;
-  const p=PRESETS[+b.dataset.p];cfg={total:p.total,work:p.work,rest:p.rest,prep:p.prep};save();drawSetup();
+  const p=PRESETS[+b.dataset.p];cfg={total:p.total,work:p.work,rest:p.rest,prep:p.prep};
+  if(p.moves){moves=[...p.moves];try{localStorage.setItem('ivt-moves',JSON.stringify(moves))}catch(e){}}
+  save();drawSetup();
 });
 
 /* ---------- controls ---------- */
