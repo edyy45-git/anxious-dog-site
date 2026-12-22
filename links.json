@@ -1,0 +1,45 @@
+{
+  "_how_to_edit": "Each link has a title, a url and an icon. Optional: note (small line under the title) and featured: true (yellow highlight). Icons you can use: youtube, instagram, substack, linkedin, mail, web, star. Links show in the order listed. Delete or copy a whole { ... } block to remove or add a link, and keep the commas between blocks.",
+  "links": [
+    {
+      "title": "Subscribe to the newsletter",
+      "note": "Pop culture x marketing breakdowns, free on Substack",
+      "url": "https://anxiousdawg.substack.com/subscribe",
+      "icon": "substack",
+      "featured": true
+    },
+    {
+      "title": "YouTube · @anxiousdawg-ed",
+      "note": "Video breakdowns",
+      "url": "https://www.youtube.com/@anxiousdawg-ed",
+      "icon": "youtube"
+    },
+    {
+      "title": "YouTube · @edwinsingh_",
+      "url": "https://www.youtube.com/@edwinsingh_",
+      "icon": "youtube"
+    },
+    {
+      "title": "Instagram · @anxious.dawg",
+      "url": "https://www.instagram.com/anxious.dawg",
+      "icon": "instagram"
+    },
+    {
+      "title": "LinkedIn",
+      "url": "https://www.linkedin.com/in/edwin-singh",
+      "icon": "linkedin"
+    },
+    {
+      "title": "My website",
+      "note": "Work, case studies and fun facts",
+      "url": "https://anxiousdawg.com",
+      "icon": "web"
+    },
+    {
+      "title": "Brand collabs & UGC",
+      "note": "Email me",
+      "url": "mailto:edwins.singh@gmail.com?subject=Brand%20collab",
+      "icon": "mail"
+    }
+  ]
+}

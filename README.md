@@ -5,3 +5,21 @@ Personal site for Edwin Singh (Anxious Dog): marketing and content.
 Plain HTML and CSS with no build step. Netlify serves the repository root (see `netlify.toml`).
 
 Pages: `index.html` (home), `work.html`, `case-studies.html`, `ugc.html`. Shared styles live in `style.css`.
+
+## Links page (link in bio)
+
+The page at anxiousdawg.com/links reads its buttons from `links.json`.
+To change a link, open `links.json` on GitHub, click the pencil (Edit),
+change the text, and commit. Netlify publishes it in about a minute.
+
+Each link looks like this:
+
+    {"title": "YouTube · @anxiousdawg-ed", "note": "Video breakdowns", "url": "https://www.youtube.com/@anxiousdawg-ed", "icon": "youtube"}
+
+- `title`: the button text. `url`: where it goes (https:// or mailto:).
+- `note` (optional): a small line under the title.
+- `featured: true` (optional): makes the button yellow.
+- `icon`: youtube, instagram, substack, linkedin, mail, web or star.
+- Links show in the order listed; keep a comma between blocks.
+
+The "New on the newsletter" card at the top fills itself from Substack.
