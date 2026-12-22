@@ -549,3 +549,4 @@ footer{align-items:center}
 .cphotos.n3 .p2{left:-4%;bottom:-2%;transform:rotate(-6deg)}
 .cphotos .pol:hover{z-index:2;transform:rotate(0) scale(1.06);transition:transform .2s}
 @media(max-width:760px){.csp img.ph{width:40px;height:40px}}
+.cdetail .mono.emo{font-size:40px;line-height:1}
