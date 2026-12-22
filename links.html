@@ -53,7 +53,7 @@ fetch("links.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{
  const ls=(d.links||[]).filter(l=>l&&l.title&&safe(l.url));
  list.innerHTML=ls.map((l,i)=>{const u=safe(l.url),ext=u.startsWith("http")&&!u.includes("anxiousdawg.com");
   return `<li><a class="lt-link${l.featured?" ft":""}" href="${esc(u)}"${ext?' target="_blank" rel="noopener"':""}><span class="ic">${icon(l.icon)}</span><span class="tx"><b>${esc(l.title)}</b>${l.note?`<small>${esc(l.note)}</small>`:""}</span><span class="n mono">${String(i+1).padStart(2,"0")}</span></a></li>`}).join("")||'<li class="lt-empty mono">No links yet.</li>';
- const seen=new Set();soc.innerHTML=ls.filter(l=>["instagram","youtube","substack","linkedin"].includes(l.icon)&&!seen.has(l.icon)&&seen.add(l.icon)).map(l=>`<a href="${esc(safe(l.url))}" target="_blank" rel="noopener" aria-label="${esc(l.title)}" title="${esc(l.title)}">${icon(l.icon)}</a>`).join("");
+ const seen=new Set();soc.innerHTML=ls.filter(l=>["instagram","youtube","substack","linkedin","mail"].includes(l.icon)&&!seen.has(l.icon)&&seen.add(l.icon)).map(l=>`<a href="${esc(safe(l.url))}"${l.icon==="mail"?"":' target="_blank" rel="noopener"'} aria-label="${l.icon==="mail"?"Email Edwin":esc(l.title)}" title="${l.icon==="mail"?"Email":esc(l.title)}">${icon(l.icon)}</a>`).join("");
 }).catch(()=>{list.innerHTML='<li class="lt-empty mono">Links failed to load. Try refreshing.</li>'});
 fetch("/api/substack").then(r=>r.json()).then(d=>{const p=(d.posts||[])[0];if(!p||!safe(p.link))return;
  const a=document.getElementById("latest");a.href=safe(p.link);
