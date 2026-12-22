@@ -617,3 +617,15 @@ footer{align-items:center}
 .semi .traces{position:absolute;left:0;right:0;width:100%;top:calc(-1 * clamp(260px,24vw,360px));height:clamp(620px,62vw,900px);z-index:-1;pointer-events:none;opacity:.55;
  -webkit-mask:linear-gradient(to bottom,transparent 0,#000 30%,#000 55%,transparent 100%);mask:linear-gradient(to bottom,transparent 0,#000 30%,#000 55%,transparent 100%)}
 @media(max-width:760px){.semi .traces{opacity:.35;top:-160px;height:520px}}
+/* home intro, in Edwin's voice */
+.front.hello{display:block}
+.front.hello>*{padding:0;border:0}
+.intro{max-width:780px}
+.intro .hey{font:900 clamp(40px,5.6vw,72px)/1.02 "Playfair Display",Georgia,serif;letter-spacing:-.025em;margin:0}
+.intro .wave{display:inline-block;transform-origin:70% 80%}
+@media (prefers-reduced-motion:no-preference){.intro .wave{animation:wave 2.6s ease-in-out 1s 2}@keyframes wave{0%,60%,100%{transform:rotate(0)}10%,30%{transform:rotate(16deg)}20%,40%{transform:rotate(-8deg)}}}
+.intro .tagl{margin:10px 0 22px;font:500 15px "IBM Plex Mono",monospace;letter-spacing:.02em;color:var(--blue);text-transform:uppercase}
+.intro p:not(.tagl){font-size:clamp(18px,1.6vw,21px);line-height:1.6;color:#2a2a2a;margin:0 0 14px}
+.intro p a{color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-color:var(--blue);text-decoration-thickness:2px;text-underline-offset:3px}
+.intro p a:hover{color:var(--blue)}
+.intro .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
