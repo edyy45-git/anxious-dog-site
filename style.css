@@ -700,3 +700,7 @@ footer{flex-wrap:wrap}
 .lt-map a{color:#c9cee0}.lt-map a:hover,.lt-map a[aria-current="page"]{color:#00e5ff}
 .lt-map .mono{color:#f3e600}
 @media(max-width:860px){.fmap{gap:8px 16px}}
+/* links page: Substack subscribe embed in a white card (the "regular theme" half) */
+.lt-sub{margin-top:28px;background:#fff;color:var(--ink);padding:18px 14px 6px;border:1.5px solid var(--ink);clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,0 100%)}
+.lt-sub h2{margin:0 0 4px;text-align:center;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+.lt-sub iframe{display:block;width:100%;height:300px;border:0;background:transparent}

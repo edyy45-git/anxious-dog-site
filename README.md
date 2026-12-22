@@ -16,7 +16,7 @@ Each link looks like this:
 
     {"title": "YouTube · @anxiousdawg-ed", "note": "Video breakdowns", "url": "https://www.youtube.com/@anxiousdawg-ed", "icon": "youtube"}
 
-- `title`: the button text. `url`: where it goes (https:// or mailto:).
+- `title`: the button text. `url`: where it goes (https://, mailto:, or #subscribe to jump to the signup box at the bottom).
 - `note` (optional): a small line under the title.
 - `featured: true` (optional): makes the button yellow.
 - `icon`: youtube, instagram, substack, linkedin, mail, web or star.

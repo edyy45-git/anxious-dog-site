@@ -3,8 +3,8 @@
   "links": [
     {
       "title": "Subscribe to the newsletter",
-      "note": "Pop culture x marketing breakdowns, free on Substack",
-      "url": "https://anxiousdawg.substack.com/subscribe",
+      "note": "Free, sign up right here on this page",
+      "url": "#subscribe",
       "icon": "substack",
       "featured": true
     },
