@@ -550,3 +550,18 @@ footer{align-items:center}
 .cphotos .pol:hover{z-index:2;transform:rotate(0) scale(1.06);transition:transform .2s}
 @media(max-width:760px){.csp img.ph{width:40px;height:40px}}
 .cdetail .mono.emo{font-size:40px;line-height:1}
+/* live clip in the top-lists detail box */
+.cvid{position:relative;width:min(100%,260px);margin-bottom:8px}
+.cvid video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border:1px solid rgba(94,246,255,.5);box-shadow:0 0 24px rgba(94,246,255,.18);background:#000}
+.csnd{position:absolute;left:10px;bottom:10px;font:600 13px Rajdhani,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#0b0608;background:var(--c);border:0;padding:6px 10px;cursor:pointer}
+.csnd[aria-pressed="true"]{background:var(--y)}
+@media (prefers-reduced-motion:reduce){.cvid video{animation:none}}
+@media(max-width:760px){
+ .cdetail{display:grid;order:-1;min-height:0;padding:16px;gap:8px}
+ .cleft{order:0}
+ .cnum{font-size:72px}
+ .cbig{min-height:0}.cbig img{width:110px;height:110px;margin:-10px -12px -8px}
+ .cbig img.cover{height:160px}
+ .cvid{width:min(100%,200px)}
+ .cphotos .main{aspect-ratio:16/10}
+}
