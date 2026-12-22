@@ -8,9 +8,9 @@
 <meta name="apple-mobile-web-app-title" content="Food log">
 <meta name="theme-color" content="#8ccb5e">
 <meta name="robots" content="noindex">
-<link rel="manifest" href="/food/manifest.webmanifest">
-<link rel="apple-touch-icon" href="/food/icon-180.png">
-<link rel="icon" type="image/png" href="/food/icon-192.png">
+<link rel="manifest" href="/foodlog/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/foodlog/icon-180.png">
+<link rel="icon" type="image/png" href="/foodlog/icon-192.png">
 <title>Food log</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
@@ -51,7 +51,7 @@ h1,h2,h3{margin:0;font:800 22px/1.05 "Barlow Condensed",sans-serif}
 .shelf>button{align-self:stretch;display:flex;align-items:flex-end;padding:0 0 8px;border:0;background:none;text-align:left;font:800 22px/1 "Barlow Condensed",sans-serif}
 .shelf>div{display:flex;flex-wrap:wrap;align-items:flex-end;min-height:clamp(52px,9dvh,96px)}
 .shelf>div button{padding:0;border:0;background:none;line-height:0}
-.px{display:inline-block;flex:none;width:var(--s,48px);height:var(--s,48px);background:url(/food/foods.png) 0 0/calc(var(--s,48px)*7) auto;background-position:calc(var(--c)*var(--s,48px)*-1) calc(var(--r)*var(--s,48px)*-1);image-rendering:pixelated}
+.px{display:inline-block;flex:none;width:var(--s,48px);height:var(--s,48px);background:url(/foodlog/foods.png) 0 0/calc(var(--s,48px)*7) auto;background-position:calc(var(--c)*var(--s,48px)*-1) calc(var(--r)*var(--s,48px)*-1);image-rendering:pixelated}
 .shelf .px{--s:48px}
 .shelf .new{animation:drop .38s steps(6) both}
 @keyframes drop{from{transform:translateY(-40px)}80%{transform:translateY(3px)}to{transform:none}}
@@ -392,10 +392,10 @@ function drawFound(list,msg=''){
 async function look(more){
   const q=$('#name').value,me=++hunt;if(!more)shown=5;
   if(q.trim().length<2){drawFound([]);return}
-  try{const {searchFoods}=await import('/food/search.js');const r=await searchFoods(q.replace(WEIGHT,' '),15);if(me===hunt&&!picked)drawFound(r)}
+  try{const {searchFoods}=await import('/foodlog/search.js');const r=await searchFoods(q.replace(WEIGHT,' '),15);if(me===hunt&&!picked)drawFound(r)}
   catch(e){if(me===hunt&&!picked)drawFound([],'The food database didn’t load. Check your connection, or log it without numbers.')}
 }
-$('#name').addEventListener('focus',()=>import('/food/search.js').then(m=>m.loadFoods()).catch(()=>{}),{once:true});
+$('#name').addEventListener('focus',()=>import('/foodlog/search.js').then(m=>m.loadFoods()).catch(()=>{}),{once:true});
 function portions(f){
   const out=f.por.map(([label,g])=>({label:/^\d/.test(label)?label:'1 '+label,x:g/100})),i=f.por.findIndex(p=>p[1]===f.typical);
   if(i>0)out.unshift(out.splice(i,1)[0]);
@@ -465,7 +465,7 @@ for(const id of ['#cam','#lib'])$(id).addEventListener('change',async e=>{
   for(const k of ['serving','kcal','protein','carbs','fat'])ff.elements[k].value='';
   say('Opening the photo');
   try{
-    const {readLabel}=await import('/food/label.js'),r=await readLabel(file,say);if(me!==scanning)return;
+    const {readLabel}=await import('/foodlog/label.js'),r=await readLabel(file,say);if(me!==scanning)return;
     const ks=['kcal','protein','carbs','fat'],miss=ks.filter(k=>r[k]==null);
     for(const k of [...ks,'serving'])if(ff.elements[k].value==='')ff.elements[k].value=r[k]??'';
     flag([...(r.sure?[]:ks),...(r.serving?[]:['serving'])]);

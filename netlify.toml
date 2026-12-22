@@ -9,8 +9,13 @@
   to = "/links.html"
   status = 200
 
-# anxiousdawg.com/foodlog shows the food log (files live in /food/)
+# The food log moved from /food/ to /foodlog/; old links and bookmarks redirect
 [[redirects]]
-  from = "/foodlog"
-  to = "/food/index.html"
-  status = 200
+  from = "/food"
+  to = "/foodlog/"
+  status = 301
+
+[[redirects]]
+  from = "/food/*"
+  to = "/foodlog/:splat"
+  status = 301

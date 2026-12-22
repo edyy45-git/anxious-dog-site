@@ -1,6 +1,6 @@
 // Reads a photo of a US Nutrition Facts panel, entirely on the device.
 // readLabel(file, onProgress) -> {kcal, protein, carbs, fat, serving, grams, sure}; missing values are null.
-// Text recognition is Tesseract (Apache-2.0), kept in /food/ocr/ and loaded only when a photo is scanned.
+// Text recognition is Tesseract (Apache-2.0), kept in /foodlog/ocr/ and loaded only when a photo is scanned.
 
 /* ---------- text to numbers ---------- */
 const FAT=[78,65],CARB=[275,300]; // grams behind "100% Daily Value", new and old labels
@@ -91,8 +91,8 @@ function flatten(src){
 let engine=null;
 function start(progress){
   return engine||=(async()=>{
-    if(!window.Tesseract)await new Promise((ok,no)=>{const s=document.createElement('script');s.src='/food/ocr/tesseract.min.js';s.onload=ok;s.onerror=()=>{s.remove();no(Error('load'))};document.head.append(s)});
-    const w=await Tesseract.createWorker('eng',1,{workerPath:'/food/ocr/worker.min.js',corePath:location.origin+'/food/ocr',langPath:location.origin+'/food/ocr',workerBlobURL:false,logger:m=>progress(m),errorHandler:()=>{}});
+    if(!window.Tesseract)await new Promise((ok,no)=>{const s=document.createElement('script');s.src='/foodlog/ocr/tesseract.min.js';s.onload=ok;s.onerror=()=>{s.remove();no(Error('load'))};document.head.append(s)});
+    const w=await Tesseract.createWorker('eng',1,{workerPath:'/foodlog/ocr/worker.min.js',corePath:location.origin+'/foodlog/ocr',langPath:location.origin+'/foodlog/ocr',workerBlobURL:false,logger:m=>progress(m),errorHandler:()=>{}});
     await w.setParameters({tessedit_pageseg_mode:'6',preserve_interword_spaces:'0'});
     return w;
   })().catch(e=>{engine=null;throw e});

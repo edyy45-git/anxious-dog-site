@@ -1,4 +1,4 @@
-"""Rebuilds food/foods.json from USDA's survey foods (FNDDS), which are public domain.
+"""Rebuilds foodlog/foods.json from USDA's survey foods (FNDDS), which are public domain.
 
 Download the "Survey (FNDDS)" JSON zip from https://fdc.nal.usda.gov/download-datasets, then run:
     python3 tools/build-foods.py path/to/FoodData_Central_survey_food_json_....zip
@@ -34,6 +34,6 @@ for f in foods:
         elif d and g > 0:
             por.append([re.sub(r",?\s*\bNFS\b", "", d), g])
     rows.append([name] + [num(round(n.get(k, 0), 1)) for k in ("208", "203", "205", "204")] + [por, typical, int(name != raw)])
-out = Path(__file__).parent.parent / "food" / "foods.json"
+out = Path(__file__).parent.parent / "foodlog" / "foods.json"
 out.write_text("[\n" + ",\n".join(json.dumps(r, ensure_ascii=False, separators=(",", ":")) for r in rows) + "\n]\n")
 print(len(rows), "foods,", out.stat().st_size, "bytes")

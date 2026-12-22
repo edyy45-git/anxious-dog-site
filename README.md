@@ -26,12 +26,12 @@ The "New on the newsletter" card at the top fills itself from Substack.
 
 ## Food log
 
-anxiousdawg.com/food/ is a food log. The app is `food/index.html`. Entries are saved in the visitor's
+anxiousdawg.com/foodlog/ is a food log (the old /food/ address redirects here). The app is `foodlog/index.html`. Entries are saved in the visitor's
 own browser (localStorage, key `foodlog-v1`), never on the site. It isn't linked from other pages.
-The pixel foods are cells in `food/foods.png`, 96px each and 7 to a row, in the same order as the `ART`
+The pixel foods are cells in `foodlog/foods.png`, 96px each and 7 to a row, in the same order as the `ART`
 list in the page. To make a word show a certain food, add it to that food's line in `ART`.
 
-- `food/foods.json` is the food database: about 5,200 foods from USDA's survey foods (public domain),
-  searched by `food/search.js`. To update it, see `tools/build-foods.py`.
-- `food/label.js` reads a photo of a US Nutrition Facts panel on the visitor's device. The recognition
-  engine, Tesseract (Apache-2.0), is in `food/ocr/` and only loads when someone scans.
+- `foodlog/foods.json` is the food database: about 5,200 foods from USDA's survey foods (public domain),
+  searched by `foodlog/search.js`. To update it, see `tools/build-foods.py`.
+- `foodlog/label.js` reads a photo of a US Nutrition Facts panel on the visitor's device. The recognition
+  engine, Tesseract (Apache-2.0), is in `foodlog/ocr/` and only loads when someone scans.

@@ -1,0 +1,13 @@
+{
+  "name": "Food log",
+  "short_name": "Food log",
+  "start_url": "/foodlog/",
+  "scope": "/foodlog/",
+  "display": "standalone",
+  "background_color": "#8ccb5e",
+  "theme_color": "#8ccb5e",
+  "icons": [
+    {"src": "/foodlog/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "/foodlog/icon-512.png", "sizes": "512x512", "type": "image/png"}
+  ]
+}
