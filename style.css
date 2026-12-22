@@ -642,3 +642,11 @@ footer{align-items:center}
 .watch{padding-block:clamp(26px,3vw,40px);border-bottom:1.5px solid var(--ink)}
 .watch .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
 .watch p{margin:0;font:italic 700 clamp(20px,2.2vw,28px)/1.2 "Playfair Display",Georgia,serif}
+/* blue static glitch on "Hey! I'm Edwin" */
+.glx{position:relative;display:inline-block}
+.glx .gl{position:absolute;inset:0;white-space:nowrap;color:transparent;background:var(--static,#1230ff) center/320px 80px repeat;
+ -webkit-background-clip:text;background-clip:text;opacity:0;pointer-events:none;image-rendering:pixelated}
+.glx.on .gl{opacity:1}
+.glx.on .g2{filter:hue-rotate(-12deg) saturate(1.4)}
+.glx.on{text-shadow:-3px 0 rgba(18,48,255,.55),3px 0 rgba(53,228,255,.45)}
+@media(max-width:640px){.glx .gl{white-space:normal}}

@@ -53,7 +53,7 @@
   <div class="dateline"><span>Edwin Singh</span><span class="mono">performance marketer / content lover</span><span>Alaska + Hawaiian · Anxious Dawg</span></div>
   <div class="front hello">
     <div class="intro">
-      <h2 class="hey">Hey! I'm Edwin <span class="wave" aria-hidden="true">👋</span></h2>
+      <h2 class="hey"><span class="glx" id="hey">Hey! I'm Edwin<span class="gl g1" aria-hidden="true">Hey! I'm Edwin</span><span class="gl g2" aria-hidden="true">Hey! I'm Edwin</span></span> <span class="wave" aria-hidden="true">👋</span></h2>
       <p class="tagl">Performance marketer and content lover.</p>
       <p>I make companies money by running ads efficiently. Right now that means selling flights and credit cards at <a href="work.html">Alaska + Hawaiian Airlines</a>.</p>
       <p><a href="#content">Anxious Dawg</a> is my passion project: <a href="https://www.youtube.com/@anxiousdawg-ed" target="_blank" rel="noopener">videos</a> and a <a href="https://anxiousdawg.substack.com" target="_blank" rel="noopener">newsletter</a> about where pop culture meets marketing. Why did that trailer hit? Why is everyone suddenly obsessed with that grocery store? I have thoughts. Too many, probably.</p>
@@ -128,22 +128,9 @@
 <div class="gbar" aria-hidden="true"></div>
 <section class="band neon has-circuit" id="content"><div class="circuit" aria-hidden="true"><svg viewBox="0 0 520 600" fill="none" stroke="#f3e600" stroke-width="2"><path d="M520 40H380l-40 40v120l-60 60H160"/><path d="M520 120H420l-30 30v170l40 40h90"/><path d="M300 0v60l-40 40v90"/><path d="M520 470H360l-50-50V300"/><path d="M220 600v-80l40-40h120l40-40"/><path d="M140 600V470l-60-60V300"/><circle cx="160" cy="260" r="6" fill="#f3e600"/><circle cx="260" cy="190" r="6" fill="#f3e600"/><circle cx="310" cy="300" r="6" fill="#f3e600"/><circle cx="80" cy="300" r="6" fill="#f3e600"/><path d="M455 200l14 14m0-14-14 14M455 226l14 14m0-14-14 14"/><rect x="440" y="520" width="56" height="34" rx="4"/><g fill="#f3e600" stroke="none"><circle cx="40" cy="120" r="7"/><circle cx="40" cy="146" r="7"/><circle cx="40" cy="172" r="7"/><circle cx="40" cy="198" r="7"/><circle cx="40" cy="224" r="7"/></g><path d="M490 260v130" stroke-width="10" stroke-linecap="round" stroke="#00e5ff"/></svg></div><div class="wrap">
   <div class="head">
-    <h2 class="has-scr glitch">What I'm <i>making</i><span class="scr">the fun part</span></h2>
-    <p class="lede">Anxious Dawg is where I experiment in public. Four themes keep coming back.</p>
+    <h2 class="glitch">What I'm <i>making</i></h2>
   </div>
-  <div class="pillars">
-    <div><span class="mono mute">YouTube · Newsletter</span><h3>Marketing <i>breakdowns</i></h3><p>Why a campaign, product launch or brand lands, or flops. The work I do all day, told as a story.</p></div>
-    <div><span class="mono mute">YouTube · Short form</span><h3>Music &amp; <i>culture</i></h3><p>K-pop, EDM and the artists, rollouts and fandoms behind them, and what marketers can learn from them.</p></div>
-    <div><span class="mono mute">YouTube · Short form</span><h3>Self-<i>experiments</i></h3><p>Challenges like 100 dance classes or 100 burpees a day, and what happens when the plan meets real life.</p></div>
-    <div><span class="mono mute">Short form · Newsletter</span><h3>Movies &amp; <i>media</i></h3><p>Trailers, franchises and streaming, and how studios sell a story before you've seen it.</p></div>
-  </div>
-  <div class="follow">
-    <span class="mono">Follow along</span>
-    <a class="btn" href="https://www.youtube.com/@anxiousdawg-ed" target="_blank" rel="noopener">YouTube · @anxiousdawg-ed ↗</a>
-    <a class="btn" href="https://www.youtube.com/@edwinsingh_" target="_blank" rel="noopener">YouTube · @edwinsingh_ ↗</a>
-    <a class="btn" href="https://www.instagram.com/anxious.dawg" target="_blank" rel="noopener">Instagram · @anxious.dawg ↗</a>
-    <a class="btn" href="https://open.substack.com/pub/anxiousdawg" target="_blank" rel="noopener">Newsletter · Substack ↗</a>
-  </div>
+  <p class="soon mono">Coming soon<span class="blink" aria-hidden="true">_</span></p>
 </div></section>
 
 <section class="band neon" id="ugc" style="border-top:1px solid #26262f"><div class="wrap">
@@ -211,6 +198,43 @@ fetch("/api/substack").then(r=>r.ok?r.json():{posts:[]}).catch(()=>({posts:[]}))
  if(!posts||!posts.length){box.innerHTML='<p class="mono mute">New posts are on the way. Subscribe to get them first.</p>';return}
  box.innerHTML=posts.map(p=>{const l=safe(p.link),im=safe(p.image);return `<a class="post" href="${l}" target="_blank" rel="noopener">${im?`<img src="${im}" alt="" loading="lazy">`:`<span class="noimg" aria-hidden="true"></span>`}<span class="mono">${esc(fmt(p.date))}</span><b>${esc(p.title)}</b><span class="ex">${esc(p.excerpt)}</span></a>`}).join("");
 });
+}</script>
+<script>{
+/* blue static glitch on the intro heading: short bursts of pixelated blue/cyan/black noise and torn slices */
+const h=document.getElementById("hey");
+if(h){
+ const g=[...h.querySelectorAll(".gl")],c=document.createElement("canvas"),x=c.getContext("2d");c.width=320;c.height=80;
+ const pal=["#1230ff","#0a1bd6","#2f6bff","#35e4ff","#050510","#1230ff","#0d26f0"];
+ function staticImg(){
+  const p=4,ph=Math.random()*6;
+  for(let yy=0;yy<c.height;yy+=p)for(let xx=0;xx<c.width;xx+=p){
+   const ring=Math.sin(Math.hypot(xx-60,yy-90)/5+ph);         // moire ripples
+   const band=yy>c.height*.55?Math.random():0;                  // pixel corruption band
+   let col=ring>.6?pal[2]:pal[0];
+   if(band>.55)col=pal[3];else if(band>.35)col=pal[4];else if(band>.2)col=pal[1];
+   if(Math.random()<.04)col=pal[3];
+   x.fillStyle=col;x.fillRect(xx,yy,p,p);
+  }
+  x.fillStyle="#050510";const by=(Math.random()*c.height)|0;x.fillRect(0,by,c.width,4+Math.random()*6);
+  return `url(${c.toDataURL()})`;
+ }
+ const reduce=matchMedia("(prefers-reduced-motion: reduce)");
+ let busy=false;
+ function frame(){
+  h.style.setProperty("--static",staticImg());
+  g.forEach((el,i)=>{const t=Math.random()*80,b=Math.random()*(90-t);
+   el.style.clipPath=`inset(${t}% 0 ${b}% 0)`;
+   el.style.transform=`translate(${(Math.random()*2-1)*(i?14:9)}px,${(Math.random()*2-1)*2}px)`;});
+ }
+ function burst(){
+  if(busy||reduce.matches)return;busy=true;h.classList.add("on");
+  let n=0;const steps=5+(Math.random()*4|0);
+  const tick=()=>{frame();if(++n<steps)setTimeout(tick,55+Math.random()*60);else setTimeout(()=>{h.classList.remove("on");busy=false},70)};tick();
+ }
+ setTimeout(burst,600);
+ (function loop(){setTimeout(()=>{if(!document.hidden)burst();loop()},3200+Math.random()*2600)})();
+ h.addEventListener("mouseenter",burst);
+}
 }</script>
 </body>
 </html>
