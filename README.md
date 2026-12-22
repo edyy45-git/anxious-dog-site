@@ -23,3 +23,10 @@ Each link looks like this:
 - Links show in the order listed; keep a comma between blocks.
 
 The "New on the newsletter" card at the top fills itself from Substack.
+
+## Food log
+
+anxiousdawg.com/food/ is a food log in one file, `food/index.html`. Entries are saved in the visitor's
+own browser (localStorage, key `foodlog-v1`), never on the site. It isn't linked from other pages.
+The pixel foods are cells in `food/foods.png`, 96px each and 7 to a row, in the same order as the `ART`
+list in the page. To make a word show a certain food, add it to that food's line in `ART`.
