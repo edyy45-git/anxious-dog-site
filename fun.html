@@ -6,7 +6,7 @@
 <title>Fun facts · Edwin Singh</title>
 <meta name="claude:search" content="Fun facts page of a personal website for a Seattle marketer and content creator: ranked top lists (desserts, Pokémon with pixel sprites, video games) in a video-game style tabbed menu with Q/E switching and a detail panel, plus quick facts about him. Dark cyberpunk look with neon yellow, cyan and pink, glitch headlines, scanlines and circuit-line decorations.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@500&family=Mr+Dafoe&family=Orbitron:wght@700;900&family=Chakra+Petch:ital,wght@0,400;0,500;0,600;0,700;1,600;1,700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@500&family=Mr+Dafoe&family=Orbitron:wght@700;900&family=Chakra+Petch:ital,wght@0,400;0,500;0,600;0,700;1,600;1,700&family=Share+Tech+Mono&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="neon">
@@ -38,13 +38,14 @@
     <p class="lede">Ranked, highly scientific and not up for debate.</p>
   </div>
   <div class="cmenu">
+    <span class="hud" aria-hidden="true" style="top:10px;right:46px;width:120px;height:14px"></span><span class="hud" aria-hidden="true" style="top:10px;right:20px;width:20px;height:14px"></span>
     <div class="cbar">
       <button class="ckey" type="button" data-step="-1" aria-label="Previous list">Q</button>
       <div class="ctabs" role="tablist" aria-label="Top lists" id="ctabs"></div>
       <button class="ckey" type="button" data-step="1" aria-label="Next list">E</button>
     </div>
     <div class="cbody">
-      <ol class="clist" id="clist" role="tabpanel" aria-live="polite"></ol>
+      <div class="cleft"><p class="chead" id="chead"></p><ol class="clist" id="clist" role="tabpanel" aria-live="polite"></ol></div>
       <aside class="cdetail" id="cdetail" aria-hidden="true"></aside>
     </div>
     <div class="chints mono"><span><b>Q</b>/<b>E</b> switch list</span><span><b>↑</b>/<b>↓</b> select</span><span class="ccount" id="ccount"></span></div>
@@ -116,8 +117,8 @@ function detail(){const l=lists[cur],it=l.items[sel];
 function show(i){cur=(i+lists.length)%lists.length;sel=0;const l=lists[cur];
  [...tabs.children].forEach((t,k)=>{t.setAttribute("aria-selected",k===cur);t.tabIndex=k===cur?0:-1});
  list.setAttribute("aria-labelledby","tab-"+l.id);
- list.innerHTML=l.items.map((it,k)=>`<li tabindex="0" data-i="${k}"><span class="n">${pad(k+1)}</span>${sprites(it)}<b>${esc(it[0])}</b></li>`).join("");
- cnt.textContent=`${pad(l.items.length)} entries`;
+ list.innerHTML=l.items.map((it,k)=>`<li tabindex="0" data-i="${k}"><span class="n">${pad(k+1)}</span>${sprites(it)}<b>${esc(it[0])}</b><span class="chip" aria-hidden="true"></span><span class="bars" aria-hidden="true"></span></li>`).join("");
+ cnt.textContent=`${pad(l.items.length)} entries`;document.getElementById("chead").textContent=`${l.name} · ranked`;
  list.classList.remove("swap");void list.offsetWidth;list.classList.add("swap");detail();}
 tabs.addEventListener("click",e=>{const b=e.target.closest(".ctab");if(b)show([...tabs.children].indexOf(b))});
 document.querySelectorAll(".ckey").forEach(b=>b.addEventListener("click",()=>show(cur+ +b.dataset.step)));
