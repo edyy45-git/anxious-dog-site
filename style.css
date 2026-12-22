@@ -704,3 +704,6 @@ footer{flex-wrap:wrap}
 .lt-sub{margin-top:28px;background:#fff;color:var(--ink);padding:18px 14px 6px;border:1.5px solid var(--ink);clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,0 100%)}
 .lt-sub h2{margin:0 0 4px;text-align:center;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
 .lt-sub iframe{display:block;width:100%;height:300px;border:0;background:transparent}
+/* signup embed renders light text: sit it on the page's dark background */
+.lt-sub{background:#050505;color:#e6e6ee;border:1px solid rgba(0,229,255,.45)}
+.lt-sub h2{color:#00e5ff}
