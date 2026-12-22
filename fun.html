@@ -104,22 +104,23 @@ const lists=[
  {id:"desserts",name:"Desserts",items:[["Matcha ice cream",["sprites/matcha.png"]],["Dole Whip",["sprites/dolewhip.png"]],["Hawaiian fruit cakes",["sprites/fruitcake.png"]],["Mango sticky rice",["sprites/mangorice.png"]],["Banana cream pudding",["sprites/pudding.png"]]]},
  {id:"pokemon",name:"Pokémon",items:[["Pikachu",["pikachu"],"#025"],["Oshawott",["oshawott"],"#501"],["Riolu / Lucario",["riolu","lucario"],"#447 / #448"],["Bidoof",["bidoof"],"#399"],["Charizard",["charizard"],"#006"],["Mewtwo",["mewtwo"],"#150"],["Heracross",["heracross"],"#214"],["Rowlet",["rowlet"],"#722"],["Rockruff / Lycanroc",["rockruff","lycanroc"],"#744 / #745"],["Greninja",["greninja"],"#658"],["Cubone",["cubone"],"#104"]].map(([n,f,d])=>[n,f.map(x=>`pokemon/${x}.png`),d])},
  {id:"games",name:"Games",items:[["Cyberpunk 2077",0,0,"cyberpunk-2077"],["Halo 3",0,0,"halo-3"],["Call of Duty 4: Modern Warfare",0,0,"cod4"],["Fallout: New Vegas",["sprites/bottlecap.png"],"+ the whole Fallout series"],["Zelda: Majora's Mask",0,"+ the whole Legend of Zelda series","majoras-mask"],["Dying Light",0,0,"dying-light"],["RollerCoaster Tycoon 2",["sprites/coaster.png"]],["Cities: Skylines / SimCity",0,0,"cities-skylines"],["Army Men: RTS",0,0,"army-men-rts"],["Grand Theft Auto VI",0,"Recent!","gta-6"]]},
- {id:"djs",name:"DJs",items:[["Chyl"],["Juelz"],["ISOKNOCK"],["Jai Wolf"],["SICKICK"],["Seven Lions"],["Slander"],["Illenium"],["Skrillex"],["Swedish House Mafia"]]},
- {id:"kpop",name:"K-pop",items:[["LE SSERAFIM"],["NewJeans"],["MEOVV"],["TWICE"],["JEON SOMI",0,"Solo artist"]]}
+ {id:"djs",name:"DJs",items:[["Chyl",0,"I got to meet her!",0,[["chyl","Chyl holding up a fan t-shirt"],["chyl-1","Edwin with Chyl at her show"]]],["Juelz",0,"I got to meet him!",0,[["juelz","Edwin with Juelz"]]],["ISOKNOCK"],["Jai Wolf"],["SICKICK"],["Seven Lions"],["Slander"],["Illenium"],["Skrillex"],["Swedish House Mafia"]]},
+ {id:"kpop",name:"K-pop",items:[["LE SSERAFIM",0,"Met two of the members!",0,[["lesserafim","LE SSERAFIM on stage"],["lesserafim-1","Edwin with a LE SSERAFIM member"],["lesserafim-2","Edwin with another LE SSERAFIM member"]]],["NewJeans",0,"Seen live",0,[["newjeans","NewJeans bowing on stage at a stadium show"]]],["MEOVV"],["TWICE"],["JEON SOMI",0,"Solo artist"]]}
 ];
 const $=id=>document.getElementById(id),tabs=$("ctabs"),list=$("clist"),det=$("cdetail"),cnt=$("ccount");
 const esc=t=>{const d=document.createElement("div");d.textContent=t;return d.innerHTML};
 const pad=n=>String(n).padStart(2,"0");
 let cur=0,sel=0;
 tabs.innerHTML=lists.map((l,i)=>`<button class="ctab" type="button" role="tab" id="tab-${l.id}" aria-controls="clist">${esc(l.name)}</button>`).join("");
-const sprites=it=>it[3]?`<span class="csp"><img class="cv" src="covers/${it[3]}.jpg" alt="" loading="lazy"></span>`:it[1]?`<span class="csp">${it[1].map(f=>`<img src="${f}" alt="" width="96" height="96">`).join("")}</span>`:"";
+const sprites=it=>it[4]?`<span class="csp"><img class="ph" src="photos/${it[4][0][0]}.jpg" alt="" loading="lazy"></span>`:it[3]?`<span class="csp"><img class="cv" src="covers/${it[3]}.jpg" alt="" loading="lazy"></span>`:it[1]?`<span class="csp">${it[1].map(f=>`<img src="${f}" alt="" width="96" height="96">`).join("")}</span>`:"";
 function detail(){const l=lists[cur],it=l.items[sel];
- det.innerHTML=`<span class="mono">${esc(l.name)} · rank ${pad(sel+1)}/${pad(l.items.length)}</span>${it[3]?`<div class="cbig"><img class="cover" src="covers/${it[3]}.jpg" alt="${esc(it[0])} cover art"></div>`:it[1]?`<div class="cbig">${it[1].map(f=>`<img src="${f}" alt="" width="96" height="96">`).join("")}</div>`:`<div class="cnum">${pad(sel+1)}</div>`}<b>${esc(it[0])}</b>${it[2]?`<span class="mono">${esc(it[2])}</span>`:""}`;
+ det.innerHTML=`<span class="mono">${esc(l.name)} · rank ${pad(sel+1)}/${pad(l.items.length)}</span>${it[4]?`<div class="cphotos n${it[4].length}">${it[4].map((p,k)=>`<img class="${k?"pol p"+k:"main"}" src="photos/${p[0]}.jpg" alt="${esc(p[1])}">`).join("")}</div>`:it[3]?`<div class="cbig"><img class="cover" src="covers/${it[3]}.jpg" alt="${esc(it[0])} cover art"></div>`:it[1]?`<div class="cbig">${it[1].map(f=>`<img src="${f}" alt="" width="96" height="96">`).join("")}</div>`:`<div class="cnum">${pad(sel+1)}</div>`}<b>${esc(it[0])}</b>${it[2]?`<span class="mono">${esc(it[2])}</span>`:""}`;
  [...list.children].forEach((li,i)=>li.classList.toggle("on",i===sel));}
 function show(i){cur=(i+lists.length)%lists.length;sel=0;const l=lists[cur];
  [...tabs.children].forEach((t,k)=>{t.setAttribute("aria-selected",k===cur);t.tabIndex=k===cur?0:-1});
  list.setAttribute("aria-labelledby","tab-"+l.id);
- list.innerHTML=l.items.map((it,k)=>`<li tabindex="0" data-i="${k}"><span class="n">${pad(k+1)}</span>${sprites(it)}<b>${esc(it[0])}</b><span class="chip" aria-hidden="true"></span><span class="bars" aria-hidden="true"></span></li>`).join("");
+ const media=l.items.some(it=>it[1]||it[3]||it[4]);
+ list.innerHTML=l.items.map((it,k)=>`<li tabindex="0" data-i="${k}"><span class="n">${pad(k+1)}</span>${sprites(it)||(media?'<span class="csp"></span>':"")}<b>${esc(it[0])}</b><span class="chip" aria-hidden="true"></span><span class="bars" aria-hidden="true"></span></li>`).join("");
  tabs.children[cur].scrollIntoView({block:"nearest",inline:"nearest"});cnt.textContent=`${pad(l.items.length)} entries`;document.getElementById("chead").textContent=`${l.name} · ranked`;
  list.classList.remove("swap");void list.offsetWidth;list.classList.add("swap");detail();}
 tabs.addEventListener("click",e=>{const b=e.target.closest(".ctab");if(b)show([...tabs.children].indexOf(b))});

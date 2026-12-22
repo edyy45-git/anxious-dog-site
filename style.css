@@ -538,3 +538,14 @@ footer{align-items:center}
 @media(max-width:760px){.csp img.cv{height:40px}}
 .ctab{flex:0 0 auto}
 @media(max-width:760px){.ctabs{scroll-snap-type:x proximity;mask-image:linear-gradient(90deg,#000 85%,transparent)}.ctab{scroll-snap-align:start}}
+/* own photos in the top-lists detail box */
+.csp img.ph{width:46px;height:46px;object-fit:cover;image-rendering:auto;margin:0;border:1px solid rgba(94,246,255,.35)}
+.cphotos{position:relative;width:100%;margin-bottom:8px}
+.cphotos .main{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border:1px solid rgba(94,246,255,.5);box-shadow:0 0 24px rgba(94,246,255,.18)}
+.cphotos.n2,.cphotos.n3{padding-bottom:22%}
+.cphotos .pol{position:absolute;width:42%;aspect-ratio:1;object-fit:cover;background:#f4f1ea;padding:6px 6px 18px;box-shadow:0 10px 24px rgba(0,0,0,.6)}
+.cphotos .p1{right:-4%;bottom:0;transform:rotate(5deg)}
+.cphotos.n3 .p1{right:-4%;bottom:2%;transform:rotate(7deg)}
+.cphotos.n3 .p2{left:-4%;bottom:-2%;transform:rotate(-6deg)}
+.cphotos .pol:hover{z-index:2;transform:rotate(0) scale(1.06);transition:transform .2s}
+@media(max-width:760px){.csp img.ph{width:40px;height:40px}}
