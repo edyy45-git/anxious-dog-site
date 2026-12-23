@@ -662,7 +662,7 @@ const partNums=i=>Object.fromEntries(NUMS.map((k,j)=>[k,i.per[j]==null?null:i.pe
 function openRecipe(f){
   recipeId=f?f.id:null;parts=f?f.items.map(i=>({...i})):[];rhunt++;
   $('#recipeh').textContent=f?'Edit recipe':'New recipe';$('#recipedel').hidden=!f;$('#rmsg').textContent='';$('#rq').value='';drawHits([]);
-  rf.elements.name.value=f?f.name:'';rf.elements.made.value=f&&f.made||'';drawParts();rd.showModal();rd.scrollTop=0;
+  rf.elements.name.value=f?f.name:'';rf.elements.made.value=f&&f.made||'';drawParts();rd.showModal();rd.scrollTop=0;if(!f)rlook();
 }
 function drawParts(){
   $('#parts').innerHTML=parts.map((i,j)=>`<li><span>${esc(i.n)}<small></small></span><label><input type="number" inputmode="decimal" min="0.1" max="50000" step="any" value="${i.g}" data-i="${j}" aria-label="${i.ml?'Milliliters':'Grams'} of ${esc(i.n)}">${i.ml?'mL':'g'}</label><button type="button" data-i="${j}" aria-label="Remove ${esc(i.n)}">&times;</button></li>`).join('');
@@ -676,21 +676,53 @@ function drawSum(){
 }
 function drawHits(list,msg=''){
   rhits=list;$('#rfound').hidden=!list.length&&!msg;
-  $('#rfound').innerHTML=msg?`<p class="note">${msg}</p>`:list.slice(0,rshown).map((h,i)=>`<button type="button" data-i="${i}">${px(h.name)}<span>${esc(h.name)}<small>${h.saved?'My foods':'per 100 g'}</small></span><span>${h.per[0]==null?'':cal(h.per[0])}</span></button>`).join('')+(list.length>rshown?'<button type="button" class="text" data-more>Show more matches</button>':'');
+  $('#rfound').innerHTML=msg?`<p class="note">${msg}</p>`:list.slice(0,rshown).map((h,i)=>`<button type="button" data-i="${i}">${px(h.name)}<span>${esc(h.name)}<small>${h.from?h.from+', ':''}${h.g?'per 100 '+(h.ml?'mL':'g'):h.food?'per serving':'as logged'}</small></span><span>${h.per[0]==null?'':cal(h.per[0])}</span></button>`).join('')+(list.length>rshown?'<button type="button" class="text" data-more>Show more matches</button>':'');
 }
-// Saved foods need a weight to be used as an ingredient; the numbers are copied, so later edits don't change old recipes.
-const asPart=f=>f.grams&&{name:f.name,saved:1,ml:f.unit==='ml',per:NUMS.map(k=>f[k]==null?null:f[k]/f.grams*100),g:f.grams};
+// Saved foods as ingredients. The numbers are copied, so later edits don't change old recipes.
+// Without a weight (g is 0), the numbers are for one serving and the weight is asked for when it's picked.
+const per100=(o,g)=>NUMS.map(k=>o[k]==null?null:g?o[k]/g*100:o[k]);
+const asPart=f=>({name:f.name,from:'My foods',food:f.id,ml:f.unit==='ml',per:per100(f,f.grams),g:f.grams||0});
+const words=s=>(s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').match(/[\p{L}\d]+/gu)||[]).filter(w=>!/^(of|the|a|and|with)$/.test(w)).map(w=>w.length>3?w.replace(/s$/,''):w);
+// The person's own foods: saved ones, then ones they typed in with numbers. Most recently eaten first.
+function ownFoods(){
+  const last=new Map(),typedIn=new Map(),saved=new Set(foods.map(f=>f.name.toLowerCase()));
+  for(const e of entries){
+    const k=e.name.toLowerCase(),when=e.day+(e.time||'');if(when>=(last.get(k)||''))last.set(k,when);
+    if(e.amount||!has(e))continue;
+    const w=e.name.match(WEIGHT),name=(w&&e.name.replace(WEIGHT,' ').replace(/^\s*of\s+/i,'').replace(/\s+/g,' ').trim())||e.name,g=w&&name!==e.name?+w[1]:0,n=name.toLowerCase(),o=typedIn.get(n);
+    if(!saved.has(n)&&(!o||when>=o.when))typedIn.set(n,{when,name,from:'You logged this',per:per100(e,g),g});
+  }
+  return[...foods.filter(f=>f.id!==recipeId).map(f=>({...asPart(f),when:last.get(f.name.toLowerCase())||''})),...typedIn.values()].sort((a,b)=>b.when.localeCompare(a.when));
+}
 async function rlook(){
   const q=$('#rq').value.replace(WEIGHT,' ').replace(/\bof\b/gi,' ').trim(),me=++rhunt;rshown=5;$('#rmsg').textContent='';
+  if(!q&&!$('#rq').value.trim()&&!parts.length){drawHits(ownFoods());return} // a new recipe starts with their own foods
   if(q.length<2){drawHits([]);return}
-  const low=q.toLowerCase(),mine=foods.filter(f=>f.id!==recipeId&&f.name.toLowerCase().includes(low)).map(asPart).filter(Boolean).slice(0,4);
+  const ws=words(q.replace(/^\d+(\.\d+)?\s+/,'')),full=[],some=[];
+  for(const h of ownFoods()){const n=words(h.name),hit=ws.filter(w=>n.some(x=>x.startsWith(w))).length;if(ws.length&&hit===ws.length)full.push(h);else if(hit*2>=ws.length&&hit)some.push(h)}
   try{
     const {searchFoods}=await import('/foodlog/search.js'),r=await searchFoods(q,15);if(me!==rhunt)return;
-    const all=[...mine,...r.map(f=>({name:f.name,per:NUMS.map(k=>f[k]),g:portions(f)[0].x*100}))];
+    const eaten=new Set(entries.map(e=>e.name.toLowerCase())),db=r.map(f=>({name:f.name,from:eaten.has(f.name.toLowerCase())?'You logged this':'',per:NUMS.map(k=>f[k]),g:portions(f)[0].x*100}));
+    db.sort((a,b)=>!!b.from-!!a.from);
+    // their own matches lead; ones that match only part of the search wait behind the best database matches
+    const all=[...full,...db.slice(0,3),...some,...db.slice(3)];
     drawHits(all,all.length?'':'No match. Try a simpler name, or add it yourself below.');
-  }catch(e){if(me===rhunt)drawHits(mine,mine.length?'':'The food database didn’t load. Check your connection and try again.')}
+  }catch(e){if(me===rhunt){const own=[...full,...some];drawHits(own,own.length?'':'The food database didn’t load. Check your connection and try again.')}}
 }
-function addPart(f){const h=asPart(f);if(h)pushPart(h);else $('#rmsg').textContent=`${f.name} has no weight in its serving size, so it can’t go in a recipe yet. Edit it in My foods first.`}
+const addPart=f=>{const h=asPart(f);h.g?pushPart(h):askWeight(h)};
+let asked=null;
+function askWeight(h){
+  rhunt++;asked=h;rhits=[];$('#rfound').hidden=false;
+  $('#rfound').innerHTML=`<label>${h.food?`How many grams is one serving of ${esc(h.name)}?`:`How many grams was the ${esc(h.name)} you logged?`}<input id="askg" type="number" inputmode="decimal" min="0.1" max="5000" step="any"></label><p class="note">This is saved to My foods, so you’ll only be asked once.</p><button type="button" class="text" data-weigh>Use this weight</button>`;
+  $('#askg').focus();
+}
+function gotWeight(){
+  const g=num($('#askg').value),h=asked;if(!g){$('#askg').focus();return}
+  const old=h.food&&foods.find(f=>f.id===h.food),nums=Object.fromEntries(NUMS.map((k,j)=>[k,h.per[j]]));
+  const f=cleanFood({...(old||{id:newId(),name:h.name,...nums}),serving:`${(old&&old.serving||'1 serving').slice(0,45)} (${g}g)`});
+  if(!commit(null,fs=>old?fs.map(x=>x.id===f.id?f:x):[...fs,f]))return;
+  render();pushPart(asPart(f));
+}
 function pushPart(h){
   if(parts.length>=MAXITEMS){$('#rmsg').textContent=`A recipe can have up to ${MAXITEMS} ingredients.`;return}
   const t=typed($('#rq').value),i=cleanItem({n:h.name,g:t.grams||t.qty*h.g,per:h.per,ml:h.ml});if(!i)return;
@@ -701,13 +733,15 @@ function pushPart(h){
 $('#cook').addEventListener('click',()=>openRecipe(null));
 $('#rq').addEventListener('input',rlook);
 $('#rq').addEventListener('keydown',e=>{if(e.key==='Enter')e.preventDefault()});
-$('#rfound').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if('more' in b.dataset){rshown=19;drawHits(rhits)}else pushPart(rhits[+b.dataset.i])});
+$('#rfound').addEventListener('keydown',e=>{if(e.target.id==='askg'&&e.key==='Enter'){e.preventDefault();gotWeight()}});
+$('#rfound').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if('weigh' in b.dataset)gotWeight();else if('more' in b.dataset){rshown=99;drawHits(rhits)}else{const h=rhits[+b.dataset.i];h.g?pushPart(h):askWeight(h)}});
 $('#rscan').addEventListener('click',()=>openFood(null,true));
 $('#parts').addEventListener('input',e=>{parts[+e.target.dataset.i].g=e.target.value;drawSum()});
 $('#parts').addEventListener('click',e=>{const b=e.target.closest('button');if(b){parts.splice(+b.dataset.i,1);drawParts();$('#rq').focus()}});
 rf.elements.made.addEventListener('input',drawSum);
 rf.addEventListener('submit',e=>{
-  e.preventDefault();if(!parts.length){$('#rmsg').textContent='Add at least one ingredient.';$('#rq').focus();return}
+  e.preventDefault();if($('#askg')){$('#rmsg').textContent='Enter the weight first, or pick something else.';$('#askg').focus();return}
+  if(!parts.length){$('#rmsg').textContent='Add at least one ingredient.';$('#rq').focus();return}
   if($('#rq').value.trim()){$('#rmsg').textContent='Pick a match for the ingredient you typed, or clear it.';$('#rq').focus();return}
   const {w,t}=batch(),f=cleanFood({...t,id:recipeId||newId(),name:rf.elements.name.value,serving:`whole recipe (${+w.toFixed(1)}g)`,items:parts,made:rf.elements.made.value});
   if(!f){rf.elements.name.focus();return}
