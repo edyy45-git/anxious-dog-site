@@ -1,14 +1,14 @@
 // Searches the USDA survey foods in foods.json. Everything runs on the device.
 const SKIP=new Set('a an and the of with w in on some my cup cups piece pieces slice slices bowl plate oz g'.split(' '));
-const SAME={fries:'french fry',veggie:'vegetable',soda:'soft drink',oj:'orange juice',pb:'peanut butter',yoghurt:'yogurt',donut:'doughnut',omelette:'omelet',prawn:'shrimp',burger:'hamburger',coke:'soft drink cola',boba:'bubble tea'};
+const SAME={fries:'french fry',veggie:'vegetable',soda:'soft drink',oj:'orange juice',pb:'peanut butter',yoghurt:'yogurt',donut:'doughnut',omelette:'omelet',prawn:'shrimp',burger:'hamburger',coke:'soft drink cola',boba:'bubble tea',sambal:'hot thai sauce',sriracha:'hot thai sauce'};
 const stem=w=>w.length>3?w.replace(/ies$/,'y').replace(/(ch|sh|x|ss|o)es$/,'$1').replace(/([^s])s$/,'$1'):w;
 const split=s=>(s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').match(/\p{L}+/gu)||[]).map(stem);
 let ready=null;
 export function loadFoods(){
   return ready||=fetch('/foodlog/foods.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(rows=>{
-    const df=new Map(),list=rows.map(([name,kcal,protein,carbs,fat,por,typical,general])=>{
+    const df=new Map(),list=rows.map(([name,kcal,protein,carbs,fat,por,typical,general,fiber])=>{
       const t=split(name);new Set(t).forEach(w=>df.set(w,(df.get(w)||0)+1));
-      return{name,kcal,protein,carbs,fat,por,typical,general,t,parts:name.split(',').map(split).filter(p=>p.length)};
+      return{name,kcal,protein,carbs,fat,fiber,por,typical,general,t,parts:name.split(',').map(split).filter(p=>p.length)};
     });
     return{list,df};
   }).catch(e=>{ready=null;throw e});

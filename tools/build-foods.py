@@ -3,7 +3,7 @@
 Download the "Survey (FNDDS)" JSON zip from https://fdc.nal.usda.gov/download-datasets, then run:
     python3 tools/build-foods.py path/to/FoodData_Central_survey_food_json_....zip
 
-Each row: [name, calories, protein, carbs, fat (all per 100 g), [[portion, grams], ...], typical grams, 1 if general]
+Each row: [name, calories, protein, carbs, fat (all per 100 g), [[portion, grams], ...], typical grams, 1 if general, fiber per 100 g]
 """
 import json, re, sys, zipfile
 from pathlib import Path
@@ -33,7 +33,7 @@ for f in foods:
             typical = g
         elif d and g > 0:
             por.append([re.sub(r",?\s*\bNFS\b", "", d), g])
-    rows.append([name] + [num(round(n.get(k, 0), 1)) for k in ("208", "203", "205", "204")] + [por, typical, int(name != raw)])
+    rows.append([name] + [num(round(n.get(k, 0), 1)) for k in ("208", "203", "205", "204")] + [por, typical, int(name != raw), num(round(n.get("291") or 0, 1))])
 out = Path(__file__).parent.parent / "foodlog" / "foods.json"
 out.write_text("[\n" + ",\n".join(json.dumps(r, ensure_ascii=False, separators=(",", ":")) for r in rows) + "\n]\n")
 print(len(rows), "foods,", out.stat().st_size, "bytes")

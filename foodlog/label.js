@@ -1,12 +1,13 @@
 // Reads a photo of a US Nutrition Facts panel, entirely on the device.
-// readLabel(file, onProgress) -> {kcal, protein, carbs, fat, serving, grams, sure}; missing values are null.
+// readLabel(file, onProgress) -> {kcal, protein, carbs, fat, fiber, serving, grams, sure, fiberSure}; missing values are null.
 // Text recognition is Tesseract (Apache-2.0), kept in /foodlog/ocr/ and loaded only when a photo is scanned.
 
 /* ---------- text to numbers ---------- */
-const FAT=[78,65],CARB=[275,300]; // grams behind "100% Daily Value", new and old labels
+const FAT=[78,65],CARB=[275,300],FIBER=[28,25]; // grams behind "100% Daily Value", new and old labels
 const digits=s=>s.replace(/[Oo]/g,'0').replace(/[Il|]/g,'1').replace(/S/g,'5').replace(/B/g,'8');
 // "8g" is often misread as "89" or "8q", so every plausible reading is kept and scored later.
 function readings(rest,dv){
+  rest=rest.replace(/^\s*less\s*than/i,'<');
   const m=rest.match(/^[^\dOoIl|<%]{0,6}(<\s*)?([\dOIl|]*\d[\dOoIl|]*(?:[.,]\d)?|[Oo](?=\s*[g9q]))\s*(mg|[gq9])?(?![\d.])/);
   if(!m)return[];
   const n=digits(m[2]).replace(',','.'),v=+n,out=[];
@@ -23,13 +24,14 @@ function readings(rest,dv){
   }
   return out;
 }
-export function gather(text,c={fat:[],carbs:[],protein:[],kcal:[],serving:[],grams:[]}){
+export function gather(text,c={fat:[],carbs:[],fiber:[],protein:[],kcal:[],serving:[],grams:[]}){
   const lines=text.split('\n').map(l=>l.replace(/[“”‘’'"*_~]/g,' ').replace(/\s+/g,' ').trim()).filter(Boolean);
   const after=(re,l)=>{const m=l.match(re);return m?l.slice(m.index+m[0].length):null};
   lines.forEach((l,i)=>{
     let r;
     if((r=after(/t[o0]ta[l1i|]\s*fat/i,l))!=null)c.fat.push(...readings(r,FAT));
     if((r=after(/t[o0]ta[l1i|]\s*carb[a-z]*\.?/i,l))!=null)c.carbs.push(...readings(r,CARB));
+    if((r=after(/f[il1|]ber/i,l))!=null)c.fiber.push(...readings(r,FIBER));
     if((r=after(/pr[o0]te[il1]n/i,l))!=null)c.protein.push(...readings(r,null));
     const k=l.match(/ca[l1i|][o0]r[il1]es/i);
     if(k&&!/calories a day|calorie diet|2,?000/i.test(l)){
@@ -65,7 +67,9 @@ export function choose(c){
     if(!best||cost<best.cost)best={cost,kcal:k.v,protein:p.v,carbs:b.v,fat:f.v,sure:full&&agrees(k.v,p.v,b.v,f.v)};
   }
   const {cost,...out}=best;
-  return{...out,serving:c.serving[0]||'',grams:c.grams[0]??null};
+  // Fiber is part of the carbs, so it can't be more; it is flagged unless a "g" was read after the number.
+  const fib=tidy(c.fiber).find(x=>x.v!=null&&(out.carbs==null||x.v<=out.carbs))||{v:null};
+  return{...out,fiber:fib.v,fiberSure:fib.v!=null&&c.fiber.some(x=>x.v===fib.v&&x.cost<=0),serving:c.serving[0]||'',grams:c.grams[0]??null};
 }
 
 /* ---------- photo to text ---------- */
