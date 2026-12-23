@@ -79,6 +79,14 @@ b.addEventListener("click",async()=>{
 <script>
 {
 const cases=[
+  {id:"atmos-launch",tag:"Card launch · Media planning",co:"Alaska Airlines & Hawaiian Airlines",logo:["logos/alaska-airlines.svg","Alaska Airlines"],logo2:["logos/hawaiian-airlines.svg","Hawaiian Airlines"],
+   t:"Launching the Atmos <i>credit cards</i>",
+   meta:[["Role","Paid Media Specialist"],["Products","Atmos credit card &amp; new Summit card"],["Scope","Strategy, media plan, execution"],["Brands","Alaska Airlines · Hawaiian Airlines"]],
+   big:["YoY growth","in new cards after launch, continuing into 2026"],
+   brief:"Launch the Atmos credit card and the new Summit credit card for Alaska Airlines and Hawaiian Airlines, then keep card growth going after launch.",
+   did:["Helped plan and strategize the launch of the Atmos credit card and the new Summit credit card.","Built the media plan for the launch.","Executed the launch campaigns."],
+   res:["Increased new cards year over year after launch.","Kept that growth going into 2026.","Grew overall card volume."],
+   fig:null},
   {id:"mams-bookstore",tag:"Content · Two accounts",co:"Mam's Bookstore & Seattle Chinatown Book Club",logo:null,
    t:"Two accounts, one goal: grow traffic, <i>get sales</i>",
    meta:[["Role","Content Strategist &amp; Creator"],["When","2024 – 2026"],["Type","Freelance"],["Where","Seattle Chinatown"]],
@@ -91,15 +99,6 @@ const cases=[
     ["videos/biggest-book-club-meeting","Seattle Chinatown Book Club","Our biggest book club meeting yet"],
     ["videos/book-club-staff","Seattle Chinatown Book Club","Book club staff, hard at work"]
    ],
-   reels:["DPGDsRSjmvE","DO4ZzkXkpf9JkiqiSBKqbKSsXidw7_18sd25OA0","DI4Fdt7N6Ww","DIJiPYtJfSz","DFWh1zrvTnC"],
-   fig:null},
-  {id:"atmos-launch",tag:"Card launch · Media planning",co:"Alaska Airlines & Hawaiian Airlines",logo:["logos/alaska-airlines.svg","Alaska Airlines"],logo2:["logos/hawaiian-airlines.svg","Hawaiian Airlines"],
-   t:"Launching the Atmos <i>credit cards</i>",
-   meta:[["Role","Paid Media Specialist"],["Products","Atmos credit card &amp; new Summit card"],["Scope","Strategy, media plan, execution"],["Brands","Alaska Airlines · Hawaiian Airlines"]],
-   big:["YoY growth","in new cards after launch, continuing into 2026"],
-   brief:"Launch the Atmos credit card and the new Summit credit card for Alaska Airlines and Hawaiian Airlines, then keep card growth going after launch.",
-   did:["Helped plan and strategize the launch of the Atmos credit card and the new Summit credit card.","Built the media plan for the launch.","Executed the launch campaigns."],
-   res:["Increased new cards year over year after launch.","Kept that growth going into 2026.","Grew overall card volume."],
    fig:null}
 ];
 const $=id=>document.getElementById(id);
@@ -118,7 +117,7 @@ $("cases").innerHTML=cases.map((c,i)=>`<article class="band cs ${i%2?"paper":""}
  <div><h3>The <i>results</i></h3><ul>${c.res.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
 </div>
 ${c.clips?`<div class="vids"><div class="vh"><h3>Selected <i>videos</i></h3><span class="mono mute">tap a video for sound</span></div><div class="clips">${c.clips.map(([src,acct,cap])=>`<figure class="clip"><div class="clipf"><video src="${src}.mp4" poster="${src}.jpg" muted loop playsinline preload="none" aria-label="${esc(cap)}"></video><span class="snd">Sound off</span></div><figcaption><b>${esc(acct)}</b><span>${esc(cap)}</span></figcaption></figure>`).join("")}</div></div>`:""}
-${c.reels?`<div class="vids"><div class="vh"><h3>More on <i>Instagram</i></h3><span class="mono mute">${c.reels.length} reels · swipe for more →</span></div><div class="reels">${c.reels.map(r=>`<div class="reel"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/${encodeURIComponent(r)}/" data-instgrm-version="14"><a href="https://www.instagram.com/reel/${encodeURIComponent(r)}/" target="_blank" rel="noopener">Watch on Instagram ↗</a></blockquote></div>`).join("")}</div></div>`:""}
+
 <a class="top" href="#top">Back to all case studies ↑</a>
 </div></article>`).join("");
 }
@@ -130,6 +129,5 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isInt
 vids.forEach(v=>{io.observe(v);const lab=v.parentNode.querySelector(".snd");
  v.parentNode.addEventListener("click",()=>{const on=v.muted;vids.forEach(o=>{if(o!==v){o.muted=true;o.parentNode.querySelector(".snd").textContent="Sound off"}});v.muted=!on;if(on){v.currentTime=0;v.play().catch(()=>{})}lab.textContent=on?"Sound on":"Sound off"})});
 }</script>
-<script async src="https://www.instagram.com/embed.js"></script>
 </body>
 </html>
