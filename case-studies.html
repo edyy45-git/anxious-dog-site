@@ -32,7 +32,7 @@
 <header class="band phead mast" id="top" style="padding-bottom:clamp(28px,3.5vw,48px)"><div class="wrap">
   <div class="dateline top"><span>Edwin Singh · Marketing &amp; content</span><span class="mono">section: case studies</span><span>2024 – present</span></div>
   <h1 class="has-scr" style="margin:clamp(14px,2vw,26px) 0">Case <i>studies</i><span class="scr">two stories</span></h1>
-  <div class="dateline"><span>How the work got done: the brief, the approach and what changed.</span><span>Two stories: content and a card launch ↓</span></div>
+  <div class="dateline"><span>How the work got done: the brief, the approach and what changed.</span><span>Two stories: a card launch and a community build ↓</span></div>
   <div class="csidx" id="idx"></div>
 </div></header>
 
@@ -79,45 +79,56 @@ b.addEventListener("click",async()=>{
 <script>
 {
 const cases=[
-  {id:"atmos-launch",tag:"Card launch · Media planning",co:"Alaska Airlines & Hawaiian Airlines",logo:["logos/alaska-airlines.svg","Alaska Airlines"],logo2:["logos/hawaiian-airlines.svg","Hawaiian Airlines"],
-   t:"Launching the Atmos <i>credit cards</i>",
-   meta:[["Role","Paid Media Specialist"],["Products","Atmos credit card &amp; new Summit card"],["Scope","Strategy, media plan, execution"],["Brands","Alaska Airlines · Hawaiian Airlines"]],
-   big:["YoY growth","in new cards after launch, continuing into 2026"],
-   brief:"Launch the Atmos credit card and the new Summit credit card for Alaska Airlines and Hawaiian Airlines, then keep card growth going after launch.",
-   did:["Helped plan and strategize the launch of the Atmos credit card and the new Summit credit card.","Built the media plan for the launch.","Executed the launch campaigns."],
-   res:["Increased new cards year over year after launch.","Kept that growth going into 2026.","Grew overall card volume."],
-   fig:null},
-  {id:"mams-bookstore",tag:"Content · Two accounts",co:"Mam's Bookstore & Seattle Chinatown Book Club",logo:null,
-   t:"Two accounts, one goal: grow traffic, <i>get sales</i>",
+  {id:"atmos-launch",tag:"Card launch · Paid search",co:"Alaska Airlines & Hawaiian Airlines",logo:["logos/alaska-airlines.svg","Alaska Airlines"],logo2:["logos/hawaiian-airlines.svg","Hawaiian Airlines"],
+   t:"Launching the Atmos Rewards <i>credit cards</i>",
+   big:["+23%","more new card accounts from paid search, 2025 to 2026 (projected)"],
+   meta:[["Role","Paid Media Specialist"],["Launched","August 2025"],["Cards","Atmos Ascent &amp; Atmos Summit"],["I owned","Paid search, Kayak inline, ad hoc channels"],["Brands","Alaska Airlines · Hawaiian Airlines"]],
+   img:["photos/atmos-ascent-card","The Atmos Rewards Ascent Visa Signature card"],
+   challenge:"Alaska Airlines and Hawaiian Airlines replaced their existing credit cards, the Alaska Airlines miles card and the Hawaiian Airlines card, with two new ones: Atmos Ascent and Atmos Summit. Years of search demand were built around the old names. That demand had to carry over without a dip on switch day, while we also captured brand-new searches for Atmos.",
+   role:"I helped plan, budget, set up and launch both cards. I owned paid search, plus Kayak inline placements and other ad hoc channels.",
+   did:[["Mapped the keyword switch","Worked out which legacy card terms would stay relevant through the change, and which new Atmos terms would appear."],
+        ["Budgeted both sides of the switch","Split spend between legacy and new terms so we kept existing demand while capturing new demand."],
+        ["Set up and launched","Built and launched the search campaigns for both cards for the August 2025 switchover."],
+        ["Extended reach beyond search","Ran Kayak inline placements and other ad hoc channels alongside search."]],
+   res:[["+23%","more new card accounts from paid search, 2025 to 2026 (projected)"],["Record months","new card account records month after month, September and October 2025"],["2 cards, 2 brands","Ascent and Summit launched for Alaska and Hawaiian customers in one switch"]],
+   take:"Rebrands and product switches are where search demand quietly gets lost. I plan the bridge between old and new terms before launch day, so growth keeps going instead of resetting."},
+  {id:"mams-bookstore",tag:"Content · Community",co:"Mam's Bookstore & Seattle Chinatown Book Club",logo:null,
+   t:"A book club that <i>filled the bookstore</i>",
+   big:["100+","people at our biggest book club meeting, overflowing into the building next door"],
    meta:[["Role","Content Strategist &amp; Creator"],["When","2024 – 2026"],["Type","Freelance"],["Where","Seattle Chinatown"]],
-   big:["Sales up","in store, with bookstore traffic growing week over week"],
-   brief:"Two accounts, Mam's Bookstore and the Seattle Chinatown Book Club, with one goal: grow traffic and get sales. I planned, made and grew the content for both.",
-   did:["Planned one content strategy across both accounts, posting on each.","Grew the book club and drove traffic to the bookstore at the same time, so each account fed the other.","Made the content: planning, creating and growing it week to week."],
-   res:["Increased overall bookstore volume and in-store sales.","Bookstore traffic grew week over week.","Our posts on the Seattle Chinatown Book Club account helped bring in some of our biggest book club meetings, so big we had to expand to larger venues."],
+   challenge:"Grow foot traffic and sales for Mam's Bookstore, a small bookstore in Seattle's Chinatown, using two social accounts: the store's own and the Seattle Chinatown Book Club's.",
+   role:"I planned, filmed and posted the content for both accounts as one strategy.",
+   did:[["Made the book club the top of the funnel","Content grew attendance at monthly meetings, and the meetings happened in the store."],
+        ["Turned meetings into store visits","When a meeting ended, members stayed to browse and buy."],
+        ["Stocked the next reads","We kept upcoming monthly picks in the store, so members could grab next month's book on the way out."],
+        ["Ran one plan across two accounts","Store posts and book club posts fed each other instead of competing."]],
+   res:[["100+","people at our biggest meeting"],["Outgrew the store","overflowed next door, then moved to bigger venues"],["Sales up","more in-store sales, with traffic growing week over week"]],
+   take:"Community works like a funnel. Give people a reason to show up, then make the next purchase easy while they're already there.",
    clips:[
     ["videos/mams-pov-book","Mam's Bookstore","POV: you're a book at Mam's"],
     ["videos/biggest-book-club-meeting","Seattle Chinatown Book Club","Our biggest book club meeting yet"],
     ["videos/book-club-staff","Seattle Chinatown Book Club","Book club staff, hard at work"]
-   ],
-   fig:null}
+   ]}
 ];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 $("idx").innerHTML=cases.map((c,i)=>`<a href="#${c.id}"><span class="mono">0${i+1} · ${esc(c.tag)}</span><b>${esc(c.co)}</b><em>${esc(c.big[0])}</em></a>`).join("");
 const logo=c=>c.logo?`<img src="${c.logo[0]}" alt="${esc(c.logo[1])}">${c.logo2?`<img class="l2" src="${c.logo2[0]}" alt="${esc(c.logo2[1])}">`:""}`:`<span class="wm serif">Mam's Bookstore <i>&amp;</i> Chinatown Book Club</span>`;
-const fig=f=>f?`<div class="fig"><h4>${esc(f.h)}</h4><p class="cap">${esc(f.cap)}</p>${f.rows.map(([l,v])=>`<div class="row"><span>${esc(l)}</span><i style="width:${v/f.max*100}%"></i><span>${esc(f.fmt(v))}</span></div>`).join("")}</div>`:"";
-$("cases").innerHTML=cases.map((c,i)=>`<article class="band cs ${i%2?"paper":""}" id="${c.id}"><div class="wrap">
+$("cases").innerHTML=cases.map((c,i)=>`<article class="band cs v2 ${i%2?"paper":""}" id="${c.id}"><div class="wrap">
 <div class="cs-top"><span class="cs-num" aria-hidden="true">0${i+1}</span><div class="cs-logo">${logo(c)}</div><span class="tag">${esc(c.tag)}</span></div>
-<h2>${c.t}</h2>
-<dl class="cs-meta">${c.meta.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>
-<div class="cs-body">
- <div class="cs-big"><b class="${c.big[0].length>7?"long":""}">${esc(c.big[0])}</b><span>${esc(c.big[1])}</span>${fig(c.fig)}</div>
- <div><h3>The <i>brief</i></h3><p>${esc(c.brief)}</p></div>
- <div><h3>What I <i>did</i></h3><ul>${c.did.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
- <div><h3>The <i>results</i></h3><ul>${c.res.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+<div class="cs-hero${c.img?" has-img":""}">
+ <div><h2>${c.t}</h2><div class="cs-big"><b>${esc(c.big[0])}</b><span>${esc(c.big[1])}</span></div></div>
+ ${c.img?`<picture class="cs-img"><source srcset="${c.img[0]}.webp" type="image/webp"><img src="${c.img[0]}.jpg" alt="${esc(c.img[1])}" width="1200" height="800" loading="lazy"></picture>`:""}
 </div>
+<dl class="cs-meta">${c.meta.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>
+<div class="cs-story">
+ <section><h3>The <i>challenge</i></h3><p>${esc(c.challenge)}</p></section>
+ <section><h3>My <i>role</i></h3><p>${esc(c.role)}</p></section>
+</div>
+<section class="cs-steps"><h3>What I <i>did</i></h3><ol>${c.did.map(([h,p])=>`<li><b>${esc(h)}</b><span>${esc(p)}</span></li>`).join("")}</ol></section>
+<section class="cs-res"><h3>The <i>results</i></h3><div class="tiles">${c.res.map(([n,l])=>`<div class="tile"><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join("")}</div></section>
 ${c.clips?`<div class="vids"><div class="vh"><h3>Selected <i>videos</i></h3><span class="mono mute">tap a video for sound</span></div><div class="clips">${c.clips.map(([src,acct,cap])=>`<figure class="clip"><div class="clipf"><video src="${src}.mp4" poster="${src}.jpg" muted loop playsinline preload="none" aria-label="${esc(cap)}"></video><span class="snd">Sound off</span></div><figcaption><b>${esc(acct)}</b><span>${esc(cap)}</span></figcaption></figure>`).join("")}</div></div>`:""}
-
+<blockquote class="cs-take"><span class="mono">What I'd bring to your team</span><p>${esc(c.take)}</p></blockquote>
 <a class="top" href="#top">Back to all case studies ↑</a>
 </div></article>`).join("");
 }

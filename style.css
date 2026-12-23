@@ -707,3 +707,29 @@ footer{flex-wrap:wrap}
 /* signup embed renders light text: sit it on the page's dark background */
 .lt-sub{background:#050505;color:#e6e6ee;border:1px solid rgba(0,229,255,.45)}
 .lt-sub h2{color:#00e5ff}
+/* ---- case studies v2: result-first, hiring-manager friendly ---- */
+.cs.v2 .cs-hero{display:grid;gap:clamp(20px,3vw,44px);align-items:end}
+.cs.v2 .cs-hero.has-img{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.cs.v2 h2{margin:0 0 clamp(16px,2vw,24px)}
+.cs.v2 .cs-big{display:grid;gap:6px;max-width:34ch}
+.cs.v2 .cs-big b{font-size:clamp(64px,8vw,116px)}
+.cs.v2 .cs-big span{font-size:16px;color:#333}
+.cs-img img{display:block;width:100%;height:auto;border:1.5px solid var(--ink);background:#0b1430}
+.cs-story{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,44px);margin-top:clamp(26px,3vw,40px)}
+.cs.v2 h3{padding-bottom:10px;margin:0 0 14px;border-bottom:1.5px solid var(--ink)}
+.cs-story p{margin:0;color:#2a2a2a;font-size:17px;line-height:1.6}
+.cs-steps{margin-top:clamp(28px,3vw,44px)}
+.cs-steps ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:0;counter-reset:st;border-top:1px solid var(--line)}
+.cs-steps li{counter-increment:st;display:grid;gap:6px;align-content:start;padding:16px clamp(12px,1.6vw,22px) 18px 0;border-bottom:1px solid var(--line)}
+.cs-steps li::before{content:counter(st,decimal-leading-zero);font:500 13px "IBM Plex Mono",monospace;color:var(--blue)}
+.cs-steps li b{font:700 18px/1.25 "Playfair Display",Georgia,serif}
+.cs-steps li span{color:#333;font-size:15.5px;line-height:1.5}
+.cs-res{margin-top:clamp(28px,3vw,44px)}
+.cs-res .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:clamp(12px,1.6vw,20px)}
+.cs-res .tile{display:grid;gap:6px;align-content:start;padding:18px 20px;border:1.5px solid var(--ink);background:#fff}
+.cs-res .tile b{font:900 clamp(30px,3.2vw,42px)/1 "Playfair Display",Georgia,serif;letter-spacing:-.03em;color:var(--blue)}
+.cs-res .tile span{color:#333;font-size:15px;line-height:1.45}
+.cs-take{margin:clamp(28px,3vw,44px) 0 0;padding:20px 24px;border-left:4px solid var(--blue);background:var(--grid)}
+.cs-take .mono{font-size:12.5px;color:var(--blue);text-transform:uppercase;letter-spacing:.06em}
+.cs-take p{margin:8px 0 0;font:italic 700 clamp(20px,2.2vw,26px)/1.35 "Playfair Display",Georgia,serif}
+@media(max-width:860px){.cs.v2 .cs-hero.has-img,.cs-story{grid-template-columns:1fr}}
