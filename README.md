@@ -35,6 +35,9 @@ list in the page. To make a word show a certain food, add it to that food's line
   searched by `foodlog/search.js`. To update it, see `tools/build-foods.py`.
 - `foodlog/label.js` reads a photo of a US Nutrition Facts panel on the visitor's device. The recognition
   engine, Tesseract (Apache-2.0), is in `foodlog/ocr/` and only loads when someone scans.
+- `foodlog/barcode.js` reads a barcode from a photo on the device (zxing-wasm, MIT, in `foodlog/barcode/`), then
+  looks up only the number on Open Food Facts (Open Database License; credited at the bottom of the page).
+- Recipes are saved foods with an `items` list of ingredients; their serving is the whole batch.
 - Sync is optional and uses Supabase. `foodlog/sync.js` handles sign-in and syncing, and
   `foodlog/sync-config.js` holds the project URL and publishable key; while those are empty, sync is hidden.
   The database is set up by pasting `tools/foodlog-supabase.sql` into Supabase's SQL Editor.

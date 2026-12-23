@@ -1,6 +1,6 @@
 // Searches the USDA survey foods in foods.json. Everything runs on the device.
 const SKIP=new Set('a an and the of with w in on some my cup cups piece pieces slice slices bowl plate oz g'.split(' '));
-const SAME={fries:'french fry',veggie:'vegetable',soda:'soft drink',oj:'orange juice',pb:'peanut butter',yoghurt:'yogurt',donut:'doughnut',omelette:'omelet',prawn:'shrimp',burger:'hamburger',coke:'soft drink cola',boba:'bubble tea'};
+const SAME={fries:'french fry',veggie:'vegetable',soda:'soft drink',oj:'orange juice',pb:'peanut butter',yoghurt:'yogurt',donut:'doughnut',omelette:'omelet',prawn:'shrimp',burger:'hamburger',coke:'soft drink cola',boba:'bubble tea',sambal:'hot thai sauce',sriracha:'hot thai sauce'};
 const stem=w=>w.length>3?w.replace(/ies$/,'y').replace(/(ch|sh|x|ss|o)es$/,'$1').replace(/([^s])s$/,'$1'):w;
 const split=s=>(s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').match(/\p{L}+/gu)||[]).map(stem);
 let ready=null;

@@ -106,10 +106,10 @@ input:focus-visible{outline-offset:0;border-color:var(--ink)}
 footer{margin-top:auto;border-top:1px solid var(--line);padding-top:14px}
 footer div{display:flex;flex-wrap:wrap;gap:0 18px}
 
-#found button,#mine button{width:100%;min-height:52px;display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:12px;align-items:center;padding:6px 0;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;line-height:1.3;overflow-wrap:anywhere}
-#found .px,#mine .px{--s:32px}
-#found small,#mine small{display:block;color:var(--mute);font-size:14px}
-#found .text{display:block;width:auto;border:0}
+#found button,#mine button,#rfound button{width:100%;min-height:52px;display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:12px;align-items:center;padding:6px 0;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;line-height:1.3;overflow-wrap:anywhere}
+#found .px,#mine .px,#rfound .px{--s:32px}
+#found small,#mine small,#rfound small{display:block;color:var(--mute);font-size:14px}
+#found .text,#rfound .text{display:block;width:auto;border:0}
 #amount{padding:14px 16px 16px;border-radius:16px;background:var(--card);border:2px solid var(--matcha);display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px}
 #amount>*{grid-column:1/-1}#amount>label{grid-column:auto}#amount.weigh>label{grid-column:1/-1}
 #amount .meals{display:grid;gap:6px;grid-template-columns:1fr 1fr}#amount .meals input:disabled+span{opacity:.45}#amount .note{margin:0}
@@ -119,7 +119,14 @@ select{display:block;width:100%;min-height:52px;margin-top:4px;padding:0 10px;bo
 .row{display:flex;flex-wrap:wrap;gap:0 18px}
 .shots{display:flex;gap:10px;flex-wrap:wrap}.shots .pill{flex:1 1 150px;min-height:52px;border-radius:16px}
 #shot{display:block;width:100%;max-height:30dvh;object-fit:contain;border-radius:12px;background:#000}
-#scanmsg{margin:0;font-weight:600}
+#scanmsg,#rmsg{margin:0;font-weight:600}
+#codebox{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end}#codebox[hidden]{display:none}
+#parts{margin:0;padding:0;list-style:none}
+#parts li{display:grid;grid-template-columns:minmax(0,1fr) 92px 44px;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);line-height:1.3;overflow-wrap:anywhere}
+#parts small{display:block;color:var(--mute);font-size:14px}#parts label{font-weight:400;font-size:14px;color:var(--mute);display:flex;align-items:center;gap:6px}
+#parts input{min-height:44px;margin:0;padding:0 8px;text-align:right;color:var(--ink)}
+#parts button{width:44px;height:44px;padding:0;border:0;background:none;font-size:24px;line-height:1;color:var(--mute)}
+#rsum{font-weight:600}#rsum b{display:block;font:800 30px/1.1 "Barlow Condensed",sans-serif}#rsum span{display:block;font-weight:400;color:var(--mute);font-size:15px}
 input.check:not([type=radio]){border-color:#d98a00;background:light-dark(#fff6da,#3a2d08)}
 dialog{max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain}
 dialog{width:min(440px,calc(100vw - 32px));padding:22px;border:0;border-radius:20px;background:var(--card);color:var(--ink)}
@@ -164,7 +171,7 @@ dialog .pill{min-height:52px;padding:0 12px;border-radius:16px}
       <label>Fiber (g)<input name="fiber" type="number" inputmode="decimal" min="0" max="500" step="any"></label>
         <label class="wide">Note<input name="note" maxlength="300"></label>
       </div>
-      <div class="row"><button class="text" id="scan" type="button">Scan a nutrition label</button><button class="text" id="more" type="button" aria-controls="nums"></button></div>
+      <div class="row"><button class="text" id="scan" type="button">Scan a barcode or label</button><button class="text" id="cook" type="button">Make a recipe</button><button class="text" id="more" type="button" aria-controls="nums"></button></div>
       <button class="go">Log it</button>
     </form>
     <section id="againbox"><h2 id="againh">Log again</h2><div class="again" id="again"></div></section>
@@ -177,7 +184,7 @@ dialog .pill{min-height:52px;padding:0 12px;border-radius:16px}
     <footer>
       <p class="note" id="where"></p>
       <p class="note">On iPhone, add this page to your Home Screen before you start, since Safari can clear sites you haven&rsquo;t opened in a week.</p>
-      <p class="note">Food numbers come from the USDA&rsquo;s FoodData Central survey foods. They&rsquo;re typical values, so your plate may differ. Label photos are read on your device and never uploaded.</p>
+      <p class="note">Food numbers come from the USDA&rsquo;s FoodData Central survey foods. They&rsquo;re typical values, so your plate may differ. Photos are read on your device and never uploaded. Barcode numbers are looked up on <a href="https://world.openfoodfacts.org" style="color:inherit">Open Food Facts</a>, where anyone can add products, under the <a href="https://opendatacommons.org/licenses/odbl/1-0/" style="color:inherit">Open Database License</a>.</p>
       <div>
         <button class="text" id="backup" type="button">Save a backup</button>
         <button class="text" id="restore" type="button">Restore a backup</button>
@@ -235,9 +242,10 @@ dialog .pill{min-height:52px;padding:0 12px;border-radius:16px}
 <dialog id="food" aria-labelledby="foodh">
   <form id="foodf" autocomplete="off">
     <h2 id="foodh" style="margin:0"></h2>
-    <div class="shots"><button class="pill" type="button" id="snap">Take a photo</button><button class="pill" type="button" id="pick">Choose a photo</button></div>
-    <img id="shot" alt="Your label photo" hidden>
+    <div class="shots"><button class="pill" type="button" id="snapbar">Scan the barcode</button><button class="pill" type="button" id="snap">Photograph the label</button><button class="pill" type="button" id="pick">Choose a photo</button></div>
+    <img id="shot" alt="Your photo" hidden>
     <p id="scanmsg" role="status"></p>
+    <div id="codebox" hidden><label>Barcode number<input id="code" inputmode="numeric" maxlength="20"></label><button class="pill" type="button" id="codego">Look up</button></div>
     <label>Food name<input name="name" maxlength="120" required placeholder="Trail mix granola bar"></label>
     <div class="nums">
       <label class="wide">Serving size<input name="serving" maxlength="60" placeholder="1 bar (40g)"></label>
@@ -250,8 +258,24 @@ dialog .pill{min-height:52px;padding:0 12px;border-radius:16px}
     <p class="note" style="margin:0">All numbers are for one serving.</p>
     <div class="acts"><button class="go">Save food</button><button class="pill" id="fooddel" type="button">Delete</button><button class="pill" id="foodcancel" type="button">Cancel</button></div>
   </form>
+  <input type="file" id="cambar" accept="image/*" capture="environment" hidden>
   <input type="file" id="cam" accept="image/*" capture="environment" hidden>
   <input type="file" id="lib" accept="image/*" hidden>
+</dialog>
+<dialog id="recipe" aria-labelledby="recipeh">
+  <form id="recipef" autocomplete="off">
+    <h2 id="recipeh" style="margin:0"></h2>
+    <label>Recipe name<input name="name" maxlength="120" required placeholder="Chicken salad"></label>
+    <label>Add an ingredient<input id="rq" maxlength="120" placeholder="150g chicken breast" enterkeyhint="search"></label>
+    <div id="rfound" hidden></div>
+    <button class="text" id="rscan" type="button">Scan or type in one that isn&rsquo;t listed</button>
+    <ul id="parts"></ul>
+    <label id="madel">Finished weight in grams<input name="made" type="number" inputmode="decimal" min="1" max="50000" step="any"></label>
+    <p class="note" id="maden" style="margin:0">Fill this in if cooking changed the weight. Otherwise leave it blank.</p>
+    <output id="rsum"></output>
+    <p id="rmsg" role="status"></p>
+    <div class="acts"><button class="go">Save recipe</button><button class="pill" id="recipedel" type="button">Delete</button><button class="pill" id="recipecancel" type="button">Cancel</button></div>
+  </form>
 </dialog>
 <div id="toast" role="status" hidden><span></span><button type="button">Undo</button></div>
 
@@ -320,20 +344,27 @@ const clock=t=>{const [h,m]=t.split(':').map(Number);return new Date(2000,0,1,h,
 
 /* ---------- storage ---------- */
 const num=v=>{if(v===''||v==null)return null;const n=Number(v);return Number.isFinite(n)&&n>=0?Math.round(n*10)/10:null};
+const NUMS=['kcal','protein','carbs','fat','fiber'];
 function clean(e){
   if(!e||typeof e.name!=='string'||!e.name.trim()||!realDay(e.day))return null;
   return{id:String(e.id||newId()),day:e.day,time:/^([01]\d|2[0-3]):[0-5]\d$/.test(e.time)?e.time:'',meal:MEALS.some(m=>m[0]===e.meal)?e.meal:'snack',
     name:e.name.trim().slice(0,120),kcal:num(e.kcal)==null?null:Math.round(e.kcal),protein:num(e.protein),carbs:num(e.carbs),fat:num(e.fat),fiber:num(e.fiber),amount:String(e.amount||'').trim().slice(0,90),note:String(e.note||'').trim().slice(0,300)};
 }
+// One ingredient of a recipe: n name, g how much, per its numbers for 100 g (or 100 mL if ml), in NUMS order
+const MAXITEMS=30;
+function cleanItem(i){
+  const g=i&&num(i.g);if(!g||typeof i.n!=='string'||!i.n.trim()||!Array.isArray(i.per))return null;
+  return{n:i.n.trim().slice(0,60),g,per:NUMS.map((k,j)=>num(i.per[j])),...(i.ml&&{ml:1})};
+}
 function cleanFood(f){
   if(!f||typeof f.name!=='string'||!f.name.trim())return null;
   const serving=String(f.serving||'').trim().slice(0,60),g=serving.match(/(\d+(?:\.\d+)?)\s*(g|ml)\b/i);
-  return{id:String(f.id||newId()),name:f.name.trim().slice(0,120),serving,grams:g&&+g[1]>0?+g[1]:null,unit:g?g[2].toLowerCase():'',kcal:num(f.kcal),protein:num(f.protein),carbs:num(f.carbs),fat:num(f.fat),fiber:num(f.fiber)};
+  const code=String(f.code||'').replace(/\D/g,'').slice(0,14),items=(Array.isArray(f.items)?f.items:[]).map(cleanItem).filter(Boolean).slice(0,MAXITEMS),made=num(f.made);
+  return{...(code&&{code}),...(items.length&&{items,...(made&&{made})}),id:String(f.id||newId()),name:f.name.trim().slice(0,120),serving,grams:g&&+g[1]>0?+g[1]:null,unit:g?g[2].toLowerCase():'',kcal:num(f.kcal),protein:num(f.protein),carbs:num(f.carbs),fat:num(f.fat),fiber:num(f.fiber)};
 }
 let seq=0;
 const newId=()=>Date.now().toString(36)+'-'+(seq++)+Math.random().toString(36).slice(2,8);
 function warn(t){$('#alert').textContent=t;$('#alert').hidden=!t}
-const NUMS=['kcal','protein','carbs','fat','fiber'];
 const cleanGoals=g=>Object.fromEntries(NUMS.map(k=>[k,num(g&&g[k])||null]));
 // sync: {user, since, off, m:{'entry:id':{t:changed at, d:1 not sent yet, x:1 deleted}}}, or null if never signed in
 let entries=[],foods=[],goals=cleanGoals(),sync=null,broken=false;
@@ -435,7 +466,7 @@ function drawAgain(){
   }
   const mine=foods.filter(f=>!q||f.name.toLowerCase().includes(q));
   $('#minebox').hidden=!mine.length;
-  $('#mine').innerHTML=mine.sort((a,b)=>a.name.localeCompare(b.name)).map(f=>`<button type="button" data-id="${esc(f.id)}">${px(f.name)}<span>${esc(f.name)}${f.serving?`<small>${esc(f.serving)}</small>`:''}</span><span>${f.kcal!=null?cal(f.kcal):''}</span></button>`).join('');
+  $('#mine').innerHTML=mine.sort((a,b)=>a.name.localeCompare(b.name)).map(f=>`<button type="button" data-id="${esc(f.id)}">${px(f.name)}<span>${esc(f.name)}${f.items?`<small>Recipe, ${tidyQty(f.grams)} g</small>`:f.serving?`<small>${esc(f.serving)}</small>`:''}</span><span>${f.kcal!=null?cal(f.kcal):''}</span></button>`).join('');
   picks=[...seen].filter(([k])=>!q||k.includes(q)).map(x=>x[1])
     .sort((a,b)=>b.here-a.here||b.n-a.n||b.last.localeCompare(a.last)).slice(0,6).map(o=>o.e);
   $('#againbox').hidden=!picks.length;
@@ -482,7 +513,7 @@ $('#week2').addEventListener('click',e=>{const b=e.target.closest('button');if(b
 let picked=null,hunt=0,shown=5,hits=[];
 // "2 eggs" means two of them; "150g rice" or "rice 150 g" means weight
 const WEIGHT=/(?:^|\s)(\d+(?:\.\d+)?)\s*(?:g|gr|gram|grams)(?=\s|$)/i;
-const typed=()=>{const v=$('#name').value,w=v.match(WEIGHT),m=v.match(/^\s*(\d+(?:\.\d+)?)\s+\p{L}/u);
+const typed=(v=$('#name').value)=>{const w=v.match(WEIGHT),m=v.match(/^\s*(\d+(?:\.\d+)?)\s+\p{L}/u);
   if(w&&+w[1]>0&&+w[1]<=5000)return{grams:+w[1],qty:1};return{qty:m&&+m[1]>0&&+m[1]<=50?+m[1]:1}};
 let weigh=true;try{weigh=localStorage.getItem('foodlog-measure')!=='servings'}catch(e){} // grams unless they switch
 function drawFound(list,msg=''){
@@ -510,7 +541,7 @@ function choose(name,per,por,{qty=1,grams},mine){
   for(const k of NUMS)$('#add').elements[k].value='';$('#name').value=name;drawFound([]);
   $('#amount').innerHTML=`<div class="meals" role="group" aria-label="Measure by"><label><input type="radio" name="by" value="0" ${picked.weigh?'':'checked'}><span>Servings</span></label><label><input type="radio" name="by" value="1" ${picked.weigh?'checked':''} ${bulk?'':'disabled'}><span>${ml?'Milliliters':'Grams'}</span></label></div>
     ${bulk?'':'<p class="note">To log this by grams, edit it and put the weight in its serving size, like “1 bar (40g)”.</p>'}
-    <label><span id="qtyl"></span><input id="qty" type="number" inputmode="decimal" min="0" max="5000" step="any" value="${picked.weigh?tidyQty(grams||qty*list[0].x/bulk.x):qty}"></label><label id="porl">Portion<select id="por">${list.map((p,i)=>`<option value="${i}">${esc(p.label)}</option>`).join('')}</select></label><output for="qty por"></output><div><button type="button" class="text" data-act="drop">Don’t use these numbers</button>${mine?'<button type="button" class="text" data-act="edit">Edit this food</button>':''}</div>`;
+    <label><span id="qtyl"></span><input id="qty" type="number" inputmode="decimal" min="0" max="5000" step="any" value="${picked.weigh?tidyQty(grams||qty*list[0].x/bulk.x):qty}"></label><label id="porl">Portion<select id="por">${list.map((p,i)=>`<option value="${i}">${esc(p.label)}</option>`).join('')}</select></label><output for="qty por"></output><div><button type="button" class="text" data-act="drop">Don’t use these numbers</button>${mine?`<button type="button" class="text" data-act="edit">Edit this ${foods.find(f=>f.id===mine)?.items?'recipe':'food'}</button>`:''}</div>`;
   $('#amount').hidden=false;drawAmount();drawNums();drawAgain();
 }
 function unpick(){if(!picked)return;picked=null;$('#amount').hidden=true;$('#amount').innerHTML='';drawNums()}
@@ -534,38 +565,64 @@ $('#amount').addEventListener('input',e=>{
   }
   drawAmount();
 });
-$('#amount').addEventListener('click',e=>{const a=e.target.dataset.act;if(a==='drop'){unpick();$('#name').focus()}if(a==='edit')openFood(picked.mine)});
+$('#amount').addEventListener('click',e=>{const a=e.target.dataset.act;if(a==='drop'){unpick();$('#name').focus()}if(a==='edit'){const f=foods.find(x=>x.id===picked.mine);f&&f.items?openRecipe(f):openFood(picked.mine)}});
 $('#found').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if('more' in b.dataset){shown=15;drawFound(hits);return}
   const f=hits[+b.dataset.i];choose(f.name,f,portions(f),typed(),null);
 });
 function chooseMine(f){
-  const por=[{label:f.serving?`1 serving (${f.serving.replace(/[()]/g,' ').replace(/\s+/g,' ').trim()})`:'1 serving',x:1}];
+  const por=[{label:f.items?`whole recipe (${tidyQty(f.grams)} g)`:f.serving?`1 serving (${f.serving.replace(/[()]/g,' ').replace(/\s+/g,' ').trim()})`:'1 serving',x:1}];
   if(f.grams)por.push({label:f.unit==='ml'?'mL':'grams',x:1/f.grams,bulk:true});
   choose(f.name,f,por,{},f.id);
 }
-$('#mine').addEventListener('click',e=>{const b=e.target.closest('button');const f=b&&foods.find(x=>x.id===b.dataset.id);if(f){chooseMine(f);$('#add').scrollIntoView({block:'start'})}});
+$('#mine').addEventListener('click',e=>{const b=e.target.closest('button');const f=b&&foods.find(x=>x.id===b.dataset.id);if(f)pickMine(f)});
+function pickMine(f){chooseMine(f);$('#add').scrollIntoView({block:'start'})}
 
 /* ---------- label scanner ---------- */
-const fd=$('#food'),ff=$('#foodf');let foodId=null,scanning=0,shotUrl='';
+const fd=$('#food'),ff=$('#foodf');let foodId=null,scanning=0,shotUrl='',foodCode='',forRecipe=false;
 const flag=ks=>{for(const k of [...NUMS,'serving'])ff.elements[k].classList.toggle('check',ks.includes(k))};
-function openFood(id){
-  const f=foods.find(x=>x.id===id);foodId=f?f.id:null;scanning++;
+function openFood(id,recipe){
+  const f=foods.find(x=>x.id===id);foodId=f?f.id:null;foodCode=f&&f.code||'';forRecipe=!!recipe;scanning++;$('#codebox').hidden=true;$('#code').value='';
   for(const k of ['name','serving',...NUMS])ff.elements[k].value=f?f[k]??'':'';
-  $('#foodh').textContent=f?'Edit food':'Scan a nutrition label';$('#fooddel').hidden=!f;$('#shot').hidden=true;flag([]);
-  $('#scanmsg').textContent=f?'':'Fill the photo with the Nutrition Facts panel, flat and in good light. You can also type the numbers in.';
+  $('#foodh').textContent=f?'Edit food':'Scan a food';$('#fooddel').hidden=!f;$('#shot').hidden=true;flag([]);
+  $('#scanmsg').textContent=f?'':'Scan the barcode to look up the product, or photograph its Nutrition Facts. You can also type everything in.';
   if(!fd.open)fd.showModal();fd.scrollTop=0;
 }
 $('#scan').addEventListener('click',()=>openFood(null));
-$('#snap').addEventListener('click',()=>$('#cam').click());$('#pick').addEventListener('click',()=>$('#lib').click());
-for(const id of ['#cam','#lib'])$(id).addEventListener('change',async e=>{
+for(const [b,i] of [['#snapbar','#cambar'],['#snap','#cam'],['#pick','#lib']])$(b).addEventListener('click',()=>$(i).click());
+const emptyFood=ks=>{for(const k of ks)ff.elements[k].value=''};
+// Finds a barcode's product: first among saved foods, then on Open Food Facts.
+async function lookUp(code,me){
+  const {findProduct,sameCode}=await import('/foodlog/barcode.js');if(me!==scanning)return;
+  const old=foods.find(f=>f.id!==foodId&&sameCode(f.code,code));
+  if(old){const r=forRecipe;fd.close();if(r)addPart(old);else{pickMine(old);toast(`${old.name} is already in My foods`)}return}
+  foodCode=code;$('#code').value=code;$('#codebox').hidden=true;$('#scanmsg').textContent='Looking up the product…';
+  let p;try{p=await findProduct(code)}catch(e){
+    if(me!==scanning)return;$('#codebox').hidden=false;
+    $('#scanmsg').textContent='The product lookup can’t be reached. Try again, or photograph the label. It’ll be saved with this barcode.';return}
+  if(me!==scanning)return;
+  if(!p){$('#scanmsg').textContent='This product isn’t listed yet. Photograph its label and name it, and next time the barcode will find it here.';return}
+  for(const k of ['name','serving',...NUMS])ff.elements[k].value=p[k]??'';
+  const miss=NUMS.filter(k=>p[k]==null),off=!NUMS.slice(0,4).some(k=>p[k]==null)&&Math.abs(p.kcal-(4*p.protein+4*p.carbs+9*p.fat))>Math.max(25,p.kcal*.2);
+  flag([...(off?NUMS.slice(0,4):[]),...miss]);
+  $('#scanmsg').textContent=miss.length>3?'Found the product, but not its nutrition numbers. Photograph the label to fill them in.':
+    off?'Found it, but the numbers don’t add up. Check each against the label.':
+    miss.length?'Found it, but some numbers are missing. Fill in the blanks and check the rest against the label.':'Found it. Anyone can edit these numbers, so check them against the label.';
+}
+for(const id of ['#cambar','#cam','#lib'])$(id).addEventListener('change',async e=>{
   const file=e.target.files[0];e.target.value='';if(!file)return;
   const me=++scanning,say=t=>{if(me===scanning)$('#scanmsg').textContent=t+'…'};
   URL.revokeObjectURL(shotUrl);$('#shot').src=shotUrl=URL.createObjectURL(file);$('#shot').hidden=false;flag([]);
-  for(const k of ['serving',...NUMS])ff.elements[k].value='';
   say('Opening the photo');
   try{
+    if(id!=='#cam'){
+      say('Looking for a barcode');
+      const {readBarcode}=await import('/foodlog/barcode.js'),code=await readBarcode(file);if(me!==scanning)return;
+      if(code){await lookUp(code,me);return}
+      if(id==='#cambar'){$('#codebox').hidden=false;$('#scanmsg').textContent='No barcode found. Try again a little further back, or type the number printed under it.';return}
+    }
+    emptyFood(['serving',...NUMS]);
     const {readLabel}=await import('/foodlog/label.js'),r=await readLabel(file,say);if(me!==scanning)return;
     const ks=['kcal','protein','carbs','fat'],miss=ks.filter(k=>r[k]==null);
     for(const k of [...ks,'fiber','serving'])if(ff.elements[k].value==='')ff.elements[k].value=r[k]??'';
@@ -576,15 +633,91 @@ for(const id of ['#cam','#lib'])$(id).addEventListener('change',async e=>{
       r.sure?'Check these against the label, then name the food.':'These numbers don’t add up, so at least one is probably wrong. Check each against the label.';
   }catch(x){if(me===scanning){flag([]);$('#scanmsg').textContent='That photo couldn’t be read. Check your connection and try another, or type the numbers in.'}}
 });
+async function typedCode(){
+  const me=++scanning;let code;try{code=(await import('/foodlog/barcode.js')).tidyCode($('#code').value)}catch(e){}
+  if(me!==scanning)return;
+  if(!code){$('#scanmsg').textContent='That number doesn’t match a product barcode. Check each digit, including the small ones at the ends.';$('#code').focus();return}
+  await lookUp(code,me);
+}
+$('#codego').addEventListener('click',typedCode);
+$('#code').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();typedCode()}});
 ff.addEventListener('submit',e=>{
-  e.preventDefault();const f=cleanFood({...fields(ff),id:foodId||newId()});if(!f){ff.elements.name.focus();return}
+  e.preventDefault();const f=cleanFood({...fields(ff),id:foodId||newId(),code:foodCode});if(!f){ff.elements.name.focus();return}
+  if(forRecipe&&!f.grams){$('#scanmsg').textContent='Put the weight in the serving size, like “1 tbsp (15g)”, so it can go in the recipe.';ff.elements.serving.focus();return}
   if(!commit(null,fs=>fs.some(x=>x.id===f.id)?fs.map(x=>x.id===f.id?f:x):[...fs,f])){fd.close();return}
-  fd.close();chooseMine(f);render();toast(`Saved ${f.name} to My foods`);
+  const r=forRecipe;fd.close();if(r){render();addPart(f);return}
+  chooseMine(f);render();toast(`Saved ${f.name} to My foods`);
 });
 $('#foodcancel').addEventListener('click',()=>fd.close());
 fd.addEventListener('close',()=>{scanning++;URL.revokeObjectURL(shotUrl);$('#shot').removeAttribute('src')});
 $('#fooddel').addEventListener('click',()=>{
   const gone=foods.find(x=>x.id===foodId);fd.close();if(!gone)return;
+  if(commit(null,fs=>fs.filter(x=>x.id!==gone.id))){if(picked&&picked.mine===gone.id)clearForm();render();toast(`Deleted ${gone.name} from My foods`,()=>commit(null,fs=>[...fs,gone]))}
+});
+
+/* ---------- recipes ---------- */
+// A recipe is a saved food whose serving is the whole batch, plus the ingredients so it can be edited.
+const rd=$('#recipe'),rf=$('#recipef');let recipeId=null,parts=[],rhits=[],rhunt=0,rshown=5;
+const partNums=i=>Object.fromEntries(NUMS.map((k,j)=>[k,i.per[j]==null?null:i.per[j]*(+i.g||0)/100]));
+function openRecipe(f){
+  recipeId=f?f.id:null;parts=f?f.items.map(i=>({...i})):[];rhunt++;
+  $('#recipeh').textContent=f?'Edit recipe':'New recipe';$('#recipedel').hidden=!f;$('#rmsg').textContent='';$('#rq').value='';drawHits([]);
+  rf.elements.name.value=f?f.name:'';rf.elements.made.value=f&&f.made||'';drawParts();rd.showModal();rd.scrollTop=0;
+}
+function drawParts(){
+  $('#parts').innerHTML=parts.map((i,j)=>`<li><span>${esc(i.n)}<small></small></span><label><input type="number" inputmode="decimal" min="0.1" max="50000" step="any" value="${i.g}" data-i="${j}" aria-label="${i.ml?'Milliliters':'Grams'} of ${esc(i.n)}">${i.ml?'mL':'g'}</label><button type="button" data-i="${j}" aria-label="Remove ${esc(i.n)}">&times;</button></li>`).join('');
+  $('#madel').hidden=$('#maden').hidden=!parts.length;drawSum();
+}
+const batch=()=>{const raw=parts.reduce((a,i)=>a+(+i.g||0),0);return{raw,w:+rf.elements.made.value>0?+rf.elements.made.value:raw,t:sums(parts.map(partNums))}};
+function drawSum(){
+  document.querySelectorAll('#parts li').forEach((li,j)=>{const t=partNums(parts[j]);li.querySelector('small').textContent=t.kcal==null?'No calories saved':cal(t.kcal)});
+  const {raw,w,t}=batch(),x={};for(const k of NUMS)x[k]=t[k]==null?null:t[k]/w*100;
+  $('#rsum').innerHTML=raw?`<b>${tidyQty(raw)} g, ${cal(t.kcal||0)}</b>${macros(t)}<span>Per 100 g${w!==raw?' finished':''}: ${cal(x.kcal||0)}, ${macros(x)}</span>`:'';
+}
+function drawHits(list,msg=''){
+  rhits=list;$('#rfound').hidden=!list.length&&!msg;
+  $('#rfound').innerHTML=msg?`<p class="note">${msg}</p>`:list.slice(0,rshown).map((h,i)=>`<button type="button" data-i="${i}">${px(h.name)}<span>${esc(h.name)}<small>${h.saved?'My foods':'per 100 g'}</small></span><span>${h.per[0]==null?'':cal(h.per[0])}</span></button>`).join('')+(list.length>rshown?'<button type="button" class="text" data-more>Show more matches</button>':'');
+}
+// Saved foods need a weight to be used as an ingredient; the numbers are copied, so later edits don't change old recipes.
+const asPart=f=>f.grams&&{name:f.name,saved:1,ml:f.unit==='ml',per:NUMS.map(k=>f[k]==null?null:f[k]/f.grams*100),g:f.grams};
+async function rlook(){
+  const q=$('#rq').value.replace(WEIGHT,' ').replace(/\bof\b/gi,' ').trim(),me=++rhunt;rshown=5;$('#rmsg').textContent='';
+  if(q.length<2){drawHits([]);return}
+  const low=q.toLowerCase(),mine=foods.filter(f=>f.id!==recipeId&&f.name.toLowerCase().includes(low)).map(asPart).filter(Boolean).slice(0,4);
+  try{
+    const {searchFoods}=await import('/foodlog/search.js'),r=await searchFoods(q,15);if(me!==rhunt)return;
+    const all=[...mine,...r.map(f=>({name:f.name,per:NUMS.map(k=>f[k]),g:portions(f)[0].x*100}))];
+    drawHits(all,all.length?'':'No match. Try a simpler name, or add it yourself below.');
+  }catch(e){if(me===rhunt)drawHits(mine,mine.length?'':'The food database didn’t load. Check your connection and try again.')}
+}
+function addPart(f){const h=asPart(f);if(h)pushPart(h);else $('#rmsg').textContent=`${f.name} has no weight in its serving size, so it can’t go in a recipe yet. Edit it in My foods first.`}
+function pushPart(h){
+  if(parts.length>=MAXITEMS){$('#rmsg').textContent=`A recipe can have up to ${MAXITEMS} ingredients.`;return}
+  const t=typed($('#rq').value),i=cleanItem({n:h.name,g:t.grams||t.qty*h.g,per:h.per,ml:h.ml});if(!i)return;
+  parts.push(i);rhunt++;$('#rq').value='';drawHits([]);drawParts();$('#rmsg').textContent='';
+  // no weight typed: the usual portion is only a guess, so go straight to it
+  if(t.grams)$('#rq').focus();else{const e=$('#parts li:last-child input');e.focus();e.select()}
+}
+$('#cook').addEventListener('click',()=>openRecipe(null));
+$('#rq').addEventListener('input',rlook);
+$('#rq').addEventListener('keydown',e=>{if(e.key==='Enter')e.preventDefault()});
+$('#rfound').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if('more' in b.dataset){rshown=19;drawHits(rhits)}else pushPart(rhits[+b.dataset.i])});
+$('#rscan').addEventListener('click',()=>openFood(null,true));
+$('#parts').addEventListener('input',e=>{parts[+e.target.dataset.i].g=e.target.value;drawSum()});
+$('#parts').addEventListener('click',e=>{const b=e.target.closest('button');if(b){parts.splice(+b.dataset.i,1);drawParts();$('#rq').focus()}});
+rf.elements.made.addEventListener('input',drawSum);
+rf.addEventListener('submit',e=>{
+  e.preventDefault();if(!parts.length){$('#rmsg').textContent='Add at least one ingredient.';$('#rq').focus();return}
+  if($('#rq').value.trim()){$('#rmsg').textContent='Pick a match for the ingredient you typed, or clear it.';$('#rq').focus();return}
+  const {w,t}=batch(),f=cleanFood({...t,id:recipeId||newId(),name:rf.elements.name.value,serving:`whole recipe (${+w.toFixed(1)}g)`,items:parts,made:rf.elements.made.value});
+  if(!f){rf.elements.name.focus();return}
+  if(new TextEncoder().encode(JSON.stringify(f)).length>3600){$('#rmsg').textContent='That recipe is too long to save. Use fewer ingredients or shorter names.';return}
+  if(!commit(null,fs=>fs.some(x=>x.id===f.id)?fs.map(x=>x.id===f.id?f:x):[...fs,f])){rd.close();return}
+  rd.close();pickMine(f);render();$('#qty').focus();$('#qty').select();toast(`Saved ${f.name}. Enter how much you ate.`);
+});
+$('#recipecancel').addEventListener('click',()=>rd.close());
+$('#recipedel').addEventListener('click',()=>{
+  const gone=foods.find(x=>x.id===recipeId);rd.close();if(!gone)return;
   if(commit(null,fs=>fs.filter(x=>x.id!==gone.id))){if(picked&&picked.mine===gone.id)clearForm();render();toast(`Deleted ${gone.name} from My foods`,()=>commit(null,fs=>[...fs,gone]))}
 });
 $('#meals').addEventListener('change',drawAgain);
