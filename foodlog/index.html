@@ -209,10 +209,10 @@ dialog .pill{min-height:52px;padding:0 12px;border-radius:16px}
   <form id="signf">
     <h2 id="signh" style="margin:0">Sync your log</h2>
     <p id="signmsg" role="status" style="margin:0"></p>
-    <label id="mailrow">Email<input name="email" type="email" maxlength="200" autocomplete="email" required></label>
-    <label id="coderow">Code from the email<input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9 ]{6,12}" maxlength="12" title="The number from the email" required></label>
+    <label>Email<input name="email" type="email" maxlength="200" autocomplete="username" required></label>
+    <label>Password<input name="password" type="password" minlength="8" maxlength="72" required></label>
     <div class="acts"><button class="go" id="signgo"></button><button class="pill" id="signcancel" type="button">Cancel</button></div>
-    <button class="text" id="resend" type="button">Use a different email or get a new code</button>
+    <button class="text" id="signswap" type="button"></button>
   </form>
 </dialog>
 <dialog id="goals" aria-labelledby="goalsh">
@@ -689,28 +689,34 @@ function drawSync(){
   $('#where').textContent=on?'Your log is saved in this browser and synced to your account.':'Your log is saved only in this browser.';
   if(!net)return;
   $('#syncbox').hidden=false;$('#signin').hidden=on;for(const id of ['#syncnow','#signout','#forget'])$(id).hidden=!on;
-  $('#syncmsg').textContent=on?(busy?'Syncing…':trouble||`Synced as ${me.email}`+(lastSync?`, last at ${lastSync}.`:'.')):trouble||'Sign in with your email to use the same log on your phone and computer. Your log is then also stored online, under your email address.';
+  $('#syncmsg').textContent=on?(busy?'Syncing…':trouble||`Synced as ${me.email}`+(lastSync?`, last at ${lastSync}.`:'.')):trouble||'Sign in to use the same log on your phone and computer. Your log is then also stored online, under your email address.';
 }
-const sd=$('#signd'),sf=$('#signf');let mail='';
-function signStep(code,msg){
-  $('#mailrow').hidden=code;$('#coderow').hidden=!code;sf.elements.email.disabled=code;sf.elements.code.disabled=!code;$('#resend').hidden=!code;
-  $('#signgo').textContent=code?'Sign in':'Email me a code';$('#signmsg').textContent=msg;
-  if(sd.open)sf.elements[code?'code':'email'].focus();
+const sd=$('#signd'),sf=$('#signf');let joining=false;
+function signMode(join,msg){
+  joining=join;sf.elements.password.autocomplete=join?'new-password':'current-password';
+  $('#signgo').textContent=join?'Create account':'Sign in';
+  $('#signswap').textContent=join?'Already have an account? Sign in':'New here? Create an account';
+  $('#signmsg').textContent=msg||(join?'Choose a password of at least 8 characters. You’ll use it on each device.':'Use the same account on each device.');
 }
-$('#signin').addEventListener('click',()=>{sf.reset();signStep(false,'We’ll email you a code. There’s no password.');sd.showModal()});
+$('#signin').addEventListener('click',()=>{sf.elements.password.value='';signMode(false);sd.showModal()});
 $('#signcancel').addEventListener('click',()=>sd.close());
-$('#resend').addEventListener('click',()=>{sf.elements.code.value='';signStep(false,'Codes can take a minute to arrive. Check your spam folder too.')});
+$('#signswap').addEventListener('click',()=>signMode(!joining));
 sf.addEventListener('submit',async e=>{
-  e.preventDefault();const b=$('#signgo'),coding=!$('#coderow').hidden;if(b.disabled)return;b.disabled=true;
+  e.preventDefault();const b=$('#signgo');if(b.disabled)return;b.disabled=true;
+  const mail=sf.elements.email.value.trim(),pass=sf.elements.password.value;
   try{
-    if(!coding){mail=sf.elements.email.value.trim();await net.sendCode(mail);signStep(true,`Enter the code sent to ${mail}.`)}
-    else{const me=await net.checkCode(mail,sf.elements.code.value.replace(/\s/g,''));sd.close();await begin(me)}
+    const me=await(joining?net.signUp(mail,pass):net.signIn(mail,pass));
+    if(me){sf.elements.password.value='';sd.close();await begin(me)}
+    else signMode(false,`We emailed a link to ${mail}. Tap it to confirm your address, then come back here and sign in. It doesn’t matter which page the link opens.`);
   }catch(x){
-    $('#signmsg').textContent=x.code==='offline'?'Sync can’t be reached. Check your connection and try again.':
-      x.code==='otp_expired'?'That code is wrong or has expired. Check it, or get a new one.':
-      /rate_limit/.test(x.code)?'Too many codes were requested. Wait an hour, then try again.':
-      /not_authorized|signup_disabled|otp_disabled/.test(x.code)?'That email address can’t sign in here yet.':
-      x.code==='email_address_invalid'||x.code==='validation_failed'?'That email address doesn’t look right.':'Sign-in didn’t work. Try again in a few minutes.';
+    if(x.code==='user_already_exists')signMode(false,'There’s already an account for that email. Sign in with its password.');
+    else $('#signmsg').textContent=x.code==='offline'?'Sync can’t be reached. Check your connection and try again.':
+      x.code==='invalid_credentials'?'That email and password don’t match an account. Check them, or create an account.':
+      x.code==='email_not_confirmed'?'Tap the link in the email we sent you first, then sign in.':
+      x.code==='weak_password'?'That password is too easy to guess. Try a longer one.':
+      /rate_limit/.test(x.code)?'Too many tries. Wait an hour, then try again.':
+      /not_authorized|signup_disabled|provider_disabled/.test(x.code)?'That email address can’t sign up here yet.':
+      x.code==='email_address_invalid'||x.code==='validation_failed'?'That email address doesn’t look right.':'That didn’t work. Try again in a few minutes.';
   }
   b.disabled=false;
 });

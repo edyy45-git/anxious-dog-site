@@ -1,4 +1,4 @@
-// Talks to Supabase: sign-in by emailed code, and sending and fetching changes.
+// Talks to Supabase: sign-in by email and password, and sending and fetching changes.
 // The database side is in tools/foodlog-supabase.sql.
 import {url as URL_,key} from './sync-config.js';
 const url=URL_.replace(/\/+$/,''),AUTH='foodlog-auth';
@@ -34,8 +34,14 @@ async function rpc(name,body){
     if(e.status!==401)throw e;t=await token(t);return call('/rest/v1/rpc/'+name,body,t);
   }
 }
-export const sendCode=email=>call('/auth/v1/otp',{email,create_user:true});
-export const checkCode=async(email,code)=>keep(await call('/auth/v1/verify',{type:'email',email,token:code}));
+export const signIn=async(email,password)=>keep(await call('/auth/v1/token?grant_type=password',{email,password}));
+// Gives the session, or null when the address has to be confirmed from an email first.
+export async function signUp(email,password){
+  const d=await call('/auth/v1/signup',{email,password});
+  if(d.access_token)return keep(d);
+  if(d.identities&&!d.identities.length)throw new SyncError('user_already_exists');
+  return null;
+}
 export async function signOut(){const s=session();forget();if(s)await call('/auth/v1/logout?scope=local',{},s.access).catch(()=>{})}
 export async function deleteAccount(){await rpc('foodlog_delete_account');forget()}
 
