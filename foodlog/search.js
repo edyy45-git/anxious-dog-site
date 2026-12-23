@@ -6,9 +6,9 @@ const split=s=>(s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').match(/\p
 let ready=null;
 export function loadFoods(){
   return ready||=fetch('/foodlog/foods.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(rows=>{
-    const df=new Map(),list=rows.map(([name,kcal,protein,carbs,fat,por,typical,general])=>{
+    const df=new Map(),list=rows.map(([name,kcal,protein,carbs,fat,por,typical,general,fiber])=>{
       const t=split(name);new Set(t).forEach(w=>df.set(w,(df.get(w)||0)+1));
-      return{name,kcal,protein,carbs,fat,por,typical,general,t,parts:name.split(',').map(split).filter(p=>p.length)};
+      return{name,kcal,protein,carbs,fat,fiber,por,typical,general,t,parts:name.split(',').map(split).filter(p=>p.length)};
     });
     return{list,df};
   }).catch(e=>{ready=null;throw e});
