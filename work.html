@@ -73,20 +73,11 @@
   <div class="projs" id="projs"></div>
 </div></section>
 
-<section class="band" id="impact"><div class="wrap">
-  <div class="head">
-    <h2>Selected <i>impact</i></h2>
-    <p class="lede">Results from the last few roles, as stated on my resume.</p>
-  </div>
-  <div class="stats" id="stats"></div>
-</div></section>
-
 <section class="band paper" id="skills"><div class="wrap">
   <div class="head"><h2>Skills &amp; <i>tools</i></h2></div>
   <div class="skills" id="skillGrid"></div>
   <div class="edu">
     <div><p class="serif">University of <i>Washington</i></p><p class="mute" style="margin-top:8px">B.A. in Business Administration, Finance</p></div>
-    <p class="mute">June 2017</p>
   </div>
 </div></section>
 
@@ -120,12 +111,6 @@
 
 <script>
 {
-const stats=[
-  ["$14M+","annual paid media budget orchestrated across Google, Meta, Bing, TikTok and Kayak","Alaska Airlines"],
-  ["10%","lower customer acquisition cost through full-funnel optimization","Varsity Tutors"],
-  ["5–10%","ROI lift from A/B tests on product feeds, ad copy and campaign structure","eBay"],
-  ["5%","more conversions from landing page and creative testing","Alaska Airlines"]
-];
 const jobs=[
   {c:"Alaska Airlines",r:"Paid Media Specialist",w:"April 2024 – Present",l:"Seattle, WA",h:"$14M+ annual budget",b:[
     "Orchestrate integrated media and campaign strategies across a $14M+ annual budget (Google, Meta, Bing, TikTok, Kayak).",
@@ -169,7 +154,6 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const split=n=>{const i=n.indexOf(" ");return i<0?esc(n):`${esc(n.slice(0,i))} <i>${esc(n.slice(i+1))}</i>`};
 
-$("stats").innerHTML=stats.map(([b,p,s])=>`<div><b>${esc(b)}</b><p>${esc(p)}</p><small>${esc(s)}</small></div>`).join("");
 const slug=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,"-");
 $("jobs").innerHTML=jobs.map(j=>`<article class="job" id="${slug(j.c)}">
 <div><h3>${split(j.c)}</h3><p class="role">${esc(j.r)}</p><p class="when">${esc(j.w)} · ${esc(j.l)}</p></div>
