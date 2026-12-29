@@ -56,6 +56,9 @@ h1,h2,h3{margin:0;font:800 22px/1.05 "Barlow Condensed",sans-serif}
 #macros .bar{grid-column:1/-1;height:8px;margin:5px 0 4px;border-radius:4px;background:rgba(20,20,20,.2);overflow:hidden}#macros .k .bar{height:14px;border-radius:7px;margin:6px 0 0}
 #macros .bar i{display:block;height:100%;border-radius:inherit;background:var(--dark)}
 #macros .left{font-weight:600}
+#stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;font-variant-numeric:tabular-nums}
+#stats button{display:flex;flex-direction:column;padding:10px 14px;border:2px solid currentColor;border-radius:16px;background:none;text-align:left;font-size:15px;line-height:1.25}
+#stats span{display:block}#stats .h{font:800 18px/1.05 "Barlow Condensed",sans-serif}#stats b{font:800 30px/1 "Barlow Condensed",sans-serif}
 #shelves{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;gap:12px}
 .shelf{display:grid;grid-template-columns:84px minmax(0,1fr);align-items:end;border-bottom:8px solid var(--wood)}
 .shelf>button{align-self:stretch;display:flex;align-items:flex-end;padding:0 0 8px;border:0;background:none;text-align:left;font:800 22px/1 "Barlow Condensed",sans-serif}
@@ -96,11 +99,12 @@ input:focus-visible{outline-offset:0;border-color:var(--ink)}
 #list b{display:block;font-weight:600;line-height:1.3;overflow-wrap:anywhere}
 #list small{color:var(--mute);font-size:14px;overflow-wrap:anywhere}
 #list h3{align-items:baseline}#list h3+p{margin:0}
-#week2{width:100%;border-collapse:collapse;margin-top:8px;font-variant-numeric:tabular-nums}
-#week2 th,#week2 td{padding:0 0 0 6px;height:44px;text-align:right;border-bottom:1px solid var(--line);font-weight:400}
-#week2 th:first-child{text-align:left;padding:0}#week2 thead th{height:32px;color:var(--mute);font-size:14px}
-#week2 tfoot th,#week2 tfoot td{font-weight:600}#week2 tfoot tr+tr>*{color:var(--mute);font-weight:400}
-#week2 .text{min-height:44px;color:var(--ink)}
+#week2,#week3{width:100%;border-collapse:collapse;margin-top:8px;font-variant-numeric:tabular-nums}
+#week2 th,#week2 td,#week3 th,#week3 td{padding:0 0 0 6px;height:44px;text-align:right;border-bottom:1px solid var(--line);font-weight:400}
+#week2 th:first-child,#week3 th:first-child{text-align:left;padding:0}#week2 thead th,#week3 thead th{height:32px;color:var(--mute);font-size:14px}
+#week2 tfoot th,#week2 tfoot td,#week3 tfoot th,#week3 tfoot td{font-weight:600}#week2 tfoot tr+tr>*{color:var(--mute);font-weight:400}
+#week2:not([hidden])+#week3{margin-top:20px}
+#week2 .text,#week3 .text{min-height:44px;color:var(--ink)}
 #list .n{text-align:right;font-variant-numeric:tabular-nums}
 #list .n small{display:block}
 footer{margin-top:auto;border-top:1px solid var(--line);padding-top:14px}
@@ -152,6 +156,7 @@ dialog .pill{min-height:52px;padding:0 12px;border-radius:16px}
     <div class="week" id="week" role="group" aria-label="Pick a day"></div>
     <div class="dayhead"><div><h2 id="day"></h2><p id="total"></p></div><button class="pill" id="setgoals" type="button"></button></div>
     <div id="macros" role="group" aria-label="Eaten this day"></div>
+    <div id="stats" role="group" aria-label="Steps and weight this day"></div>
     <div id="shelves"></div>
   </section>
 
@@ -177,7 +182,7 @@ dialog .pill{min-height:52px;padding:0 12px;border-radius:16px}
     <section id="againbox"><h2 id="againh">Log again</h2><div class="again" id="again"></div></section>
     <section id="minebox"><h2>My foods</h2><div id="mine"></div></section>
     <section id="list" aria-label="Entries for this day"></section>
-    <section id="weekbox"><h2 id="weekh"></h2><table id="week2"></table><p class="note">Averages count only days with numbers.</p></section>
+    <section id="weekbox"><h2 id="weekh"></h2><table id="week2"></table><table id="week3" aria-label="Steps and weight"></table><p class="note">Averages count only days with numbers.</p></section>
     <section id="syncbox" hidden><h2>Sync</h2><p id="syncmsg" role="status" style="margin:4px 0 0"></p>
       <div class="row"><button class="text" id="signin" type="button">Sign in</button><button class="text" id="syncnow" type="button">Sync now</button><button class="text" id="signout" type="button">Sign out</button><button class="text" id="forget" type="button">Delete synced data</button></div>
     </section>
@@ -237,6 +242,18 @@ dialog .pill{min-height:52px;padding:0 12px;border-radius:16px}
     </div>
     <p id="goalsum" role="status" style="margin:0"></p>
     <div class="acts"><button class="go">Save goals</button><button class="pill" id="goalscancel" type="button">Cancel</button></div>
+  </form>
+</dialog>
+<dialog id="stat" aria-labelledby="stath">
+  <form id="statf" autocomplete="off">
+    <h2 id="stath" style="margin:0">Steps and weight</h2>
+    <p class="note" id="statday" style="margin:0"></p>
+    <div class="nums">
+      <label>Steps<input name="steps" type="number" inputmode="numeric" min="0" max="200000" step="1"></label>
+      <label>Weight (lb)<input name="weight" type="number" inputmode="decimal" min="1" max="1500" step="any"></label>
+    </div>
+    <p class="note" style="margin:0">Leave either one blank if you didn&rsquo;t track it.</p>
+    <div class="acts"><button class="go">Save</button><button class="pill" id="statcancel" type="button">Cancel</button></div>
   </form>
 </dialog>
 <dialog id="food" aria-labelledby="foodh">
@@ -366,28 +383,39 @@ let seq=0;
 const newId=()=>Date.now().toString(36)+'-'+(seq++)+Math.random().toString(36).slice(2,8);
 function warn(t){$('#alert').textContent=t;$('#alert').hidden=!t}
 const cleanGoals=g=>Object.fromEntries(NUMS.map(k=>[k,num(g&&g[k])||null]));
+// Steps and weight (lb) for each day: {'2026-12-28':{steps,weight}}. They sync as entries with ids like
+// "steps-2026-12-28", one for each number, so changing one on another device never replaces the other.
+const STATS=['steps','weight'],STATID=/^(steps|weight)-(\d{4}-\d\d-\d\d)$/;
+const cleanStat=(k,v)=>{const n=num(v);return n==null?null:k==='steps'?Math.min(Math.round(n),200000):n>0&&n<=1500?n:null};
+function cleanDays(d){
+  const out={};
+  for(const [x,o] of Object.entries(d&&typeof d==='object'?d:{}))if(realDay(x)&&o)for(const k of STATS){const v=cleanStat(k,o[k]);if(v!=null)(out[x]||={})[k]=v}
+  return out;
+}
+const statRows=d=>new Map(Object.entries(d).flatMap(([x,o])=>STATS.filter(k=>o[k]!=null).map(k=>[k+'-'+x,{day:x,[k]:o[k]}])));
 // sync: {user, since, off, m:{'entry:id':{t:changed at, d:1 not sent yet, x:1 deleted}}}, or null if never signed in
-let entries=[],foods=[],goals=cleanGoals(),sync=null,broken=false;
+let entries=[],foods=[],goals=cleanGoals(),days={},sync=null,broken=false;
 function load(){
   try{
     const raw=localStorage.getItem(KEY);
     const d=raw?JSON.parse(raw):{entries:[]};
     if(!Array.isArray(d.entries))throw 0;
-    entries=d.entries.map(clean).filter(Boolean);foods=(Array.isArray(d.foods)?d.foods:[]).map(cleanFood).filter(Boolean);goals=cleanGoals(d.goals);sync=d.sync&&d.sync.user&&d.sync.m?d.sync:null;broken=false;
-  }catch(e){broken=true;entries=[];foods=[];goals=cleanGoals();sync=null;warn('Your saved log can’t be read in this browser. Nothing new will be saved, so the old data stays untouched. Check that site storage is allowed, then reload.')}
+    entries=d.entries.map(clean).filter(Boolean);foods=(Array.isArray(d.foods)?d.foods:[]).map(cleanFood).filter(Boolean);goals=cleanGoals(d.goals);days=cleanDays(d.days);sync=d.sync&&d.sync.user&&d.sync.m?d.sync:null;broken=false;
+    if(sync&&!d.days)sync.since=0; // last saved by a version that skipped steps and weight, so fetch everything again
+  }catch(e){broken=true;entries=[];foods=[];goals=cleanGoals();days={};sync=null;warn('Your saved log can’t be read in this browser. Nothing new will be saved, so the old data stays untouched. Check that site storage is allowed, then reload.')}
 }
 // Re-reads first so another open tab's entries are never overwritten. Returns false if the change didn't stick.
-function commit(change,changeFoods,newGoals){
+function commit(change,changeFoods,newGoals,changeDays){
   load();if(broken)return false;
-  const next=change?change(entries):entries,nextFoods=changeFoods?changeFoods(foods):foods,nextGoals=newGoals||goals,nextSync=stamp(next,nextFoods,nextGoals);
-  try{localStorage.setItem(KEY,JSON.stringify({v:1,entries:next,foods:nextFoods,goals:nextGoals,sync:nextSync}))}
+  const next=change?change(entries):entries,nextFoods=changeFoods?changeFoods(foods):foods,nextGoals=newGoals||goals,nextDays=changeDays?cleanDays(changeDays(days)):days,nextSync=stamp(next,nextFoods,nextGoals,nextDays);
+  try{localStorage.setItem(KEY,JSON.stringify({v:1,entries:next,foods:nextFoods,goals:nextGoals,days:nextDays,sync:nextSync}))}
   catch(e){warn('That didn’t save because this browser’s storage is full or blocked. Save a backup, then free up space.');render();return false}
-  entries=next;foods=nextFoods;goals=nextGoals;sync=nextSync;warn('');soon();
+  entries=next;foods=nextFoods;goals=nextGoals;days=nextDays;sync=nextSync;warn('');soon();
   try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch(e){}
   return true;
 }
 // Marks what changed, so sync knows what to send. Deletions leave a marker behind.
-function stamp(e2,f2,g2){
+function stamp(e2,f2,g2,d2){
   if(!sync)return null;
   const m={...sync.m},now=Date.now(),mark=(k,x)=>{m[k]={t:Math.max(now,(m[k]?m[k].t:0)+1),d:1,...(x&&{x:1})}};
   for(const [kind,a,b] of [['entry',entries,e2],['food',foods,f2]]){
@@ -397,9 +425,12 @@ function stamp(e2,f2,g2){
     for(const o of a)if(!is.has(o.id))mark(kind+':'+o.id,1);
   }
   if(JSON.stringify(goals)!==JSON.stringify(g2))mark('goals:goals');
+  const was=statRows(days),is=statRows(d2);
+  for(const [id,o] of is)if(JSON.stringify(was.get(id))!==JSON.stringify(o))mark('entry:'+id);
+  for(const id of was.keys())if(!is.has(id))mark('entry:'+id,1);
   return{...sync,m};
 }
-const saveAll=()=>localStorage.setItem(KEY,JSON.stringify({v:1,entries,foods,goals,sync}));
+const saveAll=()=>localStorage.setItem(KEY,JSON.stringify({v:1,entries,foods,goals,days,sync}));
 addEventListener('storage',e=>{if(e.key===KEY||e.key===null){load();render()}});
 
 /* ---------- drawing ---------- */
@@ -423,14 +454,29 @@ function drawMacros(t,es){
       :`<div class="m"><h3>${NAME[k]}</h3><b>${amt(k,v)}</b> ${g?'of '+amt(k,g)+' g':'g'}${bar}<div class="left">${left}</div>${k==='fiber'&&blank?`<div>${blank===1?'1 food has':blank+' foods have'} no fiber listed</div>`:''}</div>`;
   }).join('');
 }
+const statText=(k,v)=>k==='steps'?Math.round(v).toLocaleString():(+v.toFixed(1)).toLocaleString()+' lb';
+function drawStats(){
+  const o=days[day]||{},last=Object.keys(days).filter(x=>x<day&&days[x].weight!=null).sort().pop();
+  let since='';
+  if(last){
+    const when=at(last).toLocaleDateString([],{month:'short',day:'numeric',...(last.slice(0,4)!==day.slice(0,4)&&{year:'numeric'})}),d=o.weight==null?0:+(o.weight-days[last].weight).toFixed(1);
+    since=o.weight==null?`${statText('weight',days[last].weight)} on ${when}`:d?`${d>0?'Up':'Down'} ${Math.abs(d)} lb since ${when}`:`Same as ${when}`;
+  }
+  $('#stats').innerHTML=STATS.map(k=>`<button type="button" data-stat="${k}"><span class="h">${k==='steps'?'Steps':'Weight'}</span><b>${o[k]==null?'Add':statText(k,o[k])}</b>${k==='weight'&&since?`<span>${since}</span>`:''}</button>`).join('');
+}
 function drawWeek(start){
-  const rows=[0,1,2,3,4,5,6].map(i=>shift(start,i)).map(x=>({x,es:entries.filter(e=>e.day===x&&has(e))})).filter(o=>o.es.length).map(o=>({x:o.x,t:sums(o.es)}));
-  $('#weekbox').hidden=!rows.length;if(!rows.length)return;
+  const week=[0,1,2,3,4,5,6].map(i=>shift(start,i)),rows=week.map(x=>({x,es:entries.filter(e=>e.day===x&&has(e))})).filter(o=>o.es.length).map(o=>({x:o.x,t:sums(o.es)}));
+  const moved=week.filter(x=>days[x]);
+  $('#weekbox').hidden=!rows.length&&!moved.length;$('#week2').hidden=!rows.length;$('#week3').hidden=!moved.length;
   $('#weekh').textContent=start===shift(today,-at(today).getDay())?'This week':'Week of '+at(start).toLocaleDateString([],{month:'short',day:'numeric'});
+  const dayName=x=>`<th scope="row"><button type="button" class="text" data-day="${x}">${at(x).toLocaleDateString([],{weekday:'short'})}</button></th>`;
+  const mean=k=>{const h=moved.filter(x=>days[x][k]!=null);return h.length?h.reduce((a,x)=>a+days[x][k],0)/h.length:null},pair=o=>STATS.map(k=>`<td>${o[k]==null?'':statText(k,o[k])}</td>`).join('');
+  $('#week3').innerHTML=`<thead><tr><th scope="col">Day</th><th scope="col">Steps</th><th scope="col">Weight</th></tr></thead><tbody>${moved.map(x=>`<tr>${dayName(x)}${pair(days[x])}</tr>`).join('')}</tbody><tfoot><tr><th scope="row">Average</th>${pair({steps:mean('steps'),weight:mean('weight')})}</tr></tfoot>`;
+  if(!rows.length)return;
   const cells=t=>NUMS.map(k=>`<td>${t[k]==null?'':amt(k,t[k])}</td>`).join('');
   const avg=Object.fromEntries(NUMS.map(k=>{const h=rows.filter(o=>o.t[k]!=null);return[k,h.length?h.reduce((a,o)=>a+o.t[k],0)/h.length:null]}));
   $('#week2').innerHTML=`<thead><tr><th scope="col">Day</th>${NUMS.map(k=>`<th scope="col">${NAME[k]}</th>`).join('')}</tr></thead><tbody>`+
-    rows.map(o=>`<tr><th scope="row"><button type="button" class="text" data-day="${o.x}">${at(o.x).toLocaleDateString([],{weekday:'short'})}</button></th>${cells(o.t)}</tr>`).join('')+
+    rows.map(o=>`<tr>${dayName(o.x)}${cells(o.t)}</tr>`).join('')+
     `</tbody><tfoot><tr><th scope="row">Average</th>${cells(avg)}</tr>${NUMS.some(k=>goals[k])?`<tr><th scope="row">Goal</th>${cells(goals)}</tr>`:''}</tfoot>`;
 }
 function render(){
@@ -446,7 +492,7 @@ function render(){
   const missing=mine.filter(e=>!has(e)).length;
   $('#total').textContent=!mine.length?'Nothing logged yet':(mine.length===1?'1 food logged':mine.length+' foods logged')+(missing?`, ${missing} without numbers`:'');
   $('#setgoals').textContent=NUMS.some(k=>goals[k])?'Edit goals':'Set goals';
-  drawMacros(sums(mine),mine);drawWeek(start);
+  drawMacros(sums(mine),mine);drawStats();drawWeek(start);
   $('#shelves').innerHTML=MEALS.map(([k,n])=>`<div class="shelf"><button type="button" data-meal="${k}" aria-label="Add to ${n.toLowerCase()}">${n}</button><div>${mine.filter(e=>e.meal===k).map(e=>`<button type="button" data-id="${esc(e.id)}" title="${esc(e.name)}" aria-label="Edit ${esc(e.name)}">${px(e.name,e.id===fresh?'new':'')}</button>`).join('')}</div></div>`).join('');
   fresh=null;
   $('#list').innerHTML=MEALS.map(([k,n])=>{
@@ -506,7 +552,23 @@ $('#setgoals').addEventListener('click',()=>{for(const k of NUMS)gf.elements[k].
 gf.addEventListener('input',goalSum);
 gf.addEventListener('submit',e=>{e.preventDefault();const ok=commit(null,null,cleanGoals(fields(gf)));gd.close();if(ok){render();toast('Goals saved')}});
 $('#goalscancel').addEventListener('click',()=>gd.close());
-$('#week2').addEventListener('click',e=>{const b=e.target.closest('button');if(b){go(b.dataset.day);$('#face').scrollIntoView()}});
+
+/* ---------- steps and weight ---------- */
+const td=$('#stat'),tf=$('#statf');let statDay='';
+$('#stats').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;statDay=day;
+  for(const k of STATS){const i=tf.elements[k];i.value=days[day]?.[k]??'';i.dataset.was=i.value}
+  $('#statday').textContent=at(day).toLocaleDateString([],{weekday:'long',month:'long',day:'numeric'});
+  td.showModal();tf.elements[b.dataset.stat].focus();tf.elements[b.dataset.stat].select();
+});
+tf.addEventListener('submit',e=>{
+  e.preventDefault();const v=fields(tf);
+  // only what was changed here, in case the other number arrived from another device meanwhile
+  const ok=commit(null,null,null,d=>({...d,[statDay]:{...d[statDay],...Object.fromEntries(STATS.filter(k=>tf.elements[k].value!==tf.elements[k].dataset.was).map(k=>[k,v[k]]))}}));
+  td.close();if(ok){render();toast('Saved')}
+});
+$('#statcancel').addEventListener('click',()=>td.close());
+for(const t of ['#week2','#week3'])$(t).addEventListener('click',e=>{const b=e.target.closest('button');if(b){go(b.dataset.day);$('#face').scrollIntoView()}});
 
 /* ---------- food database ---------- */
 // A picked food has values for one unit, and portions that say how many units each one is.
@@ -800,34 +862,36 @@ function download(name,type,text){
   a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),10000);
 }
 const sorted=()=>[...entries].sort((a,b)=>(a.day+a.time).localeCompare(b.day+b.time));
-$('#backup').addEventListener('click',()=>entries.length||foods.length?download(`food-log-${today}.json`,'application/json',JSON.stringify({v:1,entries:sorted(),foods,goals},null,1)):toast('Log something first, then save a backup'));
+$('#backup').addEventListener('click',()=>entries.length||foods.length||Object.keys(days).length?download(`food-log-${today}.json`,'application/json',JSON.stringify({v:1,entries:sorted(),foods,goals,days},null,1)):toast('Log something first, then save a backup'));
 $('#csv').addEventListener('click',()=>{
-  if(!entries.length){toast('Log something first, then export it');return}
+  if(!entries.length&&!Object.keys(days).length){toast('Log something first, then export it');return}
   // a leading = + - @ would run as a formula in a spreadsheet
   const c=v=>{let s=String(v??'');if(typeof v==='string'&&/^[=+\-@\t\r]/.test(s))s="'"+s;return /[",\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
-  download(`food-log-${today}.csv`,'text/csv','\ufeff'+[['Day','Time','Meal','Food','Amount','Calories','Protein (g)','Carbs (g)','Fat (g)','Fiber (g)','Note'],...sorted().map(e=>[e.day,e.time,e.meal,e.name,e.amount,e.kcal,e.protein,e.carbs,e.fat,e.fiber,e.note])].map(r=>r.map(c).join(',')).join('\r\n'));
+  // steps and weight get a row of their own at the end of each day
+  const rows=[...sorted().map(e=>[e.day,e.time,e.meal,e.name,e.amount,e.kcal,e.protein,e.carbs,e.fat,e.fiber,e.note,'','']),...Object.keys(days).sort().map(x=>[x,'','','Steps and weight',...Array(7).fill(''),days[x].steps,days[x].weight])].sort((a,b)=>a[0].localeCompare(b[0]));
+  download(`food-log-${today}.csv`,'text/csv','\ufeff'+[['Day','Time','Meal','Food','Amount','Calories','Protein (g)','Carbs (g)','Fat (g)','Fiber (g)','Note','Steps','Weight (lb)'],...rows].map(r=>r.map(c).join(',')).join('\r\n'));
 });
 $('#restore').addEventListener('click',()=>$('#file').click());
 $('#file').addEventListener('change',async e=>{
   const f=e.target.files[0];e.target.value='';if(!f)return;
-  let inc,incF,incG;try{const d=JSON.parse(await f.text());if(!Array.isArray(d.entries))throw 0;inc=d.entries.map(clean).filter(Boolean);incF=(d.foods||[]).map(cleanFood).filter(Boolean);incG=cleanGoals(d.goals)}catch(x){toast('That file isn’t a food log backup. Pick a food-log .json file.');return}
+  let inc,incF,incG,incD;try{const d=JSON.parse(await f.text());if(!Array.isArray(d.entries))throw 0;inc=d.entries.map(clean).filter(Boolean);incF=(d.foods||[]).map(cleanFood).filter(Boolean);incG=cleanGoals(d.goals);incD=cleanDays(d.days)}catch(x){toast('That file isn’t a food log backup. Pick a food-log .json file.');return}
   let n=0;const merge=add=>old=>{const have=new Set(old.map(x=>x.id)),more=add.filter(x=>!have.has(x.id)&&have.add(x.id));n+=more.length;return[...old,...more]};
   const had=NUMS.some(k=>goals[k]),got=NUMS.some(k=>incG[k]);
-  const ok=commit(merge(inc),merge(incF),!had&&got?incG:null);if(!had&&got)n++;
+  const ok=commit(merge(inc),merge(incF),!had&&got?incG:null,old=>{const out={...old};for(const [x,o] of Object.entries(incD))for(const k of STATS)if(o[k]!=null&&out[x]?.[k]==null){out[x]={...out[x],[k]:o[k]};n++}return out});if(!had&&got)n++;
   if(ok){render();toast(n?`Restored ${n} ${n===1?'item':'items'}`:'Everything in that backup is already here')}
 });
 
 /* ---------- sync ---------- */
-const calm=()=>{if(!dlg.open&&!fd.open&&!gd.open)render()};
-for(const d of [dlg,fd,gd])d.addEventListener('close',()=>render());
+const calm=()=>{if(!dlg.open&&!fd.open&&!gd.open&&!td.open)render()};
+for(const d of [dlg,fd,gd,td])d.addEventListener('close',()=>render());
 let net=null,busy=false,again=false,timer=0,trouble='',lastSync='';
 function soon(){if(net&&sync&&!sync.off){clearTimeout(timer);timer=setTimeout(syncNow,1500)}}
 const store={
   read(){
     load();if(!sync||sync.off)throw Error('stopped');
-    const E=new Map(entries.map(e=>[e.id,e])),F=new Map(foods.map(f=>[f.id,f])),dirty=[];
+    const E=new Map(entries.map(e=>[e.id,e])),F=new Map(foods.map(f=>[f.id,f])),S=statRows(days),dirty=[];
     for(const [k,m] of Object.entries(sync.m)){
-      if(!m.d)continue;const i=k.indexOf(':'),kind=k.slice(0,i),id=k.slice(i+1),data=kind==='entry'?E.get(id):kind==='food'?F.get(id):goals;
+      if(!m.d)continue;const i=k.indexOf(':'),kind=k.slice(0,i),id=k.slice(i+1),data=kind==='entry'?E.get(id)||S.get(id):kind==='food'?F.get(id):goals;
       dirty.push({kind,id,t:m.t,deleted:!!m.x||!data,data:m.x||!data?null:data});
     }
     return{since:sync.since,dirty};
@@ -840,6 +904,8 @@ const store={
       const k=r.kind+':'+r.id,m=sync.m[k];if(m&&m.d&&m.t>=r.t)continue; // a newer change here still has to be sent
       sync.m[k]={t:r.t,...(r.deleted&&{x:1})};
       if(r.kind==='goals'){if(r.data)g=cleanGoals(r.data);continue}
+      const stat=r.kind==='entry'&&r.id.match(STATID);
+      if(stat){const [,s,x]=stat,o={...days[x]};delete o[s];if(!r.deleted&&r.data)o[s]=r.data[s];days=cleanDays({...days,[x]:o});continue}
       const [map,fix]=r.kind==='entry'?[E,clean]:[F,cleanFood],o=r.deleted?null:fix({...r.data,id:r.id});
       if(o)map.set(r.id,o);else if(r.deleted)map.delete(r.id);
     }
@@ -898,9 +964,9 @@ async function begin(me){
   load();if(broken){await net.signOut();return}
   if(sync&&sync.user===me.uid)delete sync.off;
   else{
-    if(sync&&(entries.length||foods.length)&&!confirm(`This browser already has a log from another account. Add it to ${me.email}?`)){await net.signOut();drawSync();return}
+    if(sync&&(entries.length||foods.length||Object.keys(days).length)&&!confirm(`This browser already has a log from another account. Add it to ${me.email}?`)){await net.signOut();drawSync();return}
     // what's already here gets the oldest date, so anything in the account wins if the two differ
-    const m={};for(const x of entries)m['entry:'+x.id]={t:1,d:1};for(const x of foods)m['food:'+x.id]={t:1,d:1};if(NUMS.some(k=>goals[k]))m['goals:goals']={t:1,d:1};
+    const m={};for(const x of entries)m['entry:'+x.id]={t:1,d:1};for(const x of foods)m['food:'+x.id]={t:1,d:1};for(const id of statRows(days).keys())m['entry:'+id]={t:1,d:1};if(NUMS.some(k=>goals[k]))m['goals:goals']={t:1,d:1};
     sync={user:me.uid,since:0,m};
   }
   try{saveAll()}catch(e){load();await net.signOut();warn('Sync couldn’t start because this browser’s storage is full or blocked.');drawSync();return}
