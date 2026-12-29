@@ -27,7 +27,7 @@ The "New on the newsletter" card at the top fills itself from Substack.
 ## Food log
 
 anxiousdawg.com/foodlog/ is a food log (the old /food/ address redirects here). The app is `foodlog/index.html`. Entries are saved in the visitor's
-own browser (localStorage, key `foodlog-v1`), and online only if they sign in to sync. It isn't linked from other pages.
+own browser (localStorage, key `foodlog-v1`), and online only if they sign in to sync. The footer site map links to it.
 The pixel foods are cells in `foodlog/foods.png`, 96px each and 7 to a row, in the same order as the `ART`
 list in the page. To make a word show a certain food, add it to that food's line in `ART`.
 
@@ -38,6 +38,8 @@ list in the page. To make a word show a certain food, add it to that food's line
 - `foodlog/barcode.js` reads a barcode from a photo on the device (zxing-wasm, MIT, in `foodlog/barcode/`), then
   looks up only the number on Open Food Facts (Open Database License; credited at the bottom of the page).
 - Recipes are saved foods with an `items` list of ingredients; their serving is the whole batch.
+- Steps and weight are kept for each day in `days`. They sync as entries with ids like `steps-2026-12-28`, so the
+  database needs no change for them.
 - Sync is optional and uses Supabase. `foodlog/sync.js` handles sign-in and syncing, and
   `foodlog/sync-config.js` holds the project URL and publishable key; while those are empty, sync is hidden.
   The database is set up by pasting `tools/foodlog-supabase.sql` into Supabase's SQL Editor.
